@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthERP Pro v3.1.0 — ArthERP Info Solutions · Smart Billing Smarter Growth</title>
+  <meta name="description" content="Download ArthERP Pro v3.1.0 by ArthERP Info Solutions — Smart Billing Smarter Growth. Offline-first Indian retail POS billing, GST compliance, double-entry accounting & Smart Soundbox ERP for Windows." />
+  <link rel="icon" href="./assets/app.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-wrap" href="#top" aria-label="ArthERP Pro Home">
+        <span class="brand-logo-pill">
+          <img src="./assets/brand-logo.png" alt="ArthERP Pro Logo" />
+        </span>
+        <span class="version-pill" id="nav-version">v3.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#shortcuts" data-i18n="nav_shortcuts">Shortcuts (F1–F12)</a>
+        <a href="#verify" data-i18n="nav_verify">Verify SHA-256</a>
+        <a href="#guides" data-i18n="nav_guides">PDF Guides</a>
+        <a href="#changelog" data-i18n="nav_changelog">Changelog</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#support" data-i18n="nav_support">Support</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="segmented-pill" role="group" aria-label="Language Selector">
+          <button type="button" id="lang-en" class="active">EN</button>
+          <button type="button" id="lang-hi">हिंदी</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Royal Morpankh Light/Dark Theme" aria-label="Toggle Theme">
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="release-chip">
+          <span class="pulse-dot"></span>
+          <span id="hero-chip-text" data-i18n="hero_chip">Production Release v3.1.0 · 2026-12-04 · Windows 10/11 (64-bit)</span>
+        </div>
+
+        <h1 data-i18n-html="hero_title">Smart Retail Billing, <span class="accent">Indian GST</span> &amp; Soundbox ERP</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Offline-first, sub-20ms retail POS with Double-Entry Accounting, Updatable HSN/SAC FTS5 Directory, CTS-2010 Cheque Kiosk, 0% UPI Smart Soundbox, and AES-256 5-second Disaster Recovery.
+        </p>
+
+        <div class="hero-actions">
+          <a id="download-btn" class="btn btn-primary" href="https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="download-label" data-i18n="btn_download">Download Installer (46.5 MB)</span>
+          </a>
+
+          <a class="btn btn-sapphire" href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span data-i18n="btn_shortcuts_pdf">1-Page POS Shortcuts PDF</span>
+          </a>
+
+          <a class="btn btn-ghost-dark" href="#verify" data-i18n="btn_verify">Verify SHA-256</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-val" id="metric-size">46.5 MB</div>
+            <div class="metric-lbl" data-i18n="metric_installer">Slim NSIS LZMA</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">50K+ SKUs</div>
+            <div class="metric-lbl" data-i18n="metric_speed">&lt;20ms FTS5 Search</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">100%</div>
+            <div class="metric-lbl" data-i18n="metric_offline">Offline-First SQLite</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">AES-256</div>
+            <div class="metric-lbl" data-i18n="metric_crypto">Ed25519 + Backups</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Release Manifest Card -->
+      <aside class="manifest-card" aria-label="Official Release Manifest">
+        <div class="manifest-head">
+          <div class="manifest-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span data-i18n="manifest_title">Official Release Manifest</span>
+          </div>
+          <span class="live-badge" id="manifest-status">version.json</span>
+        </div>
+
+        <div class="manifest-rows">
+          <div class="m-row">
+            <span data-i18n="lbl_version">Version</span>
+            <strong id="m-version">v3.1.0</strong>
+          </div>
+          <div class="m-row">
+            <span data-i18n="lbl_date">Release Date</span>
+            <strong id="m-date">2026-12-04</strong>
+          </div>
+          <div class="m-row">
+            <span data-i18n="lbl_size">Exact Size</span>
+            <strong id="m-bytes">48,760,178 B</strong>
+          </div>
+          <div class="m-row">
+            <span data-i18n="lbl_upgrade">Min Upgrade From</span>
+            <strong id="m-min-upgrade">v2.0.0+</strong>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <div class="hash-label">
+            <span>SHA-256 CHECKSUM</span>
+            <span style="color:#5EEAD4;">ArthERP_Pro_Setup.exe</span>
+          </div>
+          <div class="hash-code" id="m-sha256">7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af</div>
+        </div>
+
+        <div class="manifest-actions">
+          <button type="button" class="btn btn-sapphire btn-sm" id="copy-sha-btn" data-i18n="btn_copy_sha">Copy SHA-256</button>
+          <button type="button" class="btn btn-ghost-dark btn-sm" id="copy-ps-btn" data-i18n="btn_copy_ps">Copy PowerShell Verify</button>
+          <a class="btn btn-ghost-dark btn-sm" href="./version.json" target="_blank" rel="noopener">JSON</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Core Capabilities -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="feat_eyebrow">Built for Busy Indian Retail Counters</span>
+        <h2 data-i18n="feat_title">Everything You Need in One Self-Contained ERP</h2>
+        <p data-i18n="feat_sub">Zero external database server required. Designed for general retail, supermarkets, pharmacies, hardware, apparel, electricals, and distributors.</p>
+      </div>
+
+      <div class="features-grid" id="features-grid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive F1-F12 Shortcuts Studio -->
+  <section class="section section-alt" id="shortcuts">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="sc_eyebrow">100% Mouse-Free Billing</span>
+        <h2 data-i18n="sc_title">Interactive POS Keyboard Shortcuts (F1–F12)</h2>
+        <p data-i18n="sc_sub">Filter shortcuts by counter workflow or print our 1-page laminated reference card for your cash desk.</p>
+      </div>
+
+      <div class="shortcuts-toolbar">
+        <div class="filter-pills" id="shortcut-filters">
+          <button type="button" class="filter-pill active" data-cat="all" data-i18n="filter_all">All (12)</button>
+          <button type="button" class="filter-pill" data-cat="pos" data-i18n="filter_pos">POS &amp; Billing</button>
+          <button type="button" class="filter-pill" data-cat="gst" data-i18n="filter_gst">GST &amp; Accounts</button>
+          <button type="button" class="filter-pill" data-cat="setup" data-i18n="filter_setup">Hardware &amp; Setup</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener" data-i18n="btn_print_card">
+          Download 1-Page Printable Card (PDF)
+        </a>
+      </div>
+
+      <div class="shortcuts-grid" id="shortcuts-grid"></div>
+    </div>
+  </section>
+
+  <!-- SHA-256 Integrity & Safe Upgrades -->
+  <section class="section" id="verify">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="ver_eyebrow">Cryptographic Trust &amp; Disaster Recovery</span>
+        <h2 data-i18n="ver_title">Verify Your Installer &amp; Protect Your Books</h2>
+        <p data-i18n="ver_sub">Every official binary is checksum-verified in CI before publication, and every upgrade creates an automatic AES-256 pre-migration snapshot.</p>
+      </div>
+
+      <div class="verify-grid">
+        <div class="verify-card">
+          <h3 style="margin:0 0 6px;" data-i18n="ver_ps_title">Windows PowerShell SHA-256 Check</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:13.8px;" data-i18n="ver_ps_desc">
+            Run this one-liner in PowerShell inside your Downloads folder. It prints <strong>True</strong> if your installer is 100% authentic:
+          </p>
+          <pre class="code-block" id="ps-verify-code">(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af"</pre>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="copy-ps-btn-2" data-i18n="btn_copy_ps">Copy PowerShell Verify</button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="btn_security_doc">Read SECURITY.md</a>
+          </div>
+        </div>
+
+        <div class="callout-amber">
+          <div>
+            <h3 data-i18n="rec_title">Crucial: Save Your 32-Char AES-256 Recovery Key</h3>
+            <p data-i18n="rec_body">
+              Automated daily backups are stored encrypted at <code>%LOCALAPPDATA%\ArthERP\backups\*.arthbak</code>.
+              Right after installing, open <strong>Settings (F10) → Backups &amp; Security</strong> and write down your 32-character Disaster Recovery Key.
+              If your PC fails, restore <strong>100% of bills, Khata &amp; stock on a new PC in under 5 seconds</strong>.
+            </p>
+          </div>
+          <div style="font-size:12.8px;font-weight:700;color:var(--amber-ink);" data-i18n="rec_upgrade">
+            Upgrading from v2.0.0+? Close ArthERP Pro, run the new installer — zero data loss with auto Pre-Migration Backup.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branded PDFs & Documentation Center -->
+  <section class="section section-alt" id="guides">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="docs_eyebrow">Print-Ready Manuals &amp; Guides</span>
+        <h2 data-i18n="docs_title">Branded PDF Handbooks &amp; Official Documentation</h2>
+        <p data-i18n="docs_sub">Download crisp Royal Morpankh PDFs for staff onboarding, technician installation, and counter lamination.</p>
+      </div>
+
+      <div class="docs-grid">
+        <article class="pdf-card">
+          <div>
+            <span class="pdf-badge">PDF · 1 PAGE · A4</span>
+            <h3 data-i18n="pdf1_title">POS Counter Shortcuts Card</h3>
+            <p data-i18n="pdf1_desc">Print and laminate beside your billing monitor. Includes all F1–F12 keys, POS checkout tips, Smart Soundbox flow &amp; backup reminder.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener" data-i18n="btn_open_pdf">Open / Download PDF</a>
+        </article>
+
+        <article class="pdf-card sapphire-top">
+          <div>
+            <span class="pdf-badge">PDF · 2 PAGES · A4</span>
+            <h3 data-i18n="pdf2_title">Client Quick Start Handbook</h3>
+            <p data-i18n="pdf2_desc">Complete counter handbook covering 1-click setup, F1–F12 shortcuts, Ed25519 licensing, AES-256 recovery key, Soundbox UPI &amp; printers.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="./pdf/ArthERP_Pro_Client_QuickStart.pdf" target="_blank" rel="noopener" data-i18n="btn_open_pdf">Open / Download PDF</a>
+        </article>
+
+        <article class="pdf-card">
+          <div>
+            <span class="pdf-badge">PDF · 2 PAGES · A4</span>
+            <h3 data-i18n="pdf3_title">Installation &amp; Troubleshooting Guide</h3>
+            <p data-i18n="pdf3_desc">System requirements, SHA-256 PowerShell verification, SmartScreen steps, Try Demo Shop, safe upgrades &amp; Windows troubleshooting paths.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="./pdf/ArthERP_Pro_Install_Guide.pdf" target="_blank" rel="noopener" data-i18n="btn_open_pdf">Open / Download PDF</a>
+        </article>
+      </div>
+
+      <div class="md-links-bar">
+        <strong data-i18n="md_bar_label">Repository Markdown &amp; Manifests:</strong>
+        <a class="md-chip" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/README.md" target="_blank" rel="noopener">README.md</a>
+        <a class="md-chip" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/INSTALL_GUIDE.md" target="_blank" rel="noopener">INSTALL_GUIDE.md</a>
+        <a class="md-chip" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/Client_QuickStart.md" target="_blank" rel="noopener">Client_QuickStart.md</a>
+        <a class="md-chip" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>
+        <a class="md-chip" href="https://github.com/Shashikant994/artherp-pro-releases/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>
+        <a class="md-chip" href="./version.json" target="_blank" rel="noopener">version.json</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release Timeline -->
+  <section class="section" id="changelog">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="cl_eyebrow">Release History</span>
+        <h2 data-i18n="cl_title">What's New in ArthERP Pro</h2>
+        <p data-i18n="cl_sub">Continuous stability, WCAG AA accessibility, double-entry accounting &amp; GST statutory upgrades.</p>
+      </div>
+
+      <div class="timeline" id="changelog-timeline"></div>
+    </div>
+  </section>
+
+  <!-- System Requirements & Troubleshooting FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container two-col">
+      <div>
+        <div class="section-header" style="margin-bottom:18px;">
+          <span class="eyebrow" data-i18n="req_eyebrow">Hardware Readiness</span>
+          <h2 data-i18n="req_title">System Requirements</h2>
+        </div>
+        <table class="req-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_comp">Component</th>
+              <th data-i18n="th_min">Minimum</th>
+              <th data-i18n="th_rec">Recommended</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Windows OS</strong></td>
+              <td>Windows 10 (64-bit)</td>
+              <td>Windows 10 / 11 (64-bit)</td>
+            </tr>
+            <tr>
+              <td><strong>CPU</strong></td>
+              <td>Dual-core x64 2.0 GHz+</td>
+              <td>Intel i3 / Ryzen 3+</td>
+            </tr>
+            <tr>
+              <td><strong>RAM</strong></td>
+              <td>4 GB</td>
+              <td>8 GB</td>
+            </tr>
+            <tr>
+              <td><strong>Disk</strong></td>
+              <td>250 MB free</td>
+              <td>1 GB+ SSD (backups)</td>
+            </tr>
+            <tr>
+              <td><strong>Display</strong></td>
+              <td>1366 × 768</td>
+              <td>1920 × 1080 + 2nd screen</td>
+            </tr>
+            <tr>
+              <td><strong>Printers</strong></td>
+              <td>Any Windows printer</td>
+              <td>80mm/58mm Thermal + A4 Laser</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="section-header" style="margin-bottom:18px;">
+          <span class="eyebrow" data-i18n="faq_eyebrow">Quick Answers</span>
+          <h2 data-i18n="faq_title">Setup &amp; Troubleshooting FAQ</h2>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support & Licensing Banner -->
+  <section class="section" id="support">
+    <div class="container">
+      <div class="support-banner">
+        <div>
+          <span class="eyebrow" data-i18n="sup_eyebrow">Official Support &amp; License Activation</span>
+          <h2 style="margin:0 0 8px;" data-i18n="sup_title">ArthERP Info Solutions — Smart Billing Smarter Growth</h2>
+          <p style="margin:0;color:var(--ink-muted);max-width:60ch;font-size:14.5px;" data-i18n="sup_desc">
+            Need license PIN activation, hardware transfer, thermal printer guidance, or demo assistance? Send your Machine ID (Settings F10 → Licensing &amp; Updates) directly via WhatsApp or Email.
+          </p>
+        </div>
+        <div class="support-actions">
+          <a class="btn btn-whatsapp" href="https://wa.me/919839700750" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span data-i18n="btn_whatsapp">WhatsApp: +91-9839700750</span>
+          </a>
+          <a class="btn btn-ghost" href="mailto:tiwarishashikant365@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>tiwarishashikant365@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong style="color:#FFFFFF;">ArthERP Pro</strong>
+        <span id="footer-ver" style="color:#5EEAD4;font-family:var(--font-mono);margin-left:6px;">v3.1.0</span>
+        <span style="color:#94A3B8;font-size:12.8px;margin-left:8px;">· Smart Billing Smarter Growth</span>
+        <div style="font-size:12.8px;color:#CBD5E1;margin-top:4px;" data-i18n="footer_note">
+          Made with ❤️ for Indian Businesses. • © 2026 ArthERP Info Solutions
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/919839700750" target="_blank" rel="noopener">WhatsApp +91-9839700750</a>
+        <a href="mailto:tiwarishashikant365@gmail.com">Email Support</a>
+        <a href="https://github.com/Shashikant994/artherp-pro-releases" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener">Shortcuts Card</a>
+        <a href="./version.json" target="_blank" rel="noopener">version.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

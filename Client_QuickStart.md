@@ -1,108 +1,151 @@
-# 🛍️ ArthERP Pro — Client Quick Start & Installation Guide
-**High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS**
+# ArthERP Pro — Client Quick Start & Counter Handbook
 
-Welcome to **ArthERP Pro** — the modern, reliable, and offline-first ERP designed specifically for Indian retail shops, supermarkets, pharmacies, and distributors.
+**ArthERP Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v3.1.0`)**
+
+> Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
+
+Welcome to **ArthERP Pro** by **ArthERP Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian retail shops, supermarkets, pharmacies, hardware stores, apparel outlets, and distributors.
 
 ---
 
-## ⚡ 1. 1-Click Fast Installation
+## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`**.
-2. Follow the standard setup wizard.
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`46.5 MB`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
-4. **No Server Configuration Needed:** ArthERP Pro is fully self-contained. The embedded SQLite high-speed database engine and personal UPI gateway daemon (`127.0.0.1:8088`) run automatically in the background.
+4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained. Its embedded SQLite WAL database engine (tested for 50,000+ SKUs) and local UPI gateway daemon (`127.0.0.1:8088`) start automatically in the background.
+5. **Want to practice first?** Click **Try Demo Shop** on the login card to explore a 7-day sample retail dataset (`artherp_demo.db`) before entering live firm records.
 
 ---
 
-## ⌨️ 2. Essential POS Keyboard Shortcuts
+## 2. Essential POS Keyboard Shortcuts (`F1`–`F12`)
 
-ArthERP Pro is built for rapid, 100% mouse-free counter billing:
+ArthERP Pro is engineered for rapid, 100% mouse-free counter billing:
 
-| Shortcut | Function / Screen |
-| :---: | :--- |
-| **`F1`** | **New Bill / Quick Sale** — Opens a new billing tab instantly |
-| **`F2`** | **POS Billing Counter** — Barcode scan, item lookup & fast checkout |
-| **`F3`** | **Inventory Master** — Items, MRP, Purchase Price, GST & Stock levels |
-| **`F4`** | **Khata & Party Ledger** — Customer/Supplier accounts & Vasooli queue |
-| **`F5`** | **GST Returns & Reconcile** — GSTR-1, GSTR-3B summary & GSTR-2B purchase import |
-| **`F6`** | **Reports & Analytics** — Daybook, P&L, Tax registers & Dead stock |
-| **`F7`** | **Purchase Invoices** — Inward stock entry & supplier bill management |
-| **`F8`** | **Reprint / Bill History** — Instant Thermal (80mm/58mm) or Laser (A4/A5) reprint |
-| **`F9`** | **Receive Payment / Vasooli** — Collect customer balance & record vouchers |
-| **`F10`** | **Settings & Profile** — Business info, GSTIN, UPI ID, Printers & Soundbox |
-| **`F11`** | **Customer 2nd Screen** — Toggle customer-facing dual monitor display |
-| **`F12`** | **Save & Print (F12 / F10 in POS)** — Complete checkout & trigger receipt print |
+| Shortcut | Screen / Function | What It Does |
+| :---: | :--- | :--- |
+| **`F1`** | **Executive Overview** | Live daily counter KPIs, `Today \| 7D \| 30D` trend charts & cashflow health |
+| **`F2`** | **Billing & POS Counter** | Barcode scan, `<20ms` item lookup, discounts, schemes (`10+1`/`5+1`/`2+1`) & fast checkout |
+| **`F3`** | **Inventory Master** | Items, MRP, purchase price, GST/HSN picker, stock levels & barcode printing |
+| **`F4`** | **Khata & Party Ledger** | Customer/supplier accounts, overdue aging (`>15`/`>30` days) & WhatsApp Vasooli queue |
+| **`F5`** | **GST Statutory Center** | GSTR-1, GSTR-3B summary, GSTR-2B purchase import & HSN/SAC FTS5 Directory |
+| **`F6`** | **Reports & Financial P&L** | Daybook, Trial Balance, P&L, Balance Sheet, Tax registers, Dead Stock & Auditor Mode CSV |
+| **`F7`** | **Purchases & Inward** | Supplier inward stock entry, FIFO COGS & automated GSTR-2B reconciliation |
+| **`F8`** | **Reprint & Bill History** | Instant Thermal (`80mm`/`58mm`) or Laser (`A4`/`A5`) invoice reprint studio |
+| **`F9`** | **Receive Payment / Vasooli** | Collect customer balance, record payment vouchers & manage cheque entries |
+| **`F10`** | **Settings & Integrations** | Business profile, GSTIN, UPI ID, Printers, Smart Soundbox, Backups & Licensing |
+| **`F11`** | **Customer 2nd Display** | Toggle dual-monitor customer-facing live cart, savings & dynamic QR screen |
+| **`F12`** | **Save & Silent Print** | Complete POS checkout, print receipt silently & open cash drawer |
 
 ---
 
-## 🔑 3. Single-Node Standalone Licensing & Activation
+## 3. Single-Node Standalone Licensing & Activation
 
-ArthERP Pro uses secure, hardware-bound Ed25519 digital signatures.
+ArthERP Pro uses offline-verifiable, hardware-bound **Ed25519** digital signatures.
 
-### How to Activate Your Software:
-1. Launch ArthERP Pro and press **`F10`** (or click **Settings**).
-2. Go to the **Licensing & Updates** tab.
+### How to Activate Your License
+1. Launch ArthERP Pro and press **`F10`** (or click **Settings & Integrations**).
+2. Open the **Licensing & Updates** tab.
 3. Click **"Copy Machine ID"** (e.g., `MCH-9F8A-77C1-4D2B`).
-4. Send your Machine ID to your authorized ArthERP dealer or publisher via WhatsApp/Email.
-5. You will receive either a **License PIN** (e.g., `ARTH-ABCD-1234-EF56-7890`) or a `.lic` file:
-   * **If PIN:** Enter your PIN in the box and click **"Activate via PIN"**.
-   * **If File:** Click **"Load License File (.lic)"** and select your file.
-6. Your software is permanently activated with your registered firm name and book segments!
+4. Send your Machine ID to **ArthERP Info Solutions** via WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) or Email ([tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)).
+5. You will receive either a **License PIN** (e.g., `ARTH-ABCD-1234-EF56-7890`) or a `.lic` license file:
+   - **If License PIN:** Paste your PIN into the box and click **"Activate via PIN"**.
+   - **If License File:** Click **"Load License File (.lic)"** and select your file.
+6. Your software is activated with your registered firm name and book segments — no internet required for daily operation!
 
-> 📌 **Single-Node Architecture Note:** Each license is securely tied to this computer node to guarantee maximum offline performance and local database integrity. (Multi-counter networked LAN modes are configured under Enterprise LAN licenses).
+> **Single-Node Architecture Note:** Each standalone license is cryptographically bound to this computer node to guarantee maximum offline speed and local database integrity. Multi-counter networked LAN setups are provisioned under Enterprise LAN licenses.
 
 ---
 
-## 🛡️ 4. Crucial: New-PC Backup Recovery Key
+## 4. Crucial: New-PC Backup Recovery Key
 
 > [!IMPORTANT]
-> **Write down your Backup Recovery Key right after installation!**
+> **Write down your 32-character Backup Recovery Key immediately after installation!**
 
-ArthERP Pro encrypts all automated daily backups using **AES-256** encryption to protect your trade secrets, financial records, and customer credit list.
+ArthERP Pro encrypts every automated daily backup using **AES-256** encryption so your trade secrets, GST records, and customer credit (Khata) list stay strictly protected.
 
 1. Go to **Settings (`F10`) → Backups & Security**.
 2. Locate your **Disaster Recovery Key** (a 32-character secure passkey).
-3. Click **"Copy Recovery Key"** or write it down in a safe physical diary or email draft.
+3. Click **"Copy Recovery Key"** and record it in a safe physical diary, laminated card, or secure personal email draft.
 4. **Why this is critical:**
-   * Daily automated backups are stored at `%LOCALAPPDATA%\ArthERP\backups\*.arthbak`.
-   * If your computer fails, gets stolen, or Windows is reinstalled, install ArthERP Pro on your new PC and select **"Restore from Backup"**.
-   * Entering your saved Recovery Key will restore **100% of your bills, party balances, and stock history in under 5 seconds**!
+   - Automated daily backups are saved to `%LOCALAPPDATA%\ArthERP\backups\*.arthbak` (and automatically before any version upgrade).
+   - Copy `*.arthbak` files periodically to a USB drive or cloud folder for off-site safety.
+   - If your PC fails, is stolen, or Windows is reinstalled, install ArthERP Pro on the new PC and select **"Restore from Backup"**.
+   - Entering your saved Recovery Key restores **100% of your bills, Khata balances, accounting ledgers, and stock history in under 5 seconds**.
 
 ---
 
-## 🔊 5. Smart Soundbox Voice Announcements & 0% UPI
+## 5. Smart Soundbox Voice Announcements & 0% UPI
 
-ArthERP Pro includes an embedded voice soundbox that speaks directly through your counter speakers or Bluetooth box:
+ArthERP Pro includes a built-in voice soundbox that speaks directly through your counter speakers or Bluetooth box — eliminating third-party soundbox rental fees:
 
-1. In **POS Billing (`F2`)**, when you select **UPI**, a dynamic QR code appears for the customer.
-2. When the customer completes payment, ArthERP Pro detects it, highlights green `PAID VIA ARTHPAY`, and speaks aloud:
-   * *"₹520 ArthPay par prapt hue"* (Hindi) or *"Payment of Rupees 520 received on ArthPay"* (English).
-3. Receipt prints automatically and the drawer opens without touching the mouse!
-4. Customize your voice settings in **Settings (`F10`) → Smart Soundbox**:
-   * Switch between **Hindi / English**.
-   * Adjust speech volume and speed.
-   * Add a personalized shop greeting (e.g., *"Shree Ganesh Supermarket mein aapka swagat hai"*).
-
----
-
-## 🖥️ 6. Optional Customer-Facing 2nd Screen (F11)
-
-If you have a dual-monitor counter or secondary display facing customers:
-1. Press **`F11`** (or click **2nd Screen** in POS Billing).
-2. Drag the customer window to your secondary display.
-3. The customer sees their live cart items, savings banner, and instant scannable payment QR code.
-4. On payment completion, an animated emerald green confirmation screen appears automatically.
+1. In **POS Billing (`F2`)**, select **UPI** as payment mode to display a dynamic, exact-amount QR code (on your counter and on the optional `F11` Customer 2nd Screen).
+2. As soon as payment is confirmed, ArthERP Pro highlights green **`PAID VIA ARTHPAY`** and announces aloud:
+   - Hindi: *"₹520 ArthPay par prapt hue"*
+   - English: *"Payment of Rupees 520 received on ArthPay"*
+3. The receipt prints automatically and your cash drawer opens without touching the mouse.
+4. Customize voice controls in **Settings (`F10`) → Smart Soundbox**:
+   - Switch between **Hindi / English** (with automatic offline Windows **SAPI** fallback if internet is unavailable).
+   - Adjust announcement volume and speech speed.
+   - Set a custom shop greeting (e.g., *"Shree Ganesh Supermarket mein aapka swagat hai"*).
 
 ---
 
-## 🖨️ 7. Printer Compatibility
+## 6. Updatable HSN/SAC Directory & GST Center (`F5`)
 
-* **Thermal Receipt Printers:** TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta (80mm 48-column / 58mm 32-column).
-* **Laser / Inkjet Printers:** HP, Canon, Brother, Epson (A4 Classic, A4 Modern, A5 Adaptive Portrait).
-* Go to **Settings (`F10`) → Printers** to select your printer and print a calibration test ruler.
+Keep your GST rates accurate as government tax slabs evolve:
+
+1. Open **GST Statutory Center (`F5`) → HSN/SAC Directory** to search Indian HSN/SAC codes instantly via SQLite FTS5.
+2. Sync the latest official directory via **Official JSON Update**, import custom **CSV/JSON** rate sheets, or edit individual rates with effective dates.
+3. When adding or editing products in **Inventory Master (`F3`)**, use the built-in searchable HSN/SAC picker to auto-fill accurate codes and GST slabs.
+4. Export **GSTR-1**, **GSTR-3B** summaries, reconcile supplier invoices via **GSTR-2B**, and share **Auditor Mode CSV** packs directly with your CA from **Reports (`F6`)**.
 
 ---
 
-**ArthERP Pro Customer Support:**
-For technical assistance or license renewal, contact your authorized distributor.
-*Website: [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)*
+## 7. CTS-2010 Bank Cheque Printing Kiosk
+
+Print clean, bank-compliant cheques directly on your laser/inkjet printer:
+
+- Calibrated **CTS-2010** templates with fine-grained X/Y millimeter alignment offsets.
+- Automatic conversion of amounts into Indian Rupee words (*Lakhs / Crores*).
+- Automatic Khata party ledger deduction on cheque date, plus 1-click **Bounced / Cancelled** reversal entries to keep your double-entry books 100% accurate.
+
+---
+
+## 8. Optional Customer-Facing 2nd Screen (`F11`)
+
+If your billing counter has a secondary display facing customers:
+
+1. Press **`F11`** (or click **2nd Screen** inside POS Billing `F2`).
+2. Drag the customer display window onto the secondary monitor and maximize it.
+3. Customers see live scanned items, total savings banner, grand total, and an instant scannable UPI QR code.
+4. Upon payment completion, an animated emerald green confirmation screen appears automatically.
+
+---
+
+## 9. Printer Compatibility & Calibration
+
+- **Thermal Receipt Printers:** TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta (`80mm` 48-column / `58mm` 32-column).
+- **Laser / Inkjet Printers:** HP, Canon, Brother, Epson — supports **A4 Classic**, **A4 Modern**, and **A5 Smart Adaptive Portrait** (`<=12` items on 1 page, `13–26` items on 2 pages) in both **Full Color** and **Laser-Safe Pure B&W** modes.
+- Open **Settings (`F10`) → Printers** to choose your default printer, sync POS format pills (`80mm | 58mm | A4 | A5`), and print a calibration test ruler.
+
+---
+
+## 10. Appearance & Eye-Comfort Themes
+
+Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contrast-verified themes** including the signature **Royal Morpankh (Peacock Feather)** Light and Dark modes. Switch themes anytime from **Settings (`F10`) → Appearance**.
+
+---
+
+---
+
+## Customer Support & Licensing — ArthERP Info Solutions
+
+- **Company:** ArthERP Info Solutions (*Smart Billing Smarter Growth*)
+- **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
+- **Email Support:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Official Releases:** [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)
+
+---
+
+*Made with ❤️ for Indian Businesses. • © 2026 ArthERP Info Solutions*
