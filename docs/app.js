@@ -4,17 +4,17 @@
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  version: "3.1.0",
+  version: "4.0.0",
   release_date: "2026-12-04",
   download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  sha256: "7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af",
-  size_bytes: 48760178,
-  notes: "ArthERP Pro v3.1.0 - Slim 46.5 MB NSIS Solid LZMA Installer, Full Codebase Audit, MIT Fluent-Blue Contrast & Design Tokens, Updatable HSN/SAC FTS5 Directory, 7-Day Demo Mode, Soundbox SAPI Fallback, Peacock Feather Split Login, and Segmented Pill Contrast Fix.",
+  sha256: "e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323",
+  size_bytes: 29124921,
+  notes: "ArthERP Pro v4.0.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Royal Morpankh Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
   changelog: [
-    "v3.1.0: Slim 46.5 MB NSIS Solid LZMA installer with DisplayVersion 3.1.0 and zero legacy 2.4.0 strings",
-    "v3.1.0: WCAG AA >=4.5:1 contrast across all 8 theme palettes + ensure_contrast() + crisp Lucide 1.75px Ghost buttons + Segmented Pill Light/Dark contrast",
-    "v3.1.0: Updatable HSN/SAC FTS5 Directory with official JSON sync, CSV/JSON import, and Item Master searchable picker",
-    "v3.1.0: Fixed Purchases Record dialog NameError, Soundbox Voice Test SAPI fallback, 7-day Demo Mode dataset, and 760x480 Split Login Card"
+    "v4.0.0: Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode",
+    "v4.0.0: Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
+    "v4.0.0: Complete F1–F12 live workflows: Executive Overview (F1), High-Speed POS Counter (F2), 60 FPS Virtual Inventory Master (F3), Khata & WhatsApp Vasooli (F4)",
+    "v4.0.0: GST Statutory Center with GSTR-1 NIC JSON, GSTR-3B, CMP-08, E-Way Bill JSON, GSTR-2B reconciliation & updatable HSN/SAC FTS5 directory (F5)"
   ],
   min_upgrade_version: "2.0.0"
 };
@@ -238,11 +238,22 @@ const SHORTCUTS_DATA = [
 
 const RELEASES = [
   {
-    ver: "v3.1.0",
+    ver: "v4.0.0",
     date: "2026-12-04",
     latest: true,
     items: [
-      "Slim 46.5 MB NSIS Solid LZMA installer with DisplayVersion 3.1.0 and zero legacy 2.4.0 strings.",
+      "Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode.",
+      "Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons.",
+      "Complete F1–F12 live workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox & Embedded UPI Gateway.",
+      "Slim 27.8 MB (29,124,921 bytes) NSIS Solid LZMA installer with 100% backward-compatible additive database migration."
+    ]
+  },
+  {
+    ver: "v3.1.0",
+    date: "2026-12-04",
+    latest: false,
+    items: [
+      "Slim NSIS Solid LZMA installer with zero legacy 2.4.0 strings.",
       "WCAG AA >=4.5:1 contrast enforced across all 8 theme palettes via ensure_contrast(), crisp Lucide 1.75px Ghost buttons & fixed Segmented Pill Light/Dark contrast.",
       "Bundled Updatable HSN/SAC FTS5 Directory (official JSON sync, CSV/JSON import, Item Master searchable picker).",
       "Verified Purchases dialog NameError fix, Soundbox offline Windows SAPI fallback, 7-day Demo Mode dataset & 760×480 Peacock Feather Split Login Card."
