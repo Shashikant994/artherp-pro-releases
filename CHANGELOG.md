@@ -4,6 +4,16 @@ All notable changes, features, and fixes for ArthERP Pro are documented here.
 
 ---
 
+## [v3.1.0] — 2026-12-04
+
+### Installer, Contrast & Release Polish
+- **Slim NSIS Solid LZMA Installer:** Built a compact 46.5 MB (`48,760,178` bytes) installer with `DisplayVersion 3.1.0` and zero legacy `2.4.0` strings.
+- **WCAG AA Contrast & Design Tokens:** Enforced `>=4.5:1` contrast across all 8 theme palettes via `ensure_contrast()`, crisp Lucide `1.75px` Ghost buttons, MIT Fluent-Blue contrast & design tokens, and fixed Segmented Pill Light/Dark contrast.
+- **Updatable HSN/SAC FTS5 Directory:** Added official JSON sync, CSV/JSON import, and an Item Master searchable HSN/SAC picker.
+- **Stability, Demo Mode & Login UI:** Fixed `PurchasesView.open_record_purchase_dialog` (`NameError`), added SAPI offline fallback for Soundbox Voice Test, upgraded the 7-day Demo Mode dataset, and introduced the `760x480` Peacock Feather Split Login Card.
+
+---
+
 ## [v3.0.2] — 2026-12-03
 
 ### Fixes, Demo Mode & HSN/SAC Directory

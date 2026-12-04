@@ -1,5 +1,6 @@
-# 🛍️ ArthERP Pro v2.9 — Smart Retail Billing & GST Suite
+# 🛍️ ArthERP Pro v3.1.0 — Smart Retail Billing & GST Suite
 
+[![Version](https://img.shields.io/badge/Version-3.1.0-0EA5E9.svg)](https://github.com/Shashikant994/artherp-pro-releases/releases)
 [![Python 3.14](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
 [![PySide6](https://img.shields.io/badge/GUI-PySide6%20Qt6-teal.svg)](https://www.qt.io/)
 [![Database](https://img.shields.io/badge/Database-SQLite%20WAL%20(50K%20SKU)-emerald.svg)](https://sqlite.org/)
@@ -9,16 +10,24 @@ ArthERP Pro is an offline-first, high-speed retail billing and Indian GST statut
 
 ---
 
+## 📦 Latest Release (`v3.1.0`)
+
+- **Installer:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) (46.5 MB NSIS Solid LZMA)
+- **SHA-256:** `7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af`
+- **Setup Instructions:** See [`INSTALL_GUIDE.md`](./INSTALL_GUIDE.md) and [`CHANGELOG.md`](./CHANGELOG.md).
+
+---
+
 ## 📚 Documentation Split
 
 For clean deployment and security separation, the documentation is partitioned into two dedicated guides:
 
-1. **[Client_QuickStart.md](file:///C:/Users/Workspace/.gemini/antigravity/scratch/artherp_pro/Client_QuickStart.md)**:
+1. **[`Client_QuickStart.md`](./Client_QuickStart.md)**:
    * End-user client guide bundled with client installers.
    * Covers 1-click installation, `F2` POS counter, thermal printer calibration, embedded Smart Soundbox voice controls, and New-PC Disaster Recovery Key instructions.
    * **Strictly excludes any publisher-only tools.**
 
-2. **[Publisher_Guide.md](file:///C:/Users/Workspace/.gemini/antigravity/scratch/artherp_pro/Publisher_Guide.md)**:
+2. **`Publisher_Guide.md`** *(internal publisher repository only)*:
    * Private internal administrator manual for the software publisher / master distributor.
    * Covers `ArthERP_License_Issuer.exe`, Ed25519 root private key management, Generation-1 license issuance, locked-expiry hardware transfers, and support segment resets.
 
@@ -45,4 +54,4 @@ For clean deployment and security separation, the documentation is partitioned i
 
 ## 🎨 Royal Morpankh Theme (Peacock Edition)
 
-ArthERP Pro features the **Royal Morpankh Signature Palette** (Daytime crisp #F4F7FA canvas, #0B253A deep navy sidebar, and #0EA5E9 sapphire accents; Dark #08121E canvas, #0F1E2E surface cards, and #38BDF8 sapphire plume highlights) with strict WCAG AA/AAA contrast adherence across all dialogs, tables, and buttons.
+ArthERP Pro features the **Royal Morpankh Signature Palette** (Daytime crisp `#F4F7FA` canvas, `#0B253A` deep navy sidebar, and `#0EA5E9` sapphire accents; Dark `#08121E` canvas, `#0F1E2E` surface cards, and `#38BDF8` sapphire plume highlights) with strict WCAG AA/AAA (`>=4.5:1`) contrast adherence across all dialogs, tables, and buttons.
