@@ -1,0 +1,15 @@
+{
+  "version": "3.1.0",
+  "release_date": "2026-12-04",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af",
+  "size_bytes": 48760178,
+  "notes": "ArthERP Pro v3.1.0 - Slim 46.5 MB NSIS Solid LZMA Installer, Full Codebase Audit, MIT Fluent-Blue Contrast & Design Tokens, Updatable HSN/SAC FTS5 Directory, 7-Day Demo Mode, Soundbox SAPI Fallback, Peacock Feather Split Login, and Segmented Pill Contrast Fix.",
+  "changelog": [
+    "v3.1.0: Slim 46.5 MB NSIS Solid LZMA installer with DisplayVersion 3.1.0 and zero legacy 2.4.0 strings",
+    "v3.1.0: WCAG AA >=4.5:1 contrast across all 8 theme palettes + ensure_contrast() + crisp Lucide 1.75px Ghost buttons + Segmented Pill Light/Dark contrast",
+    "v3.1.0: Updatable HSN/SAC FTS5 Directory with official JSON sync, CSV/JSON import, and Item Master searchable picker",
+    "v3.1.0: Fixed Purchases Record dialog NameError, Soundbox Voice Test SAPI fallback, 7-day Demo Mode dataset, and 760x480 Split Login Card"
+  ],
+  "min_upgrade_version": "2.0.0"
+}
