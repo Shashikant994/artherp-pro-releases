@@ -1,57 +1,129 @@
-# 🛍️ ArthERP Pro v3.1.0 — Smart Retail Billing & GST Suite
+<div align="center">
 
-[![Version](https://img.shields.io/badge/Version-3.1.0-0EA5E9.svg)](https://github.com/Shashikant994/artherp-pro-releases/releases)
-[![Python 3.14](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
-[![PySide6](https://img.shields.io/badge/GUI-PySide6%20Qt6-teal.svg)](https://www.qt.io/)
-[![Database](https://img.shields.io/badge/Database-SQLite%20WAL%20(50K%20SKU)-emerald.svg)](https://sqlite.org/)
-[![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-gold.svg)](https://cryptography.io/)
+<p>
+  <img src="./assets/brand-logo.png" alt="ArthERP Pro — Smart Billing, Smarter Growth" width="380" />
+</p>
 
-ArthERP Pro is an offline-first, high-speed retail billing and Indian GST statutory management suite. Built for Indian general retail, supermarkets, hardware, apparel, electricals, and distribution counters.
+# ArthERP Pro `v3.1.0` — Smart Billing Smarter Growth
 
----
+**ArthERP Pro** by **ArthERP Info Solutions** — *Smart Billing Smarter Growth*. An offline-first, high-speed retail POS, Indian GST compliance, double-entry accounting & Smart Soundbox ERP built for Indian general retail, supermarkets, hardware, apparel, electricals & distributors.
 
-## 📦 Latest Release (`v3.1.0`)
+[![Version](https://img.shields.io/badge/Version-3.1.0-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
+[![Windows](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0B253A?style=for-the-badge)](./INSTALL_GUIDE.md)
+[![Installer](https://img.shields.io/badge/Installer-46.5%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe)
+[![Database](https://img.shields.io/badge/Engine-SQLite%20WAL%20%7C%2050K%2B%20SKUs-14B8A6?style=for-the-badge)](#core-capabilities)
+[![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-D97706?style=for-the-badge)](./SECURITY.md)
 
-- **Installer:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) (46.5 MB NSIS Solid LZMA)
-- **SHA-256:** `7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af`
-- **Setup Instructions:** See [`INSTALL_GUIDE.md`](./INSTALL_GUIDE.md) and [`CHANGELOG.md`](./CHANGELOG.md).
+[Download Setup (`v3.1.0`)](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
 
----
-
-## 📚 Documentation Split
-
-For clean deployment and security separation, the documentation is partitioned into two dedicated guides:
-
-1. **[`Client_QuickStart.md`](./Client_QuickStart.md)**:
-   * End-user client guide bundled with client installers.
-   * Covers 1-click installation, `F2` POS counter, thermal printer calibration, embedded Smart Soundbox voice controls, and New-PC Disaster Recovery Key instructions.
-   * **Strictly excludes any publisher-only tools.**
-
-2. **`Publisher_Guide.md`** *(internal publisher repository only)*:
-   * Private internal administrator manual for the software publisher / master distributor.
-   * Covers `ArthERP_License_Issuer.exe`, Ed25519 root private key management, Generation-1 license issuance, locked-expiry hardware transfers, and support segment resets.
+</div>
 
 ---
 
-## ⚡ Core Keyboard Shortcuts (F1–F12)
+## Latest Release (`v3.1.0` — 2026-12-04)
 
-| Key | View / Action |
-|:---:|:---|
-| **`F1`** | **Executive Overview** — Live daily counter metrics, sparklines & cashflow health |
-| **`F2`** | **Billing & POS Counter** — Dual discounts, schemes (10+1 / 5+1 / 2+1), weighing scale & checkout |
-| **`F3`** | **Inventory Master** — Virtual 60 FPS QTableView, instant FTS5 search & barcode printing |
-| **`F4`** | **Khata & Ledgers** — Overdue aging analysis, WhatsApp Vasooli queue (>15 / >30 days) |
-| **`F5`** | **GST Statutory Center** — GSTR-1, GSTR-3B summary & GSTR-2B purchase import dialog |
-| **`F6`** | **Reports & Financial P&L** — Daybook, stock registers, trading account & balance sheet |
-| **`F7`** | **Purchases & Inward** — Supplier bill inward & automated GSTR-2B reconciliation |
-| **`F8`** | **Reprint & Past Bills** — Instant thermal (80mm/58mm) or laser (A4/A5) reprint studio |
-| **`F9`** | **Receive Payment / Vasooli** — Collect customer balance & record vouchers |
-| **`F10`** | **Settings & Integrations** — Business profile, GSTIN, UPI gateway, printers & Soundbox |
-| **`F11`** | **Customer 2nd Display** — Dual monitor customer-facing cart, grand total & QR screen |
-| **`F12`** | **Save & Silent Print** — Instant checkout and silent thermal receipt printing |
+| Artifact | Details |
+| :--- | :--- |
+| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) |
+| **Package Format** | Slim NSIS Solid LZMA (`46.5 MB` / `48,760,178` bytes) |
+| **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
+| **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
+| **SHA-256 Checksum** | `7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af` |
+
+### Verify Installer Integrity (Windows PowerShell)
+
+Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
+
+```powershell
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "7bfb6581d3816fcadd8cac7c12304fcd2b765e4f8bdce3c356edb0ae3970a2af"
+```
+
+> Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.
 
 ---
 
-## 🎨 Royal Morpankh Theme (Peacock Edition)
+## Core Capabilities
 
-ArthERP Pro features the **Royal Morpankh Signature Palette** (Daytime crisp `#F4F7FA` canvas, `#0B253A` deep navy sidebar, and `#0EA5E9` sapphire accents; Dark `#08121E` canvas, `#0F1E2E` surface cards, and `#38BDF8` sapphire plume highlights) with strict WCAG AA/AAA (`>=4.5:1`) contrast adherence across all dialogs, tables, and buttons.
+| Module | What You Get Out of the Box |
+| :--- | :--- |
+| **High-Speed POS Billing (`F2`)** | Sub-20ms FTS5 item & barcode lookup across 50,000+ SKUs, inline `+/-` quantity steppers, dual discounts, promotional schemes (`10+1` / `5+1` / `2+1`), weighing scale support, draft cart crash recovery, and silent receipt printing. |
+| **Smart Soundbox & 0% UPI** | Built-in ArthPay UPI gateway daemon (`127.0.0.1:8088`) with dynamic QR generation, automatic payment detection (`PAID VIA ARTHPAY`), Hindi/English voice announcements (with offline Windows SAPI fallback), and personalized shop greetings. |
+| **Indian GST & HSN/SAC Center (`F5`)** | Regular, Composition & Unregistered taxation schemes, GSTR-1 & GSTR-3B summaries, GSTR-2B purchase reconciliation, and an **updatable HSN/SAC FTS5 directory** (official JSON sync, CSV/JSON import, and Item Master searchable picker). |
+| **Double-Entry Accounting & Auditor Mode (`F6`)** | Schema v3 double-entry engine with Chart of Accounts, balanced Journal Entries, Shadow Posting, Khata-vs-AR parity, Trial Balance, Trading & P&L, Balance Sheet, 5-check Reconciliation Dashboard, and 1-click Auditor Mode CSV export. |
+| **Khata, Vasooli & Cheque Kiosk (`F4` / `F9`)** | Customer & supplier ledgers, overdue aging buckets (`>15` / `>30` days), WhatsApp Vasooli queue, and calibrated **CTS-2010 Bank Cheque Printing Kiosk** with Indian Rupee words, X/Y mm offsets & 1-click Bounced/Cancelled reversal. |
+| **Flexible Printing & 2nd Display (`F8` / `F11`)** | 80mm/58mm Thermal receipts (TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta), A4 Classic/Modern & A5 Portrait Smart Adaptive laser templates (Color & pure B&W), plus dual-monitor customer-facing cart & QR display. |
+| **7-Day Interactive Demo Shop** | Explore ArthERP Pro safely via **Try Demo Shop** (`artherp_demo.db`) pre-loaded with 7 days of sample GST bills, inventory items, parties, purchases, expenses, and cheques — without touching your real books. |
+| **Offline-First Cryptographic Security** | Zero mandatory cloud lock-in, hardware-bound **Ed25519** digital licensing, and automated daily **AES-256** encrypted backups (`*.arthbak`) with instant 5-second Disaster Recovery on a new PC. |
+
+---
+
+## Essential Keyboard Shortcuts (`F1`–`F12`)
+
+ArthERP Pro is engineered for rapid, 100% mouse-free retail counter operation. Print the 1-page [**POS Shortcuts Counter Card (PDF)**](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf) and place it next to your billing monitor.
+
+| Key | Screen / Action | Highlights |
+| :---: | :--- | :--- |
+| **`F1`** | **Executive Overview** | Live daily counter KPIs, `Today \| 7D \| 30D` trend sparklines & cashflow health |
+| **`F2`** | **Billing & POS Counter** | Barcode scan, `<20ms` FTS5 lookup, dual discounts, schemes (`10+1`/`5+1`/`2+1`), weighing scale & checkout |
+| **`F3`** | **Inventory Master** | Virtual 60 FPS `QTableView`, MRP/GST/stock levels, HSN/SAC picker & barcode label printing |
+| **`F4`** | **Khata & Party Ledger** | Customer/supplier accounts, overdue aging analysis & WhatsApp Vasooli queue (`>15` / `>30` days) |
+| **`F5`** | **GST Statutory Center** | GSTR-1, GSTR-3B summary, GSTR-2B purchase import & updatable HSN/SAC FTS5 directory |
+| **`F6`** | **Reports & Financial P&L** | Daybook drill-down, Trial Balance, P&L, Balance Sheet, Dead Stock & Auditor Mode CSV |
+| **`F7`** | **Purchases & Inward** | Supplier purchase bill entry, FIFO COGS tracking & automated GSTR-2B reconciliation |
+| **`F8`** | **Reprint & Bill History** | Instant Thermal (`80mm`/`58mm`) or Laser (`A4`/`A5`) invoice reprint studio |
+| **`F9`** | **Receive Payment / Vasooli** | Collect customer credit balances, record vouchers & manage cheque entries |
+| **`F10`** | **Settings & Integrations** | Business profile, GSTIN, UPI ID, printers, Smart Soundbox, backups & licensing |
+| **`F11`** | **Customer 2nd Display** | Toggle customer-facing dual monitor live cart, savings banner & dynamic UPI QR |
+| **`F12`** | **Save & Silent Print** | Complete POS checkout, print receipt silently & open cash drawer |
+
+---
+
+## System Requirements
+
+| Component | Minimum | Recommended (Busy Counters) |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 (64-bit) | Windows 10 / 11 (64-bit, updated) |
+| **Processor** | Dual-core x64 CPU (2.0 GHz+) | Quad-core Intel i3 / Ryzen 3 or higher |
+| **Memory (RAM)** | 4 GB RAM | 8 GB RAM |
+| **Storage** | 250 MB free disk space | 1 GB+ SSD (for daily AES-256 backups) |
+| **Display** | `1366 × 768` | `1920 × 1080` (+ optional 2nd customer monitor) |
+| **Peripherals** | Any USB barcode scanner / Windows printer | 80mm/58mm Thermal + A4 Laser + Counter speaker |
+
+---
+
+## Documentation & Printable Guides
+
+For clean deployment and strict security separation, this public repository contains **client-facing documentation only** (internal publisher/licensing manuals are maintained privately outside this repository).
+
+| Guide | Markdown | Printable Branded PDF | Best For |
+| :--- | :---: | :---: | :--- |
+| **Installation & Setup Guide** | [`INSTALL_GUIDE.md`](./INSTALL_GUIDE.md) | [`ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf) | First-time Windows install, SHA-256 verify, upgrades & troubleshooting |
+| **Client Quick Start Handbook** | [`Client_QuickStart.md`](./Client_QuickStart.md) | [`ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) | Counter staff onboarding, Soundbox, 2nd display, licensing & backup recovery |
+| **1-Page POS Shortcuts Card** | — | [`ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf) | Printing & laminating right beside the retail counter monitor |
+| **Changelog & Release Notes** | [`CHANGELOG.md`](./CHANGELOG.md) | — | Full version history from `v2.4.0` through `v3.1.0` |
+| **Security & Privacy Policy** | [`SECURITY.md`](./SECURITY.md) | — | Ed25519 licensing, AES-256 backups, checksum verification & disclosure |
+| **Interactive Web Portal** | [`docs/index.html`](./docs/index.html) | — | Bilingual (English / हिंदी) download & documentation portal (GitHub Pages ready) |
+
+---
+
+## Royal Morpankh Design System (Peacock Edition)
+
+ArthERP Pro v3.1.0 ships with 8 curated theme palettes led by the **Royal Morpankh Signature Theme**:
+
+- **Daytime Light Mode:** Crisp `#F4F7FA` canvas, `#0B253A` deep navy navigation shell, `#0F766E` peacock teal & `#0EA5E9` sapphire accents.
+- **Shift-Ready Dark Mode:** `#08121E` canvas, `#0F1E2E` elevated surface cards, and `#38BDF8` sapphire plume highlights engineered to reduce eye strain during long retail billing shifts.
+- **Accessibility Guaranteed:** Strict **WCAG AA (`>= 4.5:1`)** contrast enforcement via `ensure_contrast()`, bundled typography (`Plus Jakarta Sans`, `Inter`, `DM Sans`, `JetBrains Mono`, `IBM Plex Mono`, `Noto Sans Devanagari`), and crisp `1.75px` Lucide SVG icons.
+
+---
+
+## Support & Licensing — ArthERP Info Solutions
+
+- **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
+- **Email Support:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Official Releases:** [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)
+
+---
+
+<div align="center">
+  <sub>Made with ❤️ for Indian Businesses. • © 2026 <strong>ArthERP Info Solutions</strong> · <a href="./SECURITY.md">Security</a> · <a href="./CHANGELOG.md">Release History</a></sub>
+</div>
