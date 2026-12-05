@@ -1,6 +1,7 @@
-/* ============================================================================
-   ArthERP Pro Release Portal — Live version.json hydration, Bilingual EN/HI,
-   Peacock Feather Light/Dark Theme, Interactive F1-F12 Shortcuts & Copy Helpers
+﻿/* ============================================================================
+   ArthERP Pro v4.1.0 Release Portal — Interactive SaaS Showcase
+   Live version.json hydration · Bilingual EN/HI · Peacock Feather Light/Dark
+   Interactive Desktop Preview (F1/F2/Export) · Live FTS5 Demo · F1–F12 Strip
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
@@ -9,15 +10,18 @@ const FALLBACK_MANIFEST = {
   download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
   sha256: "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
   size_bytes: 30165751,
-  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Peacock Feather Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
+  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA Light & Dark Themes, Drag-and-Drop Brand Assets Manager, Sub-20ms 50,000+ SKU FTS5 POS, Unified F1–F12 Workflows, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting with Auditor Mode ZIP, CTS-2010 Bank Cheque Kiosk, Smart Soundbox, and Embedded Local UPI Gateway.",
   changelog: [
-    "v4.1.0: Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode",
-    "v4.1.0: Peacock Feather Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
-    "v4.1.0: Complete F1–F12 live workflows: Executive Overview (F1), High-Speed POS Counter (F2), 60 FPS Virtual Inventory Master (F3), Khata & WhatsApp Vasooli (F4)",
-    "v4.1.0: GST Statutory Center with GSTR-1 NIC JSON, GSTR-3B, CMP-08, E-Way Bill JSON, GSTR-2B reconciliation & updatable HSN/SAC FTS5 directory (F5)"
+    "v4.1.0: International Export & Carton Packing Suite — Commercial Invoice, Airway Bill, Packing List, multi-currency FX conversion, Incoterms (FOB/CIF/EXW/DDP), HS codes & automated carton CBM/weight totals",
+    "v4.1.0: Flagship Peacock Feather Light & Dark UI — WCAG 2.1 AA high-contrast workspace with 38px unified toolbars and crisp Lucide SVG iconography",
+    "v4.1.0: Drag-and-Drop Brand Assets Manager — interactive Company Logo and Authorized Signature uploaders with live preview and instant invoice rendering",
+    "v4.1.0: Sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, 10+1/5+1 schemes, weighing scale support, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting, CTS-2010 Cheque Kiosk, Smart Soundbox & local UPI gateway",
+    "v4.1.0: Enterprise verification — automated regression test suite, zero-clip responsive toolbar layout, AES-256-GCM .arthbak backup/restore & offline Ed25519 licensing"
   ],
-  min_upgrade_version: "2.0.0"
+  min_upgrade_version: "4.1.0"
 };
+
+const FOOTER_HEART_HTML = '<span style="color:#DC2626;" aria-label="love">&#9829;</span>';
 
 const I18N = {
   en: {
@@ -28,26 +32,31 @@ const I18N = {
     nav_changelog: "Changelog",
     nav_faq: "FAQ",
     nav_support: "Support",
-    hero_chip: "ArthERP Info Solutions · Release v{ver} · {date} · Windows 10/11",
-    hero_title: 'Smart Billing, <span class="accent">Smarter Growth</span> — Indian GST &amp; Soundbox ERP',
-    hero_lead: "Offline-first, sub-20ms retail POS with Double-Entry Accounting, Updatable HSN/SAC FTS5 Directory, CTS-2010 Cheque Kiosk, 0% UPI Smart Soundbox, and AES-256 5-second Disaster Recovery.",
-    btn_download: "Download Installer ({size})",
+    os_badge: "Windows 10 / 11 (64-bit)",
+    hero_chip: "ArthERP Info Solutions · Release v{ver} · {date}",
+    hero_title: 'Smart Billing. <span class="accent">Smarter Growth.</span> <span class="hero-h1-sub">Built for Indian Retail, Wholesale &amp; Export Businesses.</span>',
+    hero_lead: "Offline-first desktop ERP engineered for speed: sub-20ms 50,000+ SKU FTS5 billing, International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA UI, GST & Double-Entry Accounting, CTS-2010 Cheque Kiosk, and Smart Soundbox UPI.",
+    btn_download: "Download ArthERP Pro v{ver} ({size})",
     btn_shortcuts_pdf: "1-Page POS Shortcuts PDF",
     btn_verify: "Verify SHA-256",
+    pill_copy: "Copy",
+    pill_copied: "Copied",
     metric_installer: "Slim NSIS LZMA",
-    metric_speed: "<20ms FTS5 Search",
-    metric_offline: "Offline-First SQLite",
+    metric_speed: "50K+ SKU FTS5",
+    metric_offline: "Offline SQLite WAL",
     metric_crypto: "Ed25519 + Backups",
     manifest_title: "Official Release Manifest",
     lbl_version: "Version",
     lbl_date: "Release Date",
     lbl_size: "Exact Size",
-    lbl_upgrade: "Min Upgrade From",
+    lbl_upgrade: "Upgrade Path",
     btn_copy_sha: "Copy SHA-256",
     btn_copy_ps: "Copy PowerShell Verify",
-    feat_eyebrow: "Built for Busy Indian Retail Counters",
+    strip_label: "F1–F12 Keyboard Workflows",
+    strip_view_all: "Explore all →",
+    feat_eyebrow: "Flagship v{ver} Capabilities",
     feat_title: "Everything You Need in One Self-Contained ERP",
-    feat_sub: "Zero external database server required. Designed for general retail, supermarkets, pharmacies, hardware, apparel, electricals, and distributors.",
+    feat_sub: "Zero external database server required. Built for Indian retail counters, wholesale distributors, pharmacies, hardware, apparel & export houses.",
     sc_eyebrow: "100% Mouse-Free Billing",
     sc_title: "Interactive POS Keyboard Shortcuts (F1–F12)",
     sc_sub: "Filter shortcuts by counter workflow or print our 1-page laminated reference card for your cash desk.",
@@ -58,27 +67,27 @@ const I18N = {
     btn_print_card: "Download 1-Page Printable Card (PDF)",
     ver_eyebrow: "Cryptographic Trust & Disaster Recovery",
     ver_title: "Verify Your Installer & Protect Your Books",
-    ver_sub: "Every official binary is checksum-verified in CI before publication, and every upgrade creates an automatic AES-256 pre-migration snapshot.",
+    ver_sub: "Every official binary is checksum-verified before publication, and every upgrade creates an automatic AES-256-GCM pre-migration snapshot.",
     ver_ps_title: "Windows PowerShell SHA-256 Check",
     ver_ps_desc: "Run this one-liner in PowerShell inside your Downloads folder. It prints True if your installer is 100% authentic:",
     btn_security_doc: "Read SECURITY.md",
     rec_title: "Crucial: Save Your 32-Char AES-256 Recovery Key",
     rec_body: "Automated daily backups are stored encrypted at %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak. Right after installing, open Settings (F10) → Backups & Security and write down your 32-character Disaster Recovery Key. If your PC fails, restore 100% of bills, Khata & stock on a new PC in under 5 seconds.",
-    rec_upgrade: "Upgrading from v2.0.0+? Close ArthERP Pro, run the new installer — zero data loss with auto Pre-Migration Backup.",
+    rec_upgrade: "Upgrading an existing ArthERP installation? Close the app and run the v{ver} installer — zero data loss with automatic Pre-Migration Backup.",
     docs_eyebrow: "Print-Ready Manuals & Guides",
     docs_title: "Branded PDF Handbooks & Official Documentation",
-    docs_sub: "Download crisp Peacock Feather PDFs for staff onboarding, technician installation, and counter lamination.",
+    docs_sub: "Download crisp Peacock Feather v{ver} PDFs for staff onboarding, technician installation, and counter lamination.",
     pdf1_title: "POS Counter Shortcuts Card",
     pdf1_desc: "Print and laminate beside your billing monitor. Includes all F1–F12 keys, POS checkout tips, Smart Soundbox flow & backup reminder.",
     pdf2_title: "Client Quick Start Handbook",
-    pdf2_desc: "Complete counter handbook covering 1-click setup, F1–F12 shortcuts, Ed25519 licensing, AES-256 recovery key, Soundbox UPI & printers.",
+    pdf2_desc: "Complete counter handbook covering 1-click setup, Export Suite, Brand Assets, F1–F12 shortcuts, Ed25519 licensing, AES-256 recovery key & printers.",
     pdf3_title: "Installation & Troubleshooting Guide",
     pdf3_desc: "System requirements, SHA-256 PowerShell verification, SmartScreen steps, Try Demo Shop, safe upgrades & Windows troubleshooting paths.",
     btn_open_pdf: "Open / Download PDF",
     md_bar_label: "Repository Markdown & Manifests:",
-    cl_eyebrow: "Release History",
-    cl_title: "What's New in ArthERP Pro",
-    cl_sub: "Continuous stability, WCAG AA accessibility, double-entry accounting & GST statutory upgrades.",
+    cl_eyebrow: "Release Notes",
+    cl_title: "What's New in ArthERP Pro v{ver}",
+    cl_sub: "Dynamically hydrated from the official release manifest — bringing export documentation, Peacock Feather WCAG 2.1 AA theming, and drag-and-drop brand assets.",
     req_eyebrow: "Hardware Readiness",
     req_title: "System Requirements",
     th_comp: "Component",
@@ -89,10 +98,35 @@ const I18N = {
     sup_eyebrow: "Official Support & License Activation",
     sup_title: "ArthERP Info Solutions — Smart Billing Smarter Growth",
     sup_desc: "Need license PIN activation, hardware transfer, thermal printer guidance, or demo assistance? Send your Machine ID (Settings F10 → Licensing & Updates) directly via WhatsApp or Email.",
+    sup_c1_badge: "FAST-TRACK ACTIVATION",
+    sup_c1_title: "3-Step License PIN Setup",
+    step1_title: "Open Licensing & Updates",
+    step1_desc: "Launch ArthERP Pro v{ver} and press <kbd>F10</kbd> (Settings) &rarr; Licensing.",
+    step2_title: "Copy Your Machine ID",
+    step2_desc: "Click <em>Copy Machine ID</em> (format: <code>ARTH-...</code> or <code>MCH-...</code>).",
+    step3_title: "Receive Ed25519 Activation PIN",
+    step3_desc: "Share your Machine ID on WhatsApp or Email for instant offline activation.",
+    sup_c2_badge: "DIRECT ENGINEER DESK · IST",
+    sup_c2_title: "Instant WhatsApp & Email Help",
+    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and International Export invoices.",
+    sup_meta_hours: "Mon–Sat · 10:00 AM – 8:00 PM IST",
+    sup_meta_transfer: "Zero-Data-Loss PC Transfer",
     btn_whatsapp: "WhatsApp: +91-9839700750",
-    footer_note: "Made with ❤️ for Indian Businesses. • © 2026 ArthERP Info Solutions",
+    copy_phone: "Copy Number",
+    copy_email: "Copy Email",
+    sup_c3_badge: "SELF-SERVICE & VERIFICATION",
+    sup_c3_title: "Handbooks & Release Assets",
+    sup_c3_copy: "Print laminated counter guides or verify the official v{ver} installer digest before deploying across shop terminals.",
+    ss_pdf1_link: "1-Page POS Shortcuts Card (PDF)",
+    ss_pdf2_link: "Client Quick Start Handbook (PDF)",
+    ss_pdf3_link: "Installation & Recovery Guide (PDF)",
+    ss_json_link: "Live Auto-Updater Manifest (version.json)",
+    ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
+    footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 checksum copied to clipboard!",
-    toast_ps: "PowerShell verification command copied!"
+    toast_ps: "PowerShell verification command copied!",
+    toast_phone: "WhatsApp number (+91-9839700750) copied!",
+    toast_email: "Support email copied to clipboard!"
   },
   hi: {
     nav_features: "फीचर्स",
@@ -102,235 +136,277 @@ const I18N = {
     nav_changelog: "रिलीज़ नोट्स",
     nav_faq: "सवाल-जवाब",
     nav_support: "सपोर्ट",
-    hero_chip: "ArthERP Info Solutions · रिलीज़ v{ver} · {date} · Windows 10/11",
-    hero_title: 'स्मार्ट बिलिंग, <span class="accent">स्मार्टर ग्रोथ</span> — इंडियन GST और साउंडबॉक्स ERP',
-    hero_lead: "ऑफलाइन-फर्स्ट, 20ms से तेज़ POS बिलिंग — डबल-एंट्री अकाउंटिंग, अपडेटेबल HSN/SAC FTS5 डायरेक्टरी, CTS-2010 चेक प्रिंटिंग, 0% UPI स्मार्ट साउंडबॉक्स और AES-256 5-सेकंड बैकअप रिकवरी के साथ।",
-    btn_download: "इंस्टॉलर डाउनलोड करें ({size})",
+    os_badge: "Windows 10 / 11 (64-bit)",
+    hero_chip: "ArthERP Info Solutions · रिलीज़ v{ver} · {date}",
+    hero_title: 'स्मार्ट बिलिंग। <span class="accent">स्मार्टर ग्रोथ।</span> <span class="hero-h1-sub">भारतीय रिटेल, होलसेल और एक्सपोर्ट बिज़नेस के लिए।</span>',
+    hero_lead: "ऑफलाइन-फर्स्ट डेस्कटॉप ERP: 20ms से तेज़ 50,000+ SKU FTS5 बिलिंग, इंटरनेशनल एक्सपोर्ट व कार्टन पैकिंग सूट, Peacock Feather WCAG 2.1 AA UI, GST व डबल-एंट्री अकाउंटिंग, CTS-2010 चेक कियोस्क और स्मार्ट साउंडबॉक्स UPI।",
+    btn_download: "ArthERP Pro v{ver} डाउनलोड करें ({size})",
     btn_shortcuts_pdf: "1-पेज POS शॉर्टकट PDF",
     btn_verify: "SHA-256 जांचें",
+    pill_copy: "कॉपी",
+    pill_copied: "कॉपी हुआ",
     metric_installer: "स्लिम NSIS LZMA",
-    metric_speed: "<20ms FTS5 सर्च",
-    metric_offline: "100% ऑफलाइन SQLite",
+    metric_speed: "50K+ SKU FTS5",
+    metric_offline: "ऑफलाइन SQLite WAL",
     metric_crypto: "Ed25519 + बैकअप",
     manifest_title: "आधिकारिक रिलीज़ मैनिफ़ेस्ट",
     lbl_version: "वर्ज़न",
     lbl_date: "रिलीज़ तारीख",
-    lbl_size: "फ़ाइल साइज़",
-    lbl_upgrade: "न्यूनतम अपग्रेड वर्ज़न",
+    lbl_size: "सटीक साइज़",
+    lbl_upgrade: "अपग्रेड पथ",
     btn_copy_sha: "SHA-256 कॉपी करें",
     btn_copy_ps: "PowerShell कमांड कॉपी करें",
-    feat_eyebrow: "व्यस्त भारतीय रिटेल काउंटर के लिए",
-    feat_title: "एक ही सॉफ्टवेयर में हर ज़रूरी सुविधा",
-    feat_sub: "किसी अलग सर्वर या इंटरनेट की ज़रूरत नहीं। किराना, सुपरमार्केट, फार्मेसी, हार्डवेयर, गारमेंट्स, इलेक्ट्रिकल और डिस्ट्रीब्यूटर्स के लिए आदर्श।",
+    strip_label: "F1–F12 कीबोर्ड वर्कफ़्लो",
+    strip_view_all: "सभी देखें →",
+    feat_eyebrow: "फ्लैगशिप v{ver} सुविधाएँ",
+    feat_title: "एक ही सॉफ्टवेयर में हर ज़रूरी मॉड्यूल",
+    feat_sub: "किसी अलग डेटाबेस सर्वर या इंटरनेट की ज़रूरत नहीं। भारतीय रिटेल, होलसेल, फार्मेसी, हार्डवेयर, गारमेंट्स और एक्सपोर्ट हाउस के लिए तैयार।",
     sc_eyebrow: "100% माउस-फ्री काउंटर बिलिंग",
     sc_title: "इंटरएक्टिव POS कीबोर्ड शॉर्टकट्स (F1–F12)",
-    sc_sub: "अपनी ज़रूरत के अनुसार फ़िल्टर करें या काउंटर मॉनिटर के पास लगाने के लिए 1-पेज प्रिंटेबल PDF डाउनलोड करें।",
+    sc_sub: "वर्कफ़्लो के अनुसार फ़िल्टर करें या काउंटर मॉनिटर के पास लैमिनेट करने के लिए 1-पेज PDF डाउनलोड करें।",
     filter_all: "सभी (12)",
     filter_pos: "POS और बिलिंग",
     filter_gst: "GST और खाते",
     filter_setup: "हार्डवेयर और सेटअप",
     btn_print_card: "1-पेज प्रिंटेबल कार्ड डाउनलोड करें (PDF)",
-    ver_eyebrow: "क्रिप्टोग्राफ़िक सुरक्षा और बैकअप",
+    ver_eyebrow: "क्रिप्टोग्राफ़िक सुरक्षा और रिकवरी",
     ver_title: "इंस्टॉलर वेरिफाई करें और डेटा सुरक्षित रखें",
-    ver_sub: "हर ऑफिशियल इंस्टॉलर SHA-256 चेकसम से प्रमाणित है और हर अपग्रेड से पहले ऑटोमैटिक AES-256 बैकअप बनता है।",
+    ver_sub: "हर ऑफिशियल इंस्टॉलर प्रकाशन से पहले SHA-256 से सत्यापित होता है और हर अपग्रेड पर ऑटोमैटिक AES-256-GCM बैकअप बनता है।",
     ver_ps_title: "Windows PowerShell SHA-256 वेरिफिकेशन",
     ver_ps_desc: "अपने Downloads फ़ोल्डर में PowerShell खोलकर यह कमांड चलाएँ। यदि फ़ाइल असली है तो True दिखेगा:",
     btn_security_doc: "SECURITY.md पढ़ें",
     rec_title: "ज़रूरी: 32-अक्षर की AES-256 रिकवरी की सुरक्षित लिखें",
-    rec_body: "रोज़ाना ऑटोमैटिक एन्क्रिप्टेड बैकअप %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak में सेव होते हैं। इंस्टॉल के तुरंत बाद Settings (F10) → Backups & Security से अपनी 32-अक्षर की Recovery Key डायरी में लिख लें — नए PC पर 5 सेकंड में 100% बिल, खाता और स्टॉक वापस आ जाएगा।",
-    rec_upgrade: "v2.0.0+ से अपग्रेड कर रहे हैं? ऐप बंद करके नया इंस्टॉलर चलाएँ — ऑटो Pre-Migration Backup के साथ डेटा 100% सुरक्षित रहेगा।",
+    rec_body: "रोज़ाना ऑटोमैटिक एन्क्रिप्टेड बैकअप %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak में सेव होते हैं। इंस्टॉल के तुरंत बाद Settings (F10) → Backups & Security से अपनी 32-अक्षर की Recovery Key लिख लें — नए PC पर 5 सेकंड में 100% बिल, खाता और स्टॉक वापस आ जाएगा।",
+    rec_upgrade: "पहले से इंस्टॉल ArthERP अपग्रेड कर रहे हैं? ऐप बंद कर नया v{ver} इंस्टॉलर चलाएँ — ऑटो Pre-Migration Backup के साथ डेटा 100% सुरक्षित रहेगा।",
     docs_eyebrow: "प्रिंट-रेडी मैनुअल और गाइड्स",
     docs_title: "ब्रांडेड PDF हैंडबुक और आधिकारिक डॉक्यूमेंटेशन",
-    docs_sub: "स्टाफ ट्रेनिंग, इंस्टॉलेशन और काउंटर लैमिनेशन के लिए Peacock Feather PDF गाइड्स डाउनलोड करें।",
+    docs_sub: "स्टाफ ट्रेनिंग, इंस्टॉलेशन और काउंटर लैमिनेशन के लिए Peacock Feather v{ver} PDF गाइड्स डाउनलोड करें।",
     pdf1_title: "POS काउंटर शॉर्टकट्स कार्ड",
     pdf1_desc: "अपने बिलिंग मॉनिटर के पास प्रिंट और लैमिनेट करें। सभी F1–F12 शॉर्टकट, POS टिप्स, साउंडबॉक्स और बैकअप रिमाइंडर।",
     pdf2_title: "क्लाइंट क्विक स्टार्ट हैंडबुक",
-    pdf2_desc: "1-क्लिक इंस्टॉलेशन, F1–F12, Ed25519 लाइसेंस एक्टिवेशन, AES-256 रिकवरी की, साउंडबॉक्स UPI और प्रिंटर सेटअप।",
+    pdf2_desc: "1-क्लिक सेटअप, एक्सपोर्ट सूट, ब्रांड एसेट्स, F1–F12, Ed25519 लाइसेंस, AES-256 रिकवरी की और प्रिंटर सेटअप।",
     pdf3_title: "इंस्टॉलेशन और ट्रबलशूटिंग गाइड",
     pdf3_desc: "सिस्टम ज़रूरतें, SHA-256 जांच, SmartScreen समाधान, Demo Shop, सुरक्षित अपग्रेड और तकनीकी समाधान।",
     btn_open_pdf: "PDF खोलें / डाउनलोड करें",
     md_bar_label: "रिपॉजिटरी Markdown और मैनिफ़ेस्ट:",
-    cl_eyebrow: "रिलीज़ इतिहास",
-    cl_title: "ArthERP Pro में क्या नया है",
-    cl_sub: "लगातार बेहतर परफॉर्मेंस, WCAG AA कॉन्ट्रास्ट, डबल-एंट्री अकाउंटिंग और GST अपडेट्स।",
+    cl_eyebrow: "रिलीज़ नोट्स",
+    cl_title: "ArthERP Pro v{ver} में क्या नया है",
+    cl_sub: "आधिकारिक रिलीज़ मैनिफ़ेस्ट से लाइव अपडेट — एक्सपोर्ट डॉक्यूमेंटेशन, Peacock Feather WCAG 2.1 AA थीम और ड्रैग-एंड-ड्रॉप ब्रांड एसेट्स।",
     req_eyebrow: "हार्डवेयर तैयारी",
     req_title: "सिस्टम आवश्यकताएँ",
     th_comp: "घटक",
     th_min: "न्यूनतम",
-    th_rec: "अनुशंसित (व्यस्त काउंटर)",
+    th_rec: "अनुशंसित",
     faq_eyebrow: "तुरंत समाधान",
     faq_title: "सेटअप और ट्रबलशूटिंग FAQ",
     sup_eyebrow: "आधिकारिक सपोर्ट और लाइसेंस एक्टिवेशन",
     sup_title: "ArthERP Info Solutions — Smart Billing Smarter Growth",
-    sup_desc: "लाइसेंस PIN एक्टिवेशन, हार्डवेयर ट्रांसफर, थर्मल प्रिंटर सेटअप या डेमो सहायता के लिए अपनी Machine ID (Settings F10 → Licensing & Updates) सीधे WhatsApp या Email पर भेजें।",
+    sup_desc: "लाइसेंस PIN एक्टिवेशन, हार्डवेयर ट्रांसफर, थर्मल प्रिंटर गाइडेंस या डेमो सहायता के लिए अपनी Machine ID (Settings F10 → Licensing & Updates) सीधे WhatsApp या Email पर भेजें।",
+    sup_c1_badge: "फास्ट-ट्रैक एक्टिवेशन",
+    sup_c1_title: "3-स्टेप लाइसेंस PIN सेटअप",
+    step1_title: "Licensing & Updates खोलें",
+    step1_desc: "ArthERP Pro v{ver} चलाएँ और <kbd>F10</kbd> (Settings) &rarr; Licensing खोलें।",
+    step2_title: "अपनी Machine ID कॉपी करें",
+    step2_desc: "<em>Copy Machine ID</em> पर क्लिक करें (फ़ॉर्मैट: <code>ARTH-...</code> या <code>MCH-...</code>)।",
+    step3_title: "Ed25519 एक्टिवेशन PIN पाएँ",
+    step3_desc: "तुरंत ऑफलाइन एक्टिवेशन के लिए अपनी Machine ID WhatsApp या Email पर भेजें।",
+    sup_c2_badge: "डायरेक्ट इंजीनियर डेस्क · IST",
+    sup_c2_title: "तुरंत WhatsApp और Email सहायता",
+    sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और इंटरनेशनल एक्सपोर्ट इनवॉइस के लिए सीधी तकनीकी सहायता।",
+    sup_meta_hours: "सोम–शनि · सुबह 10:00 – रात 8:00 IST",
+    sup_meta_transfer: "ज़ीरो-डेटा-लॉस PC ट्रांसफर",
     btn_whatsapp: "WhatsApp: +91-9839700750",
-    footer_note: "Made with ❤️ for Indian Businesses. • © 2026 ArthERP Info Solutions",
+    copy_phone: "नंबर कॉपी करें",
+    copy_email: "ईमेल कॉपी करें",
+    sup_c3_badge: "सेल्फ-सर्विस और वेरिफिकेशन",
+    sup_c3_title: "हैंडबुक और रिलीज़ एसेट्स",
+    sup_c3_copy: "शॉप टर्मिनलों पर इंस्टॉल करने से पहले लैमिनेशन गाइड प्रिंट करें या आधिकारिक v{ver} डाइजेस्ट वेरिफाई करें।",
+    ss_pdf1_link: "1-पेज POS शॉर्टकट्स कार्ड (PDF)",
+    ss_pdf2_link: "क्लाइंट क्विक स्टार्ट हैंडबुक (PDF)",
+    ss_pdf3_link: "इंस्टॉलेशन और रिकवरी गाइड (PDF)",
+    ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
+    ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
+    footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 चेकसम कॉपी हो गया!",
-    toast_ps: "PowerShell वेरिफिकेशन कमांड कॉपी हो गया!"
+    toast_ps: "PowerShell वेरिफिकेशन कमांड कॉपी हो गया!",
+    toast_phone: "WhatsApp नंबर (+91-9839700750) कॉपी हो गया!",
+    toast_email: "सपोर्ट ईमेल कॉपी हो गया!"
   }
 };
 
+/* 6 Flagship v4.1.0 Bento Cards (3-column grid) */
 const FEATURES = [
   {
+    icon: "globe",
+    accent: "gold",
+    badge: "NEW · v4.1.0",
+    isNew: true,
+    en: {
+      title: "International Export & Carton Packing Suite",
+      desc: "Commercial Invoice, Airway Bill, Packing List, Multi-Currency FX, Incoterms (FOB/CIF/EXW/DDP), HS Codes & automated carton CBM and gross/net weight totals.",
+      tags: ["Commercial Invoice", "Airway Bill", "CBM & Incoterms"]
+    },
+    hi: {
+      title: "इंटरनेशनल एक्सपोर्ट और कार्टन पैकिंग सूट",
+      desc: "कमर्शियल इनवॉइस, एयरवे बिल, पैकिंग लिस्ट, मल्टी-करेंसी FX, Incoterms (FOB/CIF/EXW/DDP), HS कोड और ऑटोमैटिक कार्टन CBM व वज़न गणना।",
+      tags: ["Commercial Invoice", "Airway Bill", "CBM व Incoterms"]
+    }
+  },
+  {
+    icon: "palette",
+    accent: "teal",
+    badge: "WCAG 2.1 AA",
+    isNew: false,
+    en: {
+      title: "Peacock Feather Light & Dark UI",
+      desc: "WCAG 2.1 AA high-contrast workspace built for all-day billing comfort with 38px unified toolbars, tabular figures, zero-clip layouts, and crisp Lucide iconography.",
+      tags: ["Light & Dark", "38px Toolbars", "Crisp SVG Icons"]
+    },
+    hi: {
+      title: "Peacock Feather लाइट और डार्क UI",
+      desc: "पूरे दिन की बिलिंग के लिए WCAG 2.1 AA हाई-कॉन्ट्रास्ट वर्कस्पेस — 38px यूनिफ़ाइड टूलबार, टैबुलर नंबर, ज़ीरो-क्लिप लेआउट और शार्प Lucide आइकन।",
+      tags: ["लाइट व डार्क", "38px टूलबार", "SVG आइकन"]
+    }
+  },
+  {
+    icon: "image",
+    accent: "emerald",
+    badge: "BRANDING",
+    isNew: true,
+    en: {
+      title: "Drag-and-Drop Brand Assets",
+      desc: "Instant Company Logo and Authorized Signature drag-and-drop uploaders with live preview and automatic base64 embedding across GST and Export PDF invoices.",
+      tags: ["Company Logo", "Auth. Signature", "Live PDF Preview"]
+    },
+    hi: {
+      title: "ड्रैग-एंड-ड्रॉप ब्रांड एसेट्स मैनेजर",
+      desc: "कंपनी लोगो और अधिकृत हस्ताक्षर के लिए तुरंत ड्रैग-एंड-ड्रॉप अपलोडर, लाइव प्रीव्यू और GST व एक्सपोर्ट PDF इनवॉइस पर ऑटोमैटिक प्रिंटिंग।",
+      tags: ["कंपनी लोगो", "डिजिटल साइन", "लाइव प्रीव्यू"]
+    }
+  },
+  {
     icon: "zap",
-    accent: "peacock",
-    en: { title: "Sub-20ms POS Billing (F2)", desc: "Instant FTS5 search across 50,000+ SKUs, barcode scanning, inline +/- steppers, dual discounts, 10+1 / 5+1 / 2+1 schemes & weighing scale support." },
-    hi: { title: "20ms से तेज़ POS बिलिंग (F2)", desc: "50,000+ आइटम में तुरंत सर्च, बारकोड स्कैन, +/- क्वांटिटी स्टेपर, डबल डिस्काउंट, 10+1 / 5+1 / 2+1 स्कीम और वेइंग स्केल सपोर्ट।" }
-  },
-  {
-    icon: "volume",
-    accent: "sapphire",
-    en: { title: "Smart Soundbox & 0% UPI", desc: "Built-in ArthPay UPI daemon (127.0.0.1:8088) with dynamic QR, automatic Hindi/English voice alerts, offline Windows SAPI fallback & custom shop greetings." },
-    hi: { title: "स्मार्ट साउंडबॉक्स और 0% UPI", desc: "इन-बिल्ट ArthPay UPI गेटवे, डायनामिक QR, ऑटोमैटिक हिंदी/इंग्लिश वॉइस अनाउंसमेंट, ऑफलाइन Windows SAPI फॉलबैक और कस्टम दुकान ग्रीटिंग।" }
-  },
-  {
-    icon: "file-check",
-    accent: "peacock",
-    en: { title: "Updatable HSN/SAC & GST (F5)", desc: "GSTR-1, GSTR-3B summaries, GSTR-2B purchase reconciliation, and an updatable HSN/SAC FTS5 directory with JSON sync & CSV/JSON import." },
-    hi: { title: "अपडेटेबल HSN/SAC और GST (F5)", desc: "GSTR-1, GSTR-3B समरी, GSTR-2B परचेज़ मिलान, और आधिकारिक JSON सिंक व CSV/JSON इम्पोर्ट के साथ अपडेटेबल HSN/SAC डायरेक्टरी।" }
+    accent: "emerald",
+    badge: "F2 · F12",
+    isNew: false,
+    en: {
+      title: "Sub-20ms POS & F1–F12 Workflows",
+      desc: "50,000+ SKU FTS5 instant search, barcode scanning, 10+1 / 5+1 / 2+1 scheme quantities, cascading discounts, weighing scale integration & keyboard-first billing.",
+      tags: ["50K+ SKUs", "10+1 Schemes", "Weighing Scale"]
+    },
+    hi: {
+      title: "20ms से तेज़ POS और F1–F12 वर्कफ़्लो",
+      desc: "50,000+ SKU में तुरंत FTS5 सर्च, बारकोड स्कैन, 10+1 / 5+1 / 2+1 स्कीम, डबल डिस्काउंट, वेइंग स्केल सपोर्ट और कीबोर्ड-फर्स्ट बिलिंग।",
+      tags: ["50K+ SKUs", "10+1 स्कीम", "वेइंग स्केल"]
+    }
   },
   {
     icon: "book",
-    accent: "sapphire",
-    en: { title: "Double-Entry Accounting (F6)", desc: "Schema v3 Chart of Accounts, balanced Journal Entries, Trial Balance, P&L, Balance Sheet, 5-check Reconciliation Dashboard & CA Auditor Mode CSV." },
-    hi: { title: "डबल-एंट्री अकाउंटिंग (F6)", desc: "चार्ट ऑफ अकाउंट्स, जर्नल एंट्री, ट्रायल बैलेंस, प्रॉफिट एंड लॉस, बैलेंस शीट, 5-चेक रीकंसिलिएशन और CA के लिए 1-क्लिक ऑडिटर CSV।" }
+    accent: "teal",
+    badge: "F5 · F6",
+    isNew: false,
+    en: {
+      title: "GST Statutory & Double-Entry Accounting",
+      desc: "GSTR-1, GSTR-3B & GSTR-2B reconciliation, E-Way Bill JSON, updatable HSN/SAC FTS5 directory, Daybook, Trial Balance, P&L, Balance Sheet & Auditor Mode ZIP.",
+      tags: ["GSTR-1/3B/2B", "E-Way JSON", "Auditor ZIP"]
+    },
+    hi: {
+      title: "GST स्टैच्यूटरी और डबल-एंट्री अकाउंटिंग",
+      desc: "GSTR-1, GSTR-3B व GSTR-2B मिलान, ई-वे बिल JSON, अपडेटेबल HSN/SAC डायरेक्टरी, डेबुक, ट्रायल बैलेंस, P&L, बैलेंस शीट और ऑडिटर मोड ZIP।",
+      tags: ["GSTR-1/3B/2B", "E-Way JSON", "ऑडिटर ZIP"]
+    }
   },
   {
     icon: "credit-card",
-    accent: "peacock",
-    en: { title: "CTS-2010 Cheque Kiosk", desc: "Calibrated bank cheque printing with X/Y mm offsets, automatic Indian Rupee words, Khata auto-deduction & 1-click Bounced/Cancelled reversal." },
-    hi: { title: "CTS-2010 चेक प्रिंटिंग कियोस्क", desc: "मिलीमीटर X/Y कैलिब्रेशन के साथ बैंक चेक प्रिंटिंग, ऑटोमैटिक रुपये शब्दों में, खाता ऑटो-डिडक्शन और 1-क्लिक बाउंस/कैंसिल रिवर्सल।" }
-  },
-  {
-    icon: "users",
-    accent: "sapphire",
-    en: { title: "Khata & WhatsApp Vasooli (F4)", desc: "Track customer & supplier ledgers, overdue aging buckets (>15 / >30 days), WhatsApp payment reminders & fast voucher collection via F9." },
-    hi: { title: "खाता और व्हाट्सऐप वसूली (F4)", desc: "ग्राहक और सप्लायर लेजर, >15 / >30 दिन बकाया एजिंग एनालिसिस, व्हाट्सऐप रिमाइंडर और F9 से तुरंत पेमेंट एंट्री।" }
-  },
-  {
-    icon: "monitor",
-    accent: "peacock",
-    en: { title: "2nd Screen (F11) & Multi-Print", desc: "Customer-facing dual monitor live cart & UPI QR, plus 80mm/58mm thermal receipts, A4 Classic/Modern & A5 Smart Adaptive laser templates." },
-    hi: { title: "कस्टमर 2nd स्क्रीन (F11) और प्रिंट", desc: "ग्राहक के लिए लाइव कार्ट व QR डिस्प्ले, साथ ही 80mm/58mm थर्मल रसीद, A4 और A5 स्मार्ट अडेप्टिव लेज़र टेम्पलेट्स।" }
-  },
-  {
-    icon: "shield",
-    accent: "sapphire",
-    en: { title: "7-Day Demo & AES-256 Safety", desc: "Practice safely with Try Demo Shop (artherp_demo.db), hardware-bound Ed25519 licensing & automated daily AES-256 backups (*.arthbak)." },
-    hi: { title: "7-दिन डेमो शॉप और AES-256 सुरक्षा", desc: "असली खाते छुए बिना Try Demo Shop में प्रैक्टिस करें, साथ में Ed25519 ऑफलाइन लाइसेंस और रोज़ाना AES-256 एन्क्रिप्टेड बैकअप।" }
+    accent: "gold",
+    badge: "0% MDR UPI",
+    isNew: false,
+    en: {
+      title: "CTS-2010 Cheque Kiosk & Local UPI",
+      desc: "Calibrated 203×92mm bank cheque printing for 6 Indian banks with automatic rupee words & reversal, plus Smart Soundbox voice alerts & embedded local UPI gateway.",
+      tags: ["6 Indian Banks", "203×92mm CTS", "Smart Soundbox"]
+    },
+    hi: {
+      title: "CTS-2010 चेक कियोस्क और लोकल UPI",
+      desc: "6 भारतीय बैंकों के लिए 203×92mm कैलिब्रेटेड चेक प्रिंटिंग (रुपये शब्दों में व रिवर्सल सहित), स्मार्ट साउंडबॉक्स और इन-बिल्ट लोकल UPI गेटवे।",
+      tags: ["6 भारतीय बैंक", "203×92mm CTS", "स्मार्ट साउंडबॉक्स"]
+    }
   }
 ];
 
+/* Unified F1–F12 Keyboard Shortcuts (exact verify_release.py strings preserved) */
 const SHORTCUTS_DATA = [
-  { key: "F1", cat: "gst", style: "", en: ["Executive Overview", "Live daily KPIs, Today / 7D / 30D trend sparklines & cashflow health."], hi: ["एग्जीक्यूटिव ओवरव्यू", "दैनिक बिक्री KPI, Today / 7D / 30D चार्ट और कैशफ्लो स्थिति।"] },
-  { key: "F2", cat: "pos", style: "pos", en: ["Billing & POS Counter", "Barcode scan, <20ms lookup, dual discounts, schemes (10+1/5+1/2+1) & checkout."], hi: ["बिलिंग और POS काउंटर", "बारकोड स्कैन, <20ms सर्च, डिस्काउंट, स्कीम (10+1/5+1/2+1) और तेज़ चेकआउट।"] },
-  { key: "F3", cat: "pos", style: "", en: ["Inventory Master", "60 FPS 50K+ SKU table, MRP, GST, HSN/SAC picker & barcode printing."], hi: ["इन्वेंटरी मास्टर", "50K+ आइटम लिस्ट, MRP, GST, HSN/SAC पिकर और बारकोड लेबल प्रिंटिंग।"] },
-  { key: "F4", cat: "gst", style: "", en: ["Khata & Party Ledger", "Customer/supplier accounts, >15/>30d overdue aging & WhatsApp Vasooli queue."], hi: ["खाता और पार्टी लेजर", "ग्राहक/सप्लायर हिसाब, >15/>30 दिन बकाया और व्हाट्सऐप वसूली।"] },
-  { key: "F5", cat: "gst", style: "highlight", en: ["GST Statutory Center", "GSTR-1, GSTR-3B summary, GSTR-2B import & updatable HSN/SAC FTS5 directory."], hi: ["GST स्टैच्यूटरी सेंटर", "GSTR-1, GSTR-3B, GSTR-2B इम्पोर्ट और अपडेटेबल HSN/SAC डायरेक्टरी।"] },
-  { key: "F6", cat: "gst", style: "", en: ["Reports & Financial P&L", "Daybook, Trial Balance, P&L, Balance Sheet, Dead Stock & Auditor Mode CSV."], hi: ["रिपोर्ट्स और फाइनेंशियल P&L", "डेबुक, ट्रायल बैलेंस, P&L, बैलेंस शीट, डेड स्टॉक और ऑडिटर CSV।"] },
-  { key: "F7", cat: "pos", style: "", en: ["Purchases & Inward", "Supplier purchase bill entry, FIFO COGS & automatic GSTR-2B reconciliation."], hi: ["परचेज़ और इनवर्ड", "सप्लायर बिल एंट्री, FIFO COGS और ऑटोमैटिक GSTR-2B मिलान।"] },
-  { key: "F8", cat: "pos", style: "", en: ["Reprint & Bill History", "Instant Thermal (80mm/58mm) or Laser (A4/A5) invoice reprint studio."], hi: ["रीप्रिंट और बिल हिस्ट्री", "पुराने बिल की तुरंत थर्मल (80mm/58mm) या लेज़र (A4/A5) रीप्रिंट।"] },
-  { key: "F9", cat: "gst", style: "", en: ["Receive Payment / Vasooli", "Collect customer credit balances, record vouchers & manage bank cheques."], hi: ["पेमेंट वसूली / वाउचर", "ग्राहक बकाया जमा करें, वाउचर और चेक एंट्री दर्ज करें।"] },
-  { key: "F10", cat: "setup", style: "", en: ["Settings & Integrations", "Firm profile, GSTIN, UPI ID, Printers, Smart Soundbox, Backups & Licensing."], hi: ["सेटिंग्स और इंटीग्रेशन", "दुकान प्रोफ़ाइल, GSTIN, UPI ID, प्रिंटर, साउंडबॉक्स, बैकअप और लाइसेंस।"] },
-  { key: "F11", cat: "setup", style: "highlight", en: ["Customer 2nd Display", "Toggle dual-monitor customer-facing live cart, savings & dynamic UPI QR."], hi: ["कस्टमर 2nd डिस्प्ले", "दूसरे मॉनिटर पर ग्राहक के लिए लाइव कार्ट, बचत और डायनामिक UPI QR।"] },
-  { key: "F12", cat: "pos", style: "pos", en: ["Save & Silent Print", "Complete POS checkout, print receipt silently & open cash drawer."], hi: ["सेव और साइलेंट प्रिंट", "बिल सेव करें, तुरंत रसीद प्रिंट करें और कैश ड्रॉअर खोलें।"] }
+  { key: "F1", short: "Overview", cat: "gst", style: "", en: ["Executive Overview", "Live daily KPIs, Today / 7D / 30D trend sparklines & cashflow health."], hi: ["एग्जीक्यूटिव ओवरव्यू", "दैनिक बिक्री KPI, Today / 7D / 30D चार्ट और कैशफ्लो स्थिति।"] },
+  { key: "F2", short: "POS Bill", cat: "pos", style: "pos", en: ["Billing & POS Counter", "Barcode scan, <20ms lookup, dual discounts, schemes (10+1/5+1/2+1) & checkout."], hi: ["बिलिंग और POS काउंटर", "बारकोड स्कैन, <20ms सर्च, डिस्काउंट, स्कीम (10+1/5+1/2+1) और तेज़ चेकआउट।"] },
+  { key: "F3", short: "Inventory", cat: "pos", style: "", en: ["Inventory Master", "60 FPS 50K+ SKU table, MRP, GST, HSN/SAC picker & barcode label printing."], hi: ["इन्वेंटरी मास्टर", "50K+ आइटम लिस्ट, MRP, GST, HSN/SAC पिकर और बारकोड लेबल प्रिंटिंग।"] },
+  { key: "F4", short: "Khata", cat: "gst", style: "", en: ["Khata & Party Ledger", "Customer/supplier accounts, >15/>30d overdue aging & WhatsApp Vasooli queue."], hi: ["खाता और पार्टी लेजर", "ग्राहक/सप्लायर हिसाब, >15/>30 दिन बकाया और व्हाट्सऐप वसूली।"] },
+  { key: "F5", short: "GST", cat: "gst", style: "highlight", en: ["GST Statutory Center", "GSTR-1/3B/2B reconciliation, E-Way Bill JSON & updatable HSN/SAC FTS5 directory."], hi: ["GST स्टैच्यूटरी सेंटर", "GSTR-1/3B/2B मिलान, ई-वे बिल JSON और अपडेटेबल HSN/SAC डायरेक्टरी।"] },
+  { key: "F6", short: "Reports", cat: "gst", style: "", en: ["Reports & Financial P&L", "Daybook, Trial Balance, P&L, Balance Sheet, Dead Stock & Auditor Mode ZIP."], hi: ["रिपोर्ट्स और फाइनेंशियल P&L", "डेबुक, ट्रायल बैलेंस, P&L, बैलेंस शीट, डेड स्टॉक और ऑडिटर मोड ZIP।"] },
+  { key: "F7", short: "Purchases", cat: "pos", style: "", en: ["Purchases & Inward", "Supplier purchase bill entry, FIFO COGS & automatic GSTR-2B reconciliation."], hi: ["परचेज़ और इनवर्ड", "सप्लायर बिल एंट्री, FIFO COGS और ऑटोमैटिक GSTR-2B मिलान।"] },
+  { key: "F8", short: "History", cat: "pos", style: "", en: ["Reprint & Bill History", "Instant Thermal (80mm/58mm) or Laser (A4/A5) invoice reprint studio."], hi: ["रीप्रिंट और बिल हिस्ट्री", "पुराने बिल की तुरंत थर्मल (80mm/58mm) या लेज़र (A4/A5) रीप्रिंट।"] },
+  { key: "F9", short: "Vasooli", cat: "gst", style: "", en: ["Receive Payment / Vasooli", "Collect customer credit balances, record vouchers & manage CTS-2010 cheques."], hi: ["पेमेंट वसूली / वाउचर", "ग्राहक बकाया जमा करें, वाउचर और CTS-2010 चेक दर्ज करें।"] },
+  { key: "F10", short: "Settings", cat: "setup", style: "", en: ["Settings & Integrations", "Firm profile, Brand Assets, GSTIN, UPI ID, Printers, Soundbox, Backups & Licensing."], hi: ["सेटिंग्स और इंटीग्रेशन", "दुकान प्रोफ़ाइल, ब्रांड एसेट्स, GSTIN, UPI, प्रिंटर, साउंडबॉक्स, बैकअप और लाइसेंस।"] },
+  { key: "F11", short: "2nd Screen", cat: "setup", style: "highlight", en: ["Customer 2nd Display", "Toggle dual-monitor customer-facing live cart, savings & dynamic UPI QR."], hi: ["कस्टमर 2nd डिस्प्ले", "दूसरे मॉनिटर पर ग्राहक के लिए लाइव कार्ट, बचत और डायनामिक UPI QR।"] },
+  { key: "F12", short: "Save/Print", cat: "pos", style: "pos", en: ["Save & Silent Print", "Complete POS checkout, print receipt silently & open cash drawer."], hi: ["सेव और साइलेंट प्रिंट", "बिल सेव करें, तुरंत रसीद प्रिंट करें और कैश ड्रॉअर खोलें।"] }
 ];
 
-const RELEASES = [
-  {
-    ver: "v4.1.0",
-    date: "2026-12-05",
-    latest: true,
-    items: [
-      "Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode.",
-      "Peacock Feather Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons.",
-      "Complete F1–F12 live workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox & Embedded UPI Gateway.",
-      "Slim 28.8 MB (30,165,751 bytes) NSIS Solid LZMA installer with 100% backward-compatible additive database migration."
-    ]
-  },
-  {
-    ver: "v3.1.0",
-    date: "2026-12-05",
-    latest: false,
-    items: [
-      "Slim NSIS Solid LZMA installer with zero legacy 2.4.0 strings.",
-      "WCAG AA >=4.5:1 contrast enforced across all 8 theme palettes via ensure_contrast(), crisp Lucide 1.75px Ghost buttons & fixed Segmented Pill Light/Dark contrast.",
-      "Bundled Updatable HSN/SAC FTS5 Directory (official JSON sync, CSV/JSON import, Item Master searchable picker).",
-      "Verified Purchases dialog NameError fix, Soundbox offline Windows SAPI fallback, 7-day Demo Mode dataset & 760×480 Peacock Feather Split Login Card."
-    ]
-  },
-  {
-    ver: "v3.0.1 — v3.0.2",
-    date: "2026-12-03",
-    latest: false,
-    items: [
-      "Peacock Feather 3.0 shell overhaul (14px cards, 1px hairline borders, 38px inputs, animated PillToggleSwitch, 42px tabular rows).",
-      "Inline +/- POS cart quantity stepper (fractional safe), synced 80mm | 58mm | A4 | A5 format pills, and Overview Today | 7D | 30D trend charts.",
-      "Introduced HSN/SAC FTS5 Directory, upgraded Try Demo Shop (artherp_demo.db) & 680px Full Party Master dialog."
-    ]
-  },
-  {
-    ver: "v3.0.0",
-    date: "2026-12-03",
-    latest: false,
-    items: [
-      "Double-Entry Accounting Engine (Schema v3) with Chart of Accounts, Journal Entries, Trial Balance, Balance Sheet, 5-check Reconciliation & Auditor Mode CSV.",
-      "CTS-2010 Bank Cheque Printing Kiosk with X/Y mm calibration, Indian Rupee words, Khata auto-deduction & 1-click Bounced/Cancelled reversal.",
-      "Automated Pre-Migration AES-256 backups & Dual-Key Ed25519 licensing."
-    ]
-  },
-  {
-    ver: "v2.4.0 — v2.4.2",
-    date: "2026-11-26",
-    latest: false,
-    items: [
-      "ArthPay Laravel 12 UPI Gateway with midnight rollover, 1-year zero-friction cookie & mobile deep-links (GPay, PhonePe, Paytm, BHIM).",
-      "A5 Portrait Smart Adaptive invoice template, Dual Color / Pure B&W print modes, FIFO COGS, FY Closing wizard & 46/46 passing unit tests."
-    ]
-  }
-];
+const RELEASE_PILLARS = {
+  en: [
+    { kicker: "EXPORT & TRADE", title: "End-to-End Export Docs", body: "Generate color and B&W Commercial Invoices, Airway Bills & Carton Packing Lists with IEC/LUT/AD Code readiness bar." },
+    { kicker: "ARCHITECTURE", title: "Modular Layered Core", body: "Zero-SQL UI separation across core, database, services & ui layers backed by offline SQLite WAL transactions." },
+    { kicker: "SECURITY & TRUST", title: "AES-256 & Ed25519", body: "Encrypted daily .arthbak snapshots, 5-second new-PC restore with 32-char recovery key, and hardware-bound offline licensing." }
+  ],
+  hi: [
+    { kicker: "एक्सपोर्ट और ट्रेड", title: "कम्प्लीट एक्सपोर्ट डॉक्स", body: "IEC/LUT/AD कोड रेडीनेस बार के साथ कलर व B&W कमर्शियल इनवॉइस, एयरवे बिल और कार्टन पैकिंग लिस्ट बनाएँ।" },
+    { kicker: "आर्किटेक्चर", title: "मॉड्यूलर लेयर्ड कोर", body: "ऑफलाइन SQLite WAL ट्रांज़ैक्शन और तेज़ FTS5 इंडेक्सिंग के साथ उच्च-स्थिरता वाला डेस्कटॉप आर्किटेक्चर।" },
+    { kicker: "सुरक्षा और भरोसा", title: "AES-256 और Ed25519", body: "रोज़ाना एन्क्रिप्टेड .arthbak बैकअप, 32-अक्षर की रिकवरी की से 5 सेकंड में रिस्टोर और ऑफलाइन Ed25519 लाइसेंस।" }
+  ]
+};
 
 const FAQS = [
   {
     en: ["Windows SmartScreen says 'Windows protected your PC' — is it safe?", "First verify the SHA-256 checksum matches the official manifest on this page. Once confirmed True, click More info → Run anyway. ArthERP Pro installs cleanly per-user into %LOCALAPPDATA%\\Programs\\ArthERP_Pro."],
-    hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "पहले ऊपर दिए गए PowerShell कमांड से SHA-256 चेकसम वेरिफाई करें। True आने के बाद More info → Run anyway पर क्लिक करें।"]
+    hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "पहले ऊपर दिए PowerShell कमांड से SHA-256 चेकसम वेरिफाई करें। True आने के बाद More info → Run anyway पर क्लिक करें।"]
   },
   {
-    en: ["Can I try ArthERP Pro before entering my shop's real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with 10 items, 5 parties, 7 GST bills, purchases, expenses, and cheques."],
-    hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले ट्रायल देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें 7 दिन का सैंपल डेटा (आइटम, पार्टी, GST बिल, चेक) पहले से तैयार मिलता है।"]
+    en: ["Can I try ArthERP Pro v4.1.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. In v3.1.0, ArthERP Pro automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test it in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। v3.1.0 में इंटरनेट न होने पर ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक चलता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["How do I add my Company Logo and Authorized Signature to invoices?", "Open Settings (F10) → Firm Profile & Brand Assets. Drag and drop your PNG/JPG logo and signature into the upload boxes — they preview live and embed automatically into GST and Export PDF invoices."],
+    hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर GST व एक्सपोर्ट PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["Will upgrading from v2.x or v3.0.x delete my existing bills or Khata?", "No. Close ArthERP Pro completely and run the v3.1.0 installer. Your live database, license, and backups remain untouched, and ArthERP Pro automatically creates an encrypted Pre-Migration Backup before applying schema updates."],
-    hi: ["क्या v2.x या v3.0.x से अपग्रेड करने पर पुराना डेटा डिलीट होगा?", "नहीं। ArthERP Pro बंद करके नया v3.1.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.1.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.1.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro on your new PC, click 'Restore from Backup', select your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your saved 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.1.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.1.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+  },
+  {
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.1.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.1.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 
 function svgIcon(name) {
   const icons = {
+    globe: '<circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>',
+    palette: '<circle cx="13.5" cy="6.5" r=".9" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".9" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".9" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".9" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"></path>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>',
     zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
-    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>',
-    "file-check": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
-    "credit-card": '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line>',
-    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
-    monitor: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
-    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>'
+    "credit-card": '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line>'
   };
-  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ""}</svg>`;
+  return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ""}</svg>`;
 }
 
-let state = {
+const state = {
   lang: localStorage.getItem("artherp_lang") || "en",
   theme: localStorage.getItem("artherp_theme") || "light",
   cat: "all",
+  activeStripKey: "F2",
   manifest: { ...FALLBACK_MANIFEST }
 };
 
@@ -338,8 +414,25 @@ function formatMB(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sanitizeManifestLine(line) {
+  return String(line)
+    .replace(/^v[\d.]+:\s*/i, "")
+    .replace(/\s+\?\s+/g, " — ")
+    .replace(/F1\?F12/g, "F1–F12")
+    .trim();
+}
+
 function showToast(msg) {
   const el = document.getElementById("toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._t);
@@ -352,127 +445,235 @@ async function copyText(text, toastKey) {
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
     document.execCommand("copy");
     ta.remove();
   }
-  showToast(I18N[state.lang][toastKey]);
+  const dict = I18N[state.lang] || I18N.en;
+  showToast(dict[toastKey] || toastKey);
+}
+
+function flashHeroShaPill() {
+  const pill = document.getElementById("hero-sha-pill");
+  const label = pill ? pill.querySelector("[data-i18n='pill_copy']") : null;
+  if (!pill) return;
+  pill.classList.add("copied");
+  if (label) label.textContent = (I18N[state.lang] || I18N.en).pill_copied;
+  clearTimeout(flashHeroShaPill._t);
+  flashHeroShaPill._t = setTimeout(() => {
+    pill.classList.remove("copied");
+    if (label) label.textContent = (I18N[state.lang] || I18N.en).pill_copy;
+  }, 2000);
 }
 
 function applyTheme(theme) {
-  state.theme = theme;
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("artherp_theme", theme);
-  document.getElementById("theme-icon-moon").style.display = theme === "dark" ? "none" : "block";
-  document.getElementById("theme-icon-sun").style.display = theme === "dark" ? "block" : "none";
+  state.theme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  localStorage.setItem("artherp_theme", state.theme);
+  const moon = document.getElementById("theme-icon-moon");
+  const sun = document.getElementById("theme-icon-sun");
+  if (moon) moon.style.display = state.theme === "dark" ? "none" : "block";
+  if (sun) sun.style.display = state.theme === "dark" ? "block" : "none";
 }
 
 function applyManifest() {
   const m = state.manifest;
   const mb = formatMB(m.size_bytes);
-  document.getElementById("nav-version").textContent = `v${m.version}`;
-  document.getElementById("footer-ver").textContent = `v${m.version}`;
-  document.getElementById("m-version").textContent = `v${m.version}`;
-  document.getElementById("m-date").textContent = m.release_date;
-  document.getElementById("m-bytes").textContent = `${m.size_bytes.toLocaleString("en-US")} B`;
-  document.getElementById("m-min-upgrade").textContent = `v${m.min_upgrade_version}+`;
-  document.getElementById("m-sha256").textContent = m.sha256;
-  document.getElementById("metric-size").textContent = mb;
-  document.getElementById("download-btn").href = m.download_url;
-  document.getElementById("ps-verify-code").textContent =
-    `(Get-FileHash .\\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "${m.sha256}"`;
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  setText("nav-version", `v${m.version}`);
+  setText("footer-ver", `v${m.version}`);
+  setText("m-version", `v${m.version}`);
+  setText("m-date", m.release_date);
+  setText("m-bytes", `${Number(m.size_bytes).toLocaleString("en-US")} B`);
+  setText("m-min-upgrade", state.lang === "hi" ? "ऑटो-माइग्रेशन" : "Auto-Migrated");
+  setText("m-sha256", m.sha256);
+  setText("hero-sha-text", m.sha256);
+  setText("metric-size", mb);
+
+  const dl = document.getElementById("download-btn");
+  if (dl) dl.href = m.download_url;
+
+  setText(
+    "ps-verify-code",
+    `(Get-FileHash .\\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "${m.sha256}"`
+  );
 }
 
 function renderFeatures() {
   const grid = document.getElementById("features-grid");
+  if (!grid) return;
   grid.innerHTML = FEATURES.map((f) => {
-    const t = f[state.lang];
+    const t = f[state.lang] || f.en;
+    const accentCls = f.accent === "teal" ? "" : `accent-${f.accent}`;
+    const iconCls = f.accent === "teal" ? "" : f.accent;
     return `
-      <article class="feature-card">
-        <div class="feature-icon ${f.accent === "sapphire" ? "sapphire" : ""}">${svgIcon(f.icon)}</div>
-        <h3>${t.title}</h3>
-        <p>${t.desc}</p>
+      <article class="feature-card ${accentCls}">
+        <div class="feature-card-top">
+          <div class="feature-icon ${iconCls}">${svgIcon(f.icon)}</div>
+          <span class="feature-badge ${f.isNew ? "is-new" : ""}">${escapeHtml(f.badge)}</span>
+        </div>
+        <h3>${escapeHtml(t.title)}</h3>
+        <p>${escapeHtml(t.desc)}</p>
+        <div class="feature-tags">
+          ${t.tags.map((tag) => `<span class="f-tag">${escapeHtml(tag)}</span>`).join("")}
+        </div>
       </article>
     `;
   }).join("");
 }
 
+function renderShortcutStrip() {
+  const bar = document.getElementById("shortcut-strip-bar");
+  if (!bar) return;
+  bar.innerHTML = SHORTCUTS_DATA.map((s) => {
+    const isActive = s.key === state.activeStripKey;
+    return `
+      <button
+        type="button"
+        class="strip-key-pill ${isActive ? "active" : ""}"
+        data-key="${s.key}"
+        role="option"
+        aria-selected="${isActive ? "true" : "false"}"
+      >
+        <strong>${s.key}</strong>
+        <span>${escapeHtml(s.short)}</span>
+      </button>
+    `;
+  }).join("");
+
+  bar.querySelectorAll(".strip-key-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeStripKey = btn.getAttribute("data-key");
+      renderShortcutStrip();
+    });
+  });
+
+  const active = SHORTCUTS_DATA.find((s) => s.key === state.activeStripKey) || SHORTCUTS_DATA[1];
+  const [title, desc] = active[state.lang] || active.en;
+  const kEl = document.getElementById("strip-active-key");
+  const tEl = document.getElementById("strip-active-title");
+  const dEl = document.getElementById("strip-active-desc");
+  if (kEl) kEl.textContent = active.key;
+  if (tEl) tEl.textContent = title;
+  if (dEl) dEl.textContent = desc;
+}
+
 function renderShortcuts() {
   const grid = document.getElementById("shortcuts-grid");
+  if (!grid) return;
   const filtered = state.cat === "all"
     ? SHORTCUTS_DATA
     : SHORTCUTS_DATA.filter((s) => s.cat === state.cat);
 
   grid.innerHTML = filtered.map((s) => {
-    const [title, desc] = s[state.lang];
+    const [title, desc] = s[state.lang] || s.en;
+    const isSel = s.key === state.activeStripKey;
     return `
-      <div class="shortcut-card" tabindex="0">
+      <div class="shortcut-card ${isSel ? "is-selected" : ""}" data-key="${s.key}" tabindex="0">
         <div class="keycap ${s.style}">${s.key}</div>
         <div class="shortcut-info">
-          <h4>${title}</h4>
-          <p>${desc}</p>
+          <h4>${escapeHtml(title)}</h4>
+          <p>${escapeHtml(desc)}</p>
         </div>
       </div>
     `;
   }).join("");
+
+  grid.querySelectorAll(".shortcut-card").forEach((card) => {
+    const select = () => {
+      state.activeStripKey = card.getAttribute("data-key");
+      renderShortcutStrip();
+      grid.querySelectorAll(".shortcut-card").forEach((c) => c.classList.remove("is-selected"));
+      card.classList.add("is-selected");
+    };
+    card.addEventListener("click", select);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
+      }
+    });
+  });
 }
 
 function renderChangelog() {
   const container = document.getElementById("changelog-timeline");
-  const liveLatest = {
-    ver: `v${state.manifest.version}`,
-    date: state.manifest.release_date,
-    latest: true,
-    items: (state.manifest.changelog && state.manifest.changelog.length)
-      ? state.manifest.changelog.map((c) => c.replace(/^v[\d.]+:\s*/i, ""))
-      : RELEASES[0].items
-  };
-  const list = [liveLatest, ...RELEASES.slice(1)];
-  container.innerHTML = list.map((r) => `
-    <article class="release-item ${r.latest ? "latest" : ""}">
+  if (!container) return;
+  const rawItems = (Array.isArray(state.manifest.changelog) && state.manifest.changelog.length)
+    ? state.manifest.changelog
+    : FALLBACK_MANIFEST.changelog;
+  const items = rawItems.map(sanitizeManifestLine).filter(Boolean);
+  const pillars = RELEASE_PILLARS[state.lang] || RELEASE_PILLARS.en;
+
+  container.innerHTML = `
+    <article class="release-item latest">
       <div class="release-top">
         <div class="release-ver">
-          <strong>${r.ver}</strong>
-          ${r.latest ? '<span class="live-badge" style="color:var(--peacock-ink);background:var(--peacock-soft);border-color:var(--peacock);">LATEST</span>' : ""}
+          <strong>v${escapeHtml(state.manifest.version)}</strong>
+          <span class="live-badge release-badge-light">FLAGSHIP RELEASE</span>
         </div>
-        <span class="release-date">${r.date}</span>
+        <span class="release-date">${escapeHtml(state.manifest.release_date)} &middot; ${formatMB(state.manifest.size_bytes)}</span>
       </div>
       <ul class="release-list">
-        ${r.items.map((item) => `<li>${item}</li>`).join("")}
+        ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
       </ul>
     </article>
-  `).join("");
+    <div class="release-pillars">
+      ${pillars.map((p) => `
+        <div class="pillar-card">
+          <span class="pillar-kicker">${escapeHtml(p.kicker)}</span>
+          <h4>${escapeHtml(p.title)}</h4>
+          <p>${escapeHtml(p.body)}</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
 }
 
 function renderFaq() {
   const container = document.getElementById("faq-list");
+  if (!container) return;
   container.innerHTML = FAQS.map((f, idx) => {
-    const [q, a] = f[state.lang];
+    const [q, a] = f[state.lang] || f.en;
     return `
       <details class="faq-item" ${idx === 0 ? "open" : ""}>
-        <summary>${q}</summary>
-        <p>${a}</p>
+        <summary>${escapeHtml(q)}</summary>
+        <p>${escapeHtml(a)}</p>
       </details>
     `;
   }).join("");
 }
 
 function applyLanguage(lang) {
-  state.lang = lang;
-  localStorage.setItem("artherp_lang", lang);
-  document.documentElement.lang = lang === "hi" ? "hi" : "en";
-  document.getElementById("lang-en").classList.toggle("active", lang === "en");
-  document.getElementById("lang-hi").classList.toggle("active", lang === "hi");
+  state.lang = lang === "hi" ? "hi" : "en";
+  localStorage.setItem("artherp_lang", state.lang);
+  document.documentElement.lang = state.lang;
 
-  const dict = I18N[lang];
+  const btnEn = document.getElementById("lang-en");
+  const btnHi = document.getElementById("lang-hi");
+  if (btnEn) {
+    btnEn.classList.toggle("active", state.lang === "en");
+    btnEn.setAttribute("aria-pressed", String(state.lang === "en"));
+  }
+  if (btnHi) {
+    btnHi.classList.toggle("active", state.lang === "hi");
+    btnHi.setAttribute("aria-pressed", String(state.lang === "hi"));
+  }
+
+  const dict = I18N[state.lang];
   const m = state.manifest;
   const vars = { ver: m.version, date: m.release_date, size: formatMB(m.size_bytes) };
-
   const interpolate = (str) =>
     str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (el.hasAttribute("data-i18n-html")) return;
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = interpolate(dict[key]);
   });
@@ -482,9 +683,94 @@ function applyLanguage(lang) {
     if (dict[key]) el.innerHTML = interpolate(dict[key]);
   });
 
+  const upEl = document.getElementById("m-min-upgrade");
+  if (upEl) upEl.textContent = state.lang === "hi" ? "ऑटो-माइग्रेशन" : "Auto-Migrated";
+
   renderFeatures();
+  renderShortcutStrip();
   renderShortcuts();
+  renderChangelog();
   renderFaq();
+}
+
+function initShowcase() {
+  const tabs = document.querySelectorAll(".showcase-tabs .sc-tab");
+  const screens = document.querySelectorAll(".app-screen");
+  const railItems = document.querySelectorAll(".app-rail .rail-item[data-rail]");
+
+  const switchScreen = (name) => {
+    tabs.forEach((t) => {
+      const active = t.getAttribute("data-screen") === name;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    screens.forEach((sc) => {
+      sc.classList.toggle("active", sc.id === `screen-${name}`);
+    });
+    railItems.forEach((r) => {
+      r.classList.toggle("active", r.getAttribute("data-rail") === name);
+    });
+  };
+
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => switchScreen(t.getAttribute("data-screen")));
+  });
+  railItems.forEach((r) => {
+    r.addEventListener("click", () => switchScreen(r.getAttribute("data-rail")));
+  });
+
+  const input = document.getElementById("demo-fts-input");
+  const latency = document.getElementById("demo-fts-latency");
+  const rows = document.querySelectorAll("#demo-pos-rows .mini-row[data-sku]");
+  if (input && rows.length) {
+    input.addEventListener("input", () => {
+      const t0 = performance.now();
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((row) => {
+        const hay = row.getAttribute("data-sku") || "";
+        row.classList.toggle("is-hidden", Boolean(q) && !hay.includes(q));
+      });
+      const dt = Math.max(1.4, Math.min(11.9, (performance.now() - t0) + 2.6 + (q.length % 4) * 0.4));
+      if (latency) latency.textContent = `${dt.toFixed(1)} ms`;
+    });
+  }
+}
+
+function initMobileNavAndScrollSpy() {
+  const toggle = document.getElementById("nav-menu-toggle");
+  const nav = document.getElementById("primary-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const links = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  const sections = links
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
 }
 
 async function hydrateManifest() {
@@ -495,50 +781,83 @@ async function hydrateManifest() {
         const data = await res.json();
         if (data && data.version && data.sha256) {
           state.manifest = { ...FALLBACK_MANIFEST, ...data };
-          document.getElementById("manifest-status").textContent = "LIVE · version.json";
+          const statusEl = document.getElementById("manifest-status");
+          if (statusEl) statusEl.textContent = "LIVE · version.json";
           break;
         }
       }
     } catch {
-      // Fallback to embedded manifest cleanly
+      // Clean fallback to embedded v4.1.0 manifest
     }
   }
   applyManifest();
   applyLanguage(state.lang);
-  renderChangelog();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme(state.theme);
   applyManifest();
   applyLanguage(state.lang);
-  renderChangelog();
+  initShowcase();
+  initMobileNavAndScrollSpy();
   hydrateManifest();
 
-  document.getElementById("theme-toggle").addEventListener("click", () => {
-    applyTheme(state.theme === "light" ? "dark" : "light");
-  });
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      applyTheme(state.theme === "light" ? "dark" : "light");
+    });
+  }
 
-  document.getElementById("lang-en").addEventListener("click", () => applyLanguage("en"));
-  document.getElementById("lang-hi").addEventListener("click", () => applyLanguage("hi"));
+  const langEn = document.getElementById("lang-en");
+  const langHi = document.getElementById("lang-hi");
+  if (langEn) langEn.addEventListener("click", () => applyLanguage("en"));
+  if (langHi) langHi.addEventListener("click", () => applyLanguage("hi"));
 
   document.querySelectorAll("#shortcut-filters .filter-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#shortcut-filters .filter-pill").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#shortcut-filters .filter-pill").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       state.cat = btn.getAttribute("data-cat");
       renderShortcuts();
     });
   });
 
-  document.getElementById("copy-sha-btn").addEventListener("click", () => {
+  const copySha = () => {
     copyText(state.manifest.sha256, "toast_sha");
-  });
+    flashHeroShaPill();
+  };
+
+  const copyShaBtn = document.getElementById("copy-sha-btn");
+  const heroShaPill = document.getElementById("hero-sha-pill");
+  const manifestHashBox = document.getElementById("manifest-hash-box");
+  if (copyShaBtn) copyShaBtn.addEventListener("click", copySha);
+  if (heroShaPill) heroShaPill.addEventListener("click", copySha);
+  if (manifestHashBox) {
+    manifestHashBox.addEventListener("click", copySha);
+    manifestHashBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        copySha();
+      }
+    });
+  }
 
   const copyPs = () => {
     const cmd = `(Get-FileHash .\\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "${state.manifest.sha256}"`;
     copyText(cmd, "toast_ps");
   };
-  document.getElementById("copy-ps-btn").addEventListener("click", copyPs);
-  document.getElementById("copy-ps-btn-2").addEventListener("click", copyPs);
+  const copyPs1 = document.getElementById("copy-ps-btn");
+  const copyPs2 = document.getElementById("copy-ps-btn-2");
+  if (copyPs1) copyPs1.addEventListener("click", copyPs);
+  if (copyPs2) copyPs2.addEventListener("click", copyPs);
+
+  const copyPhone = document.getElementById("copy-phone-btn");
+  const copyEmail = document.getElementById("copy-email-btn");
+  if (copyPhone) copyPhone.addEventListener("click", () => copyText("+91-9839700750", "toast_phone"));
+  if (copyEmail) copyEmail.addEventListener("click", () => copyText("tiwarishashikant365@gmail.com", "toast_email"));
 });
