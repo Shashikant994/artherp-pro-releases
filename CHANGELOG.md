@@ -1,3 +1,11 @@
+## [4.1.0] - 2026-12-05
+
+- **SHA-256 (`ArthERP_Pro_Setup.exe`):** `2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960` (30,165,751 bytes)
+- **International Export & Carton Packing Suite:** Dedicated Export Studio for Commercial Invoices, Airway Bills, and Carton Packing Lists with multi-currency FX conversion, Incoterms (FOB, CIF, EXW, DDP), HS codes, and automated carton CBM / net & gross weight summaries.
+- **Peacock Feather Theme & Responsive Polish:** Flagship Peacock Feather Light & Dark palettes with unified 38px toolbars and WCAG 2.1 AA contrast.
+- **Settings Brand Assets Manager:** Drag-and-drop and click-to-browse dropzones for Company Logo and Authorized Signature with instant invoice template injection.
+- **Enterprise Verification:** 190 automated core, E2E, export, printing, and licensing tests passing.
+
 # ArthERP Pro — Changelog & Release Notes
 
 All notable changes, enhancements, and fixes for **ArthERP Pro** are documented here.

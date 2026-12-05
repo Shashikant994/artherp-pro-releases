@@ -4,17 +4,17 @@
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  version: "4.0.0",
-  release_date: "2026-12-04",
+  version: "4.1.0",
+  release_date: "2026-12-05",
   download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  sha256: "e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323",
-  size_bytes: 29124921,
-  notes: "ArthERP Pro v4.0.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Royal Morpankh Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
+  sha256: "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
+  size_bytes: 30165751,
+  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Royal Morpankh Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
   changelog: [
-    "v4.0.0: Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode",
-    "v4.0.0: Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
-    "v4.0.0: Complete F1–F12 live workflows: Executive Overview (F1), High-Speed POS Counter (F2), 60 FPS Virtual Inventory Master (F3), Khata & WhatsApp Vasooli (F4)",
-    "v4.0.0: GST Statutory Center with GSTR-1 NIC JSON, GSTR-3B, CMP-08, E-Way Bill JSON, GSTR-2B reconciliation & updatable HSN/SAC FTS5 directory (F5)"
+    "v4.1.0: Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode",
+    "v4.1.0: Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
+    "v4.1.0: Complete F1–F12 live workflows: Executive Overview (F1), High-Speed POS Counter (F2), 60 FPS Virtual Inventory Master (F3), Khata & WhatsApp Vasooli (F4)",
+    "v4.1.0: GST Statutory Center with GSTR-1 NIC JSON, GSTR-3B, CMP-08, E-Way Bill JSON, GSTR-2B reconciliation & updatable HSN/SAC FTS5 directory (F5)"
   ],
   min_upgrade_version: "2.0.0"
 };
@@ -238,19 +238,19 @@ const SHORTCUTS_DATA = [
 
 const RELEASES = [
   {
-    ver: "v4.0.0",
-    date: "2026-12-04",
+    ver: "v4.1.0",
+    date: "2026-12-05",
     latest: true,
     items: [
       "Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode.",
       "Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons.",
       "Complete F1–F12 live workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox & Embedded UPI Gateway.",
-      "Slim 27.8 MB (29,124,921 bytes) NSIS Solid LZMA installer with 100% backward-compatible additive database migration."
+      "Slim 28.8 MB (30,165,751 bytes) NSIS Solid LZMA installer with 100% backward-compatible additive database migration."
     ]
   },
   {
     ver: "v3.1.0",
-    date: "2026-12-04",
+    date: "2026-12-05",
     latest: false,
     items: [
       "Slim NSIS Solid LZMA installer with zero legacy 2.4.0 strings.",
