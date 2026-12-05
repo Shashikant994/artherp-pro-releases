@@ -13,13 +13,13 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
-## [v4.0.0] — 2026-12-04
+## [v4.1.0] — 2026-12-05
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `46.5 MB` (`29,124,921` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
 > **SHA-256:** `e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323`
 
 ### Added
-- **Slim NSIS Solid LZMA Production Installer:** Compact `46.5 MB` Windows installer stamped cleanly with `DisplayVersion 4.0.0` and zero legacy `2.4.0` strings.
+- **Slim NSIS Solid LZMA Production Installer:** Compact `46.5 MB` Windows installer stamped cleanly with `DisplayVersion 4.1.0` and zero legacy `2.4.0` strings.
 - **MIT Fluent-Blue Design Tokens & Ghost Buttons:** Introduced crisp Lucide `1.75px` Ghost action buttons and unified contrast-safe design tokens across all modules.
 - **Cumulative v3.1 Production Rollup:** Bundles the updatable **HSN/SAC FTS5 Directory** (official JSON sync, CSV/JSON import, Item Master picker), upgraded **7-Day Demo Mode** (`artherp_demo.db`), and **`760×480` Peacock Feather Split Login Card** into the audited production installer.
 

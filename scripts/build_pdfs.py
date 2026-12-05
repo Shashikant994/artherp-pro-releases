@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate branded, print-ready Royal Morpankh PDF documentation for ArthERP Pro.
+Generate branded, print-ready Peacock Feather PDF documentation for ArthERP Pro.
 Reads release metadata dynamically from version.json so PDFs stay in sync with releases.
 
 Outputs:
@@ -46,7 +46,7 @@ WHATSAPP_URL = "https://wa.me/919839700750"
 SUPPORT_EMAIL = "tiwarishashikant365@gmail.com"
 FOOTER_BRAND = f"© 2026 {PUBLISHER}  |  WhatsApp: {WHATSAPP_DISPLAY}  |  {SUPPORT_EMAIL}"
 
-# Royal Morpankh Design Tokens (WCAG AA >= 4.5:1)
+# Peacock Feather Design Tokens (WCAG AA >= 4.5:1)
 NAVY = colors.HexColor("#0B253A")
 NAVY_DARK = colors.HexColor("#081A2A")
 PEACOCK = colors.HexColor("#0F766E")
@@ -112,7 +112,7 @@ def load_meta() -> dict:
 
 
 class HeroBanner(Flowable):
-    """Deep Navy Royal Morpankh hero banner with crisp white logo pill and metadata badge."""
+    """Deep Navy Peacock Feather hero banner with crisp white logo pill and metadata badge."""
 
     def __init__(self, width: float, title: str, subtitle: str, badge: str, height: float = 34 * mm):
         super().__init__()
@@ -767,7 +767,7 @@ def build_client_quickstart(meta: dict, styles: dict):
                         ],
                         [
                             "<b>Eye-Comfort Themes</b>",
-                            "8 WCAG AA (&gt;=4.5:1) verified themes led by Royal Morpankh Light &amp; Dark modes (<b>F10 → Appearance</b>).",
+                            "8 WCAG AA (&gt;=4.5:1) verified themes led by Peacock Feather Light &amp; Dark modes (<b>F10 → Appearance</b>).",
                         ],
                     ],
                     [44 * mm, usable_w - 44 * mm],

@@ -133,7 +133,7 @@ If your billing counter has a secondary display facing customers:
 
 ## 10. Appearance & Eye-Comfort Themes
 
-Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contrast-verified themes** including the signature **Royal Morpankh (Peacock Feather)** Light and Dark modes. Switch themes anytime from **Settings (`F10`) → Appearance**.
+Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contrast-verified themes** including the signature **Peacock Feather (Peacock Feather)** Light and Dark modes. Switch themes anytime from **Settings (`F10`) → Appearance**.
 
 ---
 

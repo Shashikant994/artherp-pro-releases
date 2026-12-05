@@ -106,9 +106,9 @@ For clean deployment and strict security separation, this public repository cont
 
 ---
 
-## Royal Morpankh Design System (Peacock Edition)
+## Peacock Feather Design System (Peacock Edition)
 
-ArthERP Pro v4.1.0 ships with 8 curated theme palettes led by the **Royal Morpankh Signature Theme**:
+ArthERP Pro v4.1.0 ships with 8 curated theme palettes led by the **Peacock Feather Signature Theme**:
 
 - **Daytime Light Mode:** Crisp `#F4F7FA` canvas, `#0B253A` deep navy navigation shell, `#0F766E` peacock teal & `#0EA5E9` sapphire accents.
 - **Shift-Ready Dark Mode:** `#08121E` canvas, `#0F1E2E` elevated surface cards, and `#38BDF8` sapphire plume highlights engineered to reduce eye strain during long retail billing shifts.

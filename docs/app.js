@@ -1,6 +1,6 @@
 /* ============================================================================
    ArthERP Pro Release Portal — Live version.json hydration, Bilingual EN/HI,
-   Royal Morpankh Light/Dark Theme, Interactive F1-F12 Shortcuts & Copy Helpers
+   Peacock Feather Light/Dark Theme, Interactive F1-F12 Shortcuts & Copy Helpers
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
@@ -9,10 +9,10 @@ const FALLBACK_MANIFEST = {
   download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
   sha256: "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
   size_bytes: 30165751,
-  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Royal Morpankh Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
+  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Clean-slate modular architecture, Peacock Feather Light & Dark WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway.",
   changelog: [
     "v4.1.0: Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode",
-    "v4.1.0: Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
+    "v4.1.0: Peacock Feather Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons",
     "v4.1.0: Complete F1–F12 live workflows: Executive Overview (F1), High-Speed POS Counter (F2), 60 FPS Virtual Inventory Master (F3), Khata & WhatsApp Vasooli (F4)",
     "v4.1.0: GST Statutory Center with GSTR-1 NIC JSON, GSTR-3B, CMP-08, E-Way Bill JSON, GSTR-2B reconciliation & updatable HSN/SAC FTS5 directory (F5)"
   ],
@@ -67,7 +67,7 @@ const I18N = {
     rec_upgrade: "Upgrading from v2.0.0+? Close ArthERP Pro, run the new installer — zero data loss with auto Pre-Migration Backup.",
     docs_eyebrow: "Print-Ready Manuals & Guides",
     docs_title: "Branded PDF Handbooks & Official Documentation",
-    docs_sub: "Download crisp Royal Morpankh PDFs for staff onboarding, technician installation, and counter lamination.",
+    docs_sub: "Download crisp Peacock Feather PDFs for staff onboarding, technician installation, and counter lamination.",
     pdf1_title: "POS Counter Shortcuts Card",
     pdf1_desc: "Print and laminate beside your billing monitor. Includes all F1–F12 keys, POS checkout tips, Smart Soundbox flow & backup reminder.",
     pdf2_title: "Client Quick Start Handbook",
@@ -141,7 +141,7 @@ const I18N = {
     rec_upgrade: "v2.0.0+ से अपग्रेड कर रहे हैं? ऐप बंद करके नया इंस्टॉलर चलाएँ — ऑटो Pre-Migration Backup के साथ डेटा 100% सुरक्षित रहेगा।",
     docs_eyebrow: "प्रिंट-रेडी मैनुअल और गाइड्स",
     docs_title: "ब्रांडेड PDF हैंडबुक और आधिकारिक डॉक्यूमेंटेशन",
-    docs_sub: "स्टाफ ट्रेनिंग, इंस्टॉलेशन और काउंटर लैमिनेशन के लिए Royal Morpankh PDF गाइड्स डाउनलोड करें।",
+    docs_sub: "स्टाफ ट्रेनिंग, इंस्टॉलेशन और काउंटर लैमिनेशन के लिए Peacock Feather PDF गाइड्स डाउनलोड करें।",
     pdf1_title: "POS काउंटर शॉर्टकट्स कार्ड",
     pdf1_desc: "अपने बिलिंग मॉनिटर के पास प्रिंट और लैमिनेट करें। सभी F1–F12 शॉर्टकट, POS टिप्स, साउंडबॉक्स और बैकअप रिमाइंडर।",
     pdf2_title: "क्लाइंट क्विक स्टार्ट हैंडबुक",
@@ -243,7 +243,7 @@ const RELEASES = [
     latest: true,
     items: [
       "Clean-slate layered architecture (core/, database/, services/, ui/) with strict zero-SQL UI isolation and SQLite WAL mode.",
-      "Royal Morpankh Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons.",
+      "Peacock Feather Light & Dark flagship themes passing 27/27 WCAG 2.1 AA (>=4.5:1) contrast checks with unified 38px toolbars and 47 crisp Lucide SVG icons.",
       "Complete F1–F12 live workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox & Embedded UPI Gateway.",
       "Slim 28.8 MB (30,165,751 bytes) NSIS Solid LZMA installer with 100% backward-compatible additive database migration."
     ]
