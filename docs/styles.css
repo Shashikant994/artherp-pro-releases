@@ -1,5 +1,5 @@
-﻿/* ============================================================================
-   ArthERP Pro v4.1.0 — Peacock Feather SaaS Product & Release Portal
+/* ============================================================================
+   ArthERP Pro v4.1.1 — Peacock Feather SaaS Product & Release Portal
    Mirrors the exact desktop identity:
      Deep Peacock-Teal (#0B3B3C / #0F766E) · Royal Emerald (#10B981 / #047857)
      Warm Gold (#D97706) · Crisp Slate Surfaces · WCAG 2.1 AA (>= 4.5:1)
@@ -113,6 +113,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -124,7 +126,29 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.2s ease, color 0.2s ease;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Guard grid/flex cards against horizontal overflow on narrow mobile screens */
+.hero-copy,
+.hero-visual,
+.app-showcase,
+.manifest-card,
+.verify-card,
+.callout-gold,
+.two-col > *,
+.support-card,
+.terminal-wrap,
+.hash-box,
+.md-links-bar,
+.md-chips,
+.table-card,
+.feature-card,
+.pdf-card,
+.release-item {
+  min-width: 0;
+  max-width: 100%;
 }
 
 section[id], aside[id] {
@@ -2259,7 +2283,7 @@ button, input {
   border-top: 1px solid var(--border-soft);
 }
 
-/* === Flagship #support Hub Redesign (v4.1.0) === */
+/* === Flagship #support Hub Redesign (v4.1.1) === */
 .support-section {
   position: relative;
 }
@@ -2629,7 +2653,12 @@ button, input {
   transform: translate(-50%, 0);
 }
 
-/* --- Responsive --- */
+/* --- Mobile-Only Sticky Bottom Quick-Action Bar (hidden on desktop) --- */
+.mobile-quick-bar {
+  display: none;
+}
+
+/* --- Responsive (Desktop 1280px+ untouched) --- */
 @media (max-width: 1080px) {
   .hero-grid,
   .support-hub-grid {
@@ -2654,12 +2683,17 @@ button, input {
     display: inline-flex;
   }
 
+  .site-header .container.nav-bar {
+    position: static;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
-    top: calc(100% + 2px);
-    left: -16px;
-    right: -16px;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
     background: #062526;
@@ -2674,8 +2708,171 @@ button, input {
   }
 
   .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14.6px;
+  }
+
+  /* Guarantee >= 44px touch targets on mobile header controls */
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .segmented-pill {
+    min-height: 44px;
+    padding: 0 2px;
+    gap: 0;
+  }
+
+  .segmented-pill button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Place featured Direct Engineer Desk (WhatsApp) card FIRST in #support */
+  .support-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-card-featured {
+    order: -1;
+  }
+
+  /* Clean horizontal scroll inside .table-card without page overflow */
+  .table-card {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ensure hash & PowerShell verification code wrap/scroll inside cards */
+  #m-sha256,
+  .hash-code {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  #ps-verify-code,
+  .code-block {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 11.4px;
+    padding: 13px 14px;
+  }
+
+  .md-links-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .md-chips {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .md-chip {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Mobile-only Sticky Bottom Quick-Action Bar */
+  .mobile-quick-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(6, 37, 38, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(110, 231, 183, 0.28);
+    box-shadow: 0 -10px 28px rgba(4, 20, 21, 0.36);
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .mobile-quick-bar.is-hidden {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mqb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
     padding: 10px 12px;
-    font-size: 14.4px;
+    border-radius: 11px;
+    font-size: 13.4px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-decoration: none;
+    text-align: center;
+    min-width: 0;
+    transition: background-color 0.14s ease, transform 0.12s ease;
+  }
+
+  .mqb-btn:hover {
+    text-decoration: none;
+  }
+
+  .mqb-btn:active {
+    transform: scale(0.98);
+  }
+
+  .mqb-whatsapp {
+    background: #047857;
+    color: #FFFFFF;
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    box-shadow: 0 4px 12px rgba(4, 120, 87, 0.32);
+  }
+
+  .mqb-whatsapp:hover {
+    background: #065F46;
+    color: #FFFFFF;
+  }
+
+  .mqb-download {
+    background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+    color: #032219;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .mqb-download:hover {
+    background: linear-gradient(135deg, #34D399 0%, #6EE7B7 100%);
+    color: #032219;
+  }
+
+  /* Clear sticky bar above footer & lift toast */
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-quick-bar .toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -2684,9 +2881,60 @@ button, input {
     width: calc(100% - 24px);
   }
 
+  .nav-bar {
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .brand-wrap {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand-logo-pill {
+    padding: 3px 7px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .brand-logo-pill img {
+    height: 22px;
+    max-width: 96px;
+  }
+
+  .version-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .nav-controls {
+    gap: 5px;
+  }
+
+  /* Allow long button labels / emails to wrap cleanly on 360px screens */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+  }
+
+  .hero {
+    padding: 32px 0 38px;
+  }
+
   .hero-metrics,
   .manifest-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-chrome {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .app-shell {
@@ -2697,6 +2945,43 @@ button, input {
     display: none;
   }
 
+  .mini-row {
+    grid-template-columns: minmax(0, 1.55fr) 28px 32px 58px;
+    padding: 6px 8px;
+    font-size: 10.6px;
+  }
+
+  .mini-footer-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mini-kpi strong {
+    font-size: 11.6px;
+  }
+
+  /* Smooth horizontal swipe pill bar for F1-F12 on phones */
+  .key-pill-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 2px 2px 6px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .key-pill-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .strip-key-pill {
+    flex: 0 0 auto;
+    min-height: 38px;
+    scroll-snap-align: start;
+  }
+
   .features-grid.bento-grid,
   .shortcuts-grid,
   .docs-grid,
@@ -2704,13 +2989,47 @@ button, input {
     grid-template-columns: 1fr;
   }
 
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .manifest-actions .btn-emerald-sm,
+  .btn-row .btn {
     width: 100%;
   }
 
   .sha-copy-pill {
     width: 100%;
+    min-height: 44px;
+    padding: 7px 9px 7px 11px;
     justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sha-pill-hash {
+    min-width: 0;
+    flex: 1;
+    font-size: 10.8px;
+  }
+
+  .verify-card,
+  .callout-gold,
+  .support-card,
+  .feature-card,
+  .pdf-card,
+  .release-item {
+    padding: 20px 16px;
+  }
+
+  .filter-pill {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+
+  .support-resource-list a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .copy-chip {
+    min-height: 40px;
   }
 
   .strip-jump {
@@ -2719,8 +3038,46 @@ button, input {
 
   .req-table th,
   .req-table td {
-    padding: 10px 11px;
-    font-size: 12.5px;
+    padding: 10px;
+    font-size: 12.2px;
+  }
+}
+
+/* Extra-tight fit for 360px–390px compact Android phones */
+@media (max-width: 400px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .brand-logo-pill img {
+    height: 20px;
+    max-width: 82px;
+  }
+
+  .version-pill {
+    font-size: 9.5px;
+    padding: 2px 5px;
+  }
+
+  .segmented-pill button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-h1-sub {
+    font-size: 1.08rem;
+  }
+
+  .mqb-btn {
+    font-size: 12.4px;
+    padding: 9px 8px;
+    gap: 5px;
   }
 }
 

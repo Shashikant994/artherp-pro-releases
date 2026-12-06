@@ -1,24 +1,26 @@
-﻿/* ============================================================================
-   ArthERP Pro v4.1.0 Release Portal — Interactive SaaS Showcase
+/* ============================================================================
+   ArthERP Pro v4.1.1 Release Portal — Interactive SaaS Showcase
    Live version.json hydration · Bilingual EN/HI · Peacock Feather Light/Dark
    Interactive Desktop Preview (F1/F2/Export) · Live FTS5 Demo · F1–F12 Strip
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  version: "4.1.0",
+  version: "4.1.1",
   release_date: "2026-12-05",
-  download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  download_url: "https://github.com/Shashikant994/artherp-pro-core/releases/tag/v4.1.1",
   sha256: "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
   size_bytes: 30165751,
-  notes: "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA Light & Dark Themes, Drag-and-Drop Brand Assets Manager, Sub-20ms 50,000+ SKU FTS5 POS, Unified F1–F12 Workflows, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting with Auditor Mode ZIP, CTS-2010 Bank Cheque Kiosk, Smart Soundbox, and Embedded Local UPI Gateway.",
+  notes: "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA Light & Dark Themes, Drag-and-Drop Brand Assets Manager, Sub-20ms 50,000+ SKU FTS5 POS, Unified F1–F12 Workflows, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting with Auditor Mode ZIP, CTS-2010 Bank Cheque Kiosk, Smart Soundbox, and Embedded Local UPI Gateway.",
   changelog: [
-    "v4.1.0: International Export & Carton Packing Suite — Commercial Invoice, Airway Bill, Packing List, multi-currency FX conversion, Incoterms (FOB/CIF/EXW/DDP), HS codes & automated carton CBM/weight totals",
-    "v4.1.0: Flagship Peacock Feather Light & Dark UI — WCAG 2.1 AA high-contrast workspace with 38px unified toolbars and crisp Lucide SVG iconography",
-    "v4.1.0: Drag-and-Drop Brand Assets Manager — interactive Company Logo and Authorized Signature uploaders with live preview and instant invoice rendering",
-    "v4.1.0: Sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, 10+1/5+1 schemes, weighing scale support, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting, CTS-2010 Cheque Kiosk, Smart Soundbox & local UPI gateway",
-    "v4.1.0: Enterprise verification — automated regression test suite, zero-clip responsive toolbar layout, AES-256-GCM .arthbak backup/restore & offline Ed25519 licensing"
+    "v4.1.1: One-Time Locked Invoice Numbering Series (F10 Settings) with strict 16-char GST Rule 46 validator",
+    "v4.1.1: GI-17 Leather & Saddlery Export Invoice + Carton Packing List (GI 1 - GI N) with Dual-Unit Pcs./Pair, SBI SWIFT, REX/GSP & CBM auto-totals",
+    "v4.1.1: International Export & Carton Packing Suite — Commercial Invoice, Airway Bill, Packing List, multi-currency FX conversion, Incoterms (FOB/CIF/EXW/DDP), HS codes & automated carton CBM/weight totals",
+    "v4.1.1: Flagship Peacock Feather Light & Dark UI — WCAG 2.1 AA high-contrast workspace with 38px unified toolbars and crisp Lucide SVG iconography",
+    "v4.1.1: Drag-and-Drop Brand Assets Manager — interactive Company Logo and Authorized Signature uploaders with live preview and instant invoice rendering",
+    "v4.1.1: Sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, 10+1/5+1 schemes, weighing scale support, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting, CTS-2010 Cheque Kiosk, Smart Soundbox & local UPI gateway",
+    "v4.1.1: Enterprise verification — automated regression test suite, zero-clip responsive toolbar layout, AES-256-GCM .arthbak backup/restore & offline Ed25519 licensing"
   ],
-  min_upgrade_version: "4.1.0"
+  min_upgrade_version: "4.1.1"
 };
 
 const FOOTER_HEART_HTML = '<span style="color:#DC2626;" aria-label="love">&#9829;</span>';
@@ -122,6 +124,8 @@ const I18N = {
     ss_pdf3_link: "Installation & Recovery Guide (PDF)",
     ss_json_link: "Live Auto-Updater Manifest (version.json)",
     ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
+    mob_whatsapp: "WhatsApp Support",
+    mob_get_ver: "Get v{ver}",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 checksum copied to clipboard!",
     toast_ps: "PowerShell verification command copied!",
@@ -226,6 +230,8 @@ const I18N = {
     ss_pdf3_link: "इंस्टॉलेशन और रिकवरी गाइड (PDF)",
     ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
     ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
+    mob_whatsapp: "WhatsApp सपोर्ट",
+    mob_get_ver: "v{ver} डाउनलोड",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 चेकसम कॉपी हो गया!",
     toast_ps: "PowerShell वेरिफिकेशन कमांड कॉपी हो गया!",
@@ -234,12 +240,12 @@ const I18N = {
   }
 };
 
-/* 6 Flagship v4.1.0 Bento Cards (3-column grid) */
+/* 6 Flagship v4.1.1 Bento Cards (3-column grid) */
 const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.1.0",
+    badge: "NEW · v4.1.1",
     isNew: true,
     en: {
       title: "International Export & Carton Packing Suite",
@@ -369,7 +375,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "पहले ऊपर दिए PowerShell कमांड से SHA-256 चेकसम वेरिफाई करें। True आने के बाद More info → Run anyway पर क्लिक करें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.1.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.1.1 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -377,16 +383,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर GST व एक्सपोर्ट PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.1.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.1.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.1.1 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.1.1 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.1.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.1.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.1.1 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.1.1 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.1.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.1.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.1.1 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.1.1 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 
@@ -750,6 +756,19 @@ function initMobileNavAndScrollSpy() {
         toggle.setAttribute("aria-expanded", "false");
       });
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
   const links = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
@@ -773,6 +792,41 @@ function initMobileNavAndScrollSpy() {
   }
 }
 
+function initMobileQuickBar() {
+  const bar = document.getElementById("mobile-quick-bar");
+  const supportEl = document.getElementById("support");
+  if (!bar || !supportEl) return;
+
+  const setHidden = (hidden) => {
+    bar.classList.toggle("is-hidden", hidden);
+    bar.setAttribute("aria-hidden", String(hidden));
+    document.body.classList.toggle("has-quick-bar", !hidden);
+  };
+
+  // Initial check so direct `#support` WhatsApp links hide the bar immediately
+  const checkVisible = () => {
+    const rect = supportEl.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight - 40 && rect.bottom > 40;
+    setHidden(inView);
+  };
+
+  checkVisible();
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const anyVisible = entries.some((e) => e.isIntersecting);
+        setHidden(anyVisible);
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+    io.observe(supportEl);
+  } else {
+    window.addEventListener("scroll", checkVisible, { passive: true });
+    window.addEventListener("resize", checkVisible, { passive: true });
+  }
+}
+
 async function hydrateManifest() {
   for (const url of ["./version.json", "../version.json"]) {
     try {
@@ -787,7 +841,7 @@ async function hydrateManifest() {
         }
       }
     } catch {
-      // Clean fallback to embedded v4.1.0 manifest
+      // Clean fallback to embedded v4.1.1 manifest
     }
   }
   applyManifest();
@@ -800,6 +854,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyLanguage(state.lang);
   initShowcase();
   initMobileNavAndScrollSpy();
+  initMobileQuickBar();
   hydrateManifest();
 
   const themeBtn = document.getElementById("theme-toggle");
