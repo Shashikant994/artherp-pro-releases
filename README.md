@@ -25,17 +25,17 @@
 | Artifact | Details |
 | :--- | :--- |
 | **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) |
-| **Package Format** | Slim NSIS Solid LZMA (`28.95 MB` / `30,360,332` bytes) |
+| **Package Format** | Slim NSIS Solid LZMA (`28.95 MB` / `30,353,406` bytes) |
 | **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
 | **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
-| **SHA-256 Checksum** | `48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae` |
+| **SHA-256 Checksum** | `3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853` |
 
 ### Verify Installer Integrity (Windows PowerShell)
 
 Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
 
 ```powershell
-(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae"
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853"
 ```
 
 > Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.

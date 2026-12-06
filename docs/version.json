@@ -2,8 +2,8 @@
     "version":  "4.1.1",
     "release_date":  "2026-12-06",
     "download_url":  "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-    "sha256":  "48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae",
-    "size_bytes":  30360332,
+    "sha256":  "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
+    "size_bytes":  30353406,
     "notes":  "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather \u0026 Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
     "changelog":  [
                       "v4.1.1: Complete Enterprise UI/UX Redesign (Peacock Feather Light \u0026 Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",

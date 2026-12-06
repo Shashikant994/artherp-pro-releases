@@ -7,8 +7,8 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ## [v4.1.1] — 2026-12-06
 
-> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `28.95 MB` (`30,360,332` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae`
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `28.95 MB` (`30,353,406` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853`
 
 ### Added
 - **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.

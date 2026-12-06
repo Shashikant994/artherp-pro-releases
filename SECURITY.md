@@ -13,7 +13,7 @@ Every official ArthERP Pro Windows installer published in this repository is acc
 ### Verify Before Installing (Windows PowerShell)
 
 ```powershell
-$expected = "48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae"
+$expected = "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853"
 $actual   = (Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower()
 if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.1.1 Installer" -ForegroundColor Green } `
 else { Write-Host "WARNING: Checksum mismatch! Do NOT run this file." -ForegroundColor Red }
