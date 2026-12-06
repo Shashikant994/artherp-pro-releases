@@ -1,16 +1,17 @@
 {
-  "version": "4.1.0",
-  "release_date": "2026-12-05",
+  "version": "4.1.1",
+  "release_date": "2026-12-06",
   "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
-  "size_bytes": 30165751,
-  "notes": "ArthERP Pro v4.1.0 ? Smart Billing Smarter Growth by ArthERP Info Solutions. International Export & Carton Packing Suite (Commercial Invoice, Airway Bill, Packing List, Multi-Currency FX & Incoterms), Peacock Feather WCAG 2.1 AA Light & Dark Themes, Settings Brand Assets Drag-and-Drop Logo & Signature Manager, Sub-20ms 50,000+ SKU FTS5 Search, Unified F1?F12 Workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B Reconciliation, Double-Entry Accounting with Auditor Mode ZIP, Smart Soundbox, and Embedded Local UPI Gateway. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ?? for Indian Businesses. ? ? 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | tiwarishashikant365@gmail.com",
+  "sha256": "87573a202251002322de1de2a1dc4d0a8030744f33c08bd331afcc0cc7c5d3e8",
+  "size_bytes": 30349721,
+  "notes": "ArthERP Pro v4.1.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | tiwarishashikant365@gmail.com",
   "changelog": [
-    "v4.1.0: International Export & Carton Packing Suite ? Commercial Invoice, Airway Bill, Packing List, multi-currency FX conversion, Incoterms (FOB/CIF/EXW/DDP), HS codes & carton CBM/gross-net weight totals",
-    "v4.1.0: Flagship Peacock Feather Light & Dark themes with crisp Lucide SVG iconography and WCAG 2.1 AA contrast compliance",
-    "v4.1.0: Settings Brand Assets Manager ? interactive drag-and-drop & file-picker Company Logo and Authorized Signature uploaders with live preview and instant invoice rendering",
-    "v4.1.0: Sub-20ms 50,000+ SKU FTS5 search, complete F1?F12 workflows, CTS-2010 Cheque Kiosk, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting, Smart Soundbox & local UPI gateway",
-    "v4.1.0: Enterprise verification ? 190/190 automated test suite, zero-clip responsive toolbar layout, AES-256-GCM .arthbak backup/restore & dual Ed25519 licensing"
+    "v4.1.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair), live carton reconciliation, atomic stock deduction & GSTR-1 Table 6A INR conversion",
+    "v4.1.0: Extended Item Master (Party SKU, Colour, Size, Unit Net Wt kg) & Company Profile (IEC, LUT, REX, SWIFT, AD Code, Bank Branch Address) via idempotent schema v5 migration",
+    "v4.1.0: Crisp TrueType vector heart (&#9829; / ♥) replacing bitmap emoji across all 6 domestic templates, Export Invoice, Packing List, UI, and installer strings",
+    "v4.1.0: Built-in non-blocking Check for Updates card in F10 License & Support with SHA-256 verified NSIS download and silent startup check",
+    "v4.0.0: Clean-slate modular architecture (core/, database/, services/, ui/), 6 WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, vector QPainter PDF engine, CTS-2010 Cheque Kiosk, Double-Entry Accounting & ArthPay Neural Soundbox",
+    "v4.0.0: 100% backward-compatible additive database migration, AES-256-GCM .arthbak backup/restore, dual ARTH-/MCH- Ed25519 licensing, and 7-Day Demo Shop mode"
   ],
   "min_upgrade_version": "2.0.0"
 }
