@@ -1,15 +1,14 @@
 {
-    "version":  "4.1.1",
-    "release_date":  "2026-12-06",
-    "download_url":  "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-    "sha256":  "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
-    "size_bytes":  30353406,
-    "notes":  "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather \u0026 Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
-    "changelog":  [
-                      "v4.1.1: Complete Enterprise UI/UX Redesign (Peacock Feather Light \u0026 Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
-                      "v4.1.1: One-Time Locked Domestic \u0026 Export Invoice Numbering Series (GST Rule 46 16-char validator \u0026 permanent audit lock)",
-                      "v4.1.1: Leather \u0026 Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO \u0026 dual-unit totals)",
-                      "v4.1.0: International Export Invoice \u0026 Carton-Wise Packing List engine, Extended Item Master \u0026 Company Profile (schema v5), and built-in SHA-256 Check for Updates"
-                  ],
-    "min_upgrade_version":  "2.0.0"
+  "version": "4.2.0",
+  "release_date": "2026-12-06",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "4924c72bd4b9e3062df719c0d994facb45529a562caed2c36a9b3e91f17881b9",
+  "size_bytes": 30337436,
+  "notes": "ArthERP Pro v4.1.1 - One-Time Locked Invoice Numbering Series (F10 Settings, GST Rule 46 16-char validator), GI-17 Leather & Saddlery Export Invoice + Carton Packing List Template, and Peacock Feather Release Portal.",
+  "changelog": [
+    "v4.1.1: One-Time Locked Invoice Numbering Series (Domestic GST & Export) with strict 16-char GST Rule 46 validator",
+    "v4.1.1: GI-17 Leather & Saddlery Export Invoice + Carton Packing List (GI 1 - GI N) with Dual-Unit Qty (Pcs./Pair), SBI SWIFT, REX/GSP, LUT & CBM auto-totals",
+    "v4.1.1: Mobile-first Release Portal & Support Hub with WhatsApp OG preview and automated artherp-pro-releases sync bridge"
+  ],
+  "min_upgrade_version": "2.0.0"
 }
