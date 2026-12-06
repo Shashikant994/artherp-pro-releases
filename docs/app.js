@@ -6,21 +6,19 @@
 
 const FALLBACK_MANIFEST = {
   version: "4.1.1",
-  release_date: "2026-12-05",
-  download_url: "https://github.com/Shashikant994/artherp-pro-core/releases/tag/v4.1.1",
-  sha256: "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
-  size_bytes: 30165751,
-  notes: "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA Light & Dark Themes, Drag-and-Drop Brand Assets Manager, Sub-20ms 50,000+ SKU FTS5 POS, Unified F1–F12 Workflows, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting with Auditor Mode ZIP, CTS-2010 Bank Cheque Kiosk, Smart Soundbox, and Embedded Local UPI Gateway.",
+  release_date: "2026-12-06",
+  download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  sha256: "48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae",
+  size_bytes: 30360332,
+  notes: "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather & Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
   changelog: [
-    "v4.1.1: One-Time Locked Invoice Numbering Series (F10 Settings) with strict 16-char GST Rule 46 validator",
-    "v4.1.1: GI-17 Leather & Saddlery Export Invoice + Carton Packing List (GI 1 - GI N) with Dual-Unit Pcs./Pair, SBI SWIFT, REX/GSP & CBM auto-totals",
-    "v4.1.1: International Export & Carton Packing Suite — Commercial Invoice, Airway Bill, Packing List, multi-currency FX conversion, Incoterms (FOB/CIF/EXW/DDP), HS codes & automated carton CBM/weight totals",
-    "v4.1.1: Flagship Peacock Feather Light & Dark UI — WCAG 2.1 AA high-contrast workspace with 38px unified toolbars and crisp Lucide SVG iconography",
-    "v4.1.1: Drag-and-Drop Brand Assets Manager — interactive Company Logo and Authorized Signature uploaders with live preview and instant invoice rendering",
-    "v4.1.1: Sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, 10+1/5+1 schemes, weighing scale support, GSTR-1/3B/2B & E-Way Bill JSON, Double-Entry Accounting, CTS-2010 Cheque Kiosk, Smart Soundbox & local UPI gateway",
-    "v4.1.1: Enterprise verification — automated regression test suite, zero-clip responsive toolbar layout, AES-256-GCM .arthbak backup/restore & offline Ed25519 licensing"
+    "v4.1.1: Complete Enterprise UI/UX Redesign (Peacock Feather Light & Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
+    "v4.1.1: One-Time Locked Domestic & Export Invoice Numbering Series (GST Rule 46 16-char validator & permanent audit lock)",
+    "v4.1.1: Leather & Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO & dual-unit totals)",
+    "v4.1.1: Direct custom 4/6/8-digit HSN entry in HsnPickerDialog and disabled secondary autoDefault for clean Enter-to-Save ergonomics",
+    "v4.1.0: International Export Invoice & Carton-Wise Packing List engine, Extended Item Master & Company Profile (schema v5), and built-in SHA-256 Check for Updates"
   ],
-  min_upgrade_version: "4.1.1"
+  min_upgrade_version: "2.0.0"
 };
 
 const FOOTER_HEART_HTML = '<span style="color:#DC2626;" aria-label="love">&#9829;</span>';

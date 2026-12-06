@@ -1,15 +1,24 @@
-## [4.1.0] - 2026-12-05
-
-- **SHA-256 (`ArthERP_Pro_Setup.exe`):** `2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960` (30,165,751 bytes)
-- **International Export & Carton Packing Suite:** Dedicated Export Studio for Commercial Invoices, Airway Bills, and Carton Packing Lists with multi-currency FX conversion, Incoterms (FOB, CIF, EXW, DDP), HS codes, and automated carton CBM / net & gross weight summaries.
-- **Peacock Feather Theme & Responsive Polish:** Flagship Peacock Feather Light & Dark palettes with unified 38px toolbars and WCAG 2.1 AA contrast.
-- **Settings Brand Assets Manager:** Drag-and-drop and click-to-browse dropzones for Company Logo and Authorized Signature with instant invoice template injection.
-- **Enterprise Verification:** 190 automated core, E2E, export, printing, and licensing tests passing.
-
 # ArthERP Pro — Changelog & Release Notes
 
 All notable changes, enhancements, and fixes for **ArthERP Pro** are documented here.
 This changelog follows structured release categories (**Added**, **Changed**, **Fixed**, **Security**).
+
+---
+
+## [v4.1.1] — 2026-12-06
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `28.95 MB` (`30,360,332` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae`
+
+### Added
+- **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
+- **Leather & Saddlery Export Invoice + Carton Packing List (`GI-17`):** Single-entry workflow with auto-CBM calculation, multi-PO grouping, dual-unit totals (`Pcs` & `Pair`), live carton reconciliation, and GSTR-1 Table 6A INR conversion.
+- **Unified 3-Zone Responsive Modal Architecture (`ResponsiveModalDialog`):** Pinned header bar, scrollable form body (`16px` padding, `12px` spacing), and sticky `Cancel`/`Save` footer (`<= 560px` laptop-safe height for `1280×720` & `1366×768`).
+- **Custom 4/6/8-Digit HSN Entry & Keyboard Ergonomics:** Direct custom HSN code acceptance in `HsnPickerDialog` and disabled secondary `autoDefault` so `Enter` always saves cleanly.
+
+### Changed
+- **Enterprise UI/UX Redesign (`Peacock Feather Light` & `Dark`):** Enforced `34px` minimum height on form controls and primary buttons, `8px` card/control border-radius, crisp `1px` borders (`#CBD5E1` Light / `#334155` Dark), clear Peacock Teal focus rings (`#0F766E` / `#14B8A6`), and zero clipped toolbars across `F1`–`F10` & `Ctrl+E`.
+- **Single Source of Truth (`v4.1.1`):** Synchronized `v4.1.1` across `version.json`, NSIS installer metadata, Login dialog, window title bar, and footer.
 
 ---
 
