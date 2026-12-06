@@ -35,7 +35,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960
+48e828f8c43d704ba5534cd09d382b66b7a8bbfb9def5eaf82d2d99c7eeec4ae
 ```
 
 ---
