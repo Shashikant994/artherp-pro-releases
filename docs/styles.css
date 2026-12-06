@@ -1,5 +1,5 @@
 /* ============================================================================
-   ArthERP Pro v4.1.1 — Peacock Feather SaaS Product & Release Portal
+   ArthERP Pro v4.2.0 — Peacock Feather SaaS Product & Release Portal
    Mirrors the exact desktop identity:
      Deep Peacock-Teal (#0B3B3C / #0F766E) · Royal Emerald (#10B981 / #047857)
      Warm Gold (#D97706) · Crisp Slate Surfaces · WCAG 2.1 AA (>= 4.5:1)
@@ -2283,7 +2283,7 @@ button, input {
   border-top: 1px solid var(--border-soft);
 }
 
-/* === Flagship #support Hub Redesign (v4.1.1) === */
+/* === Flagship #support Hub Redesign (v4.2.0) === */
 .support-section {
   position: relative;
 }

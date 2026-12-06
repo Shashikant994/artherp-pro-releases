@@ -2,8 +2,8 @@
   "version": "4.2.0",
   "release_date": "2026-12-06",
   "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "4924c72bd4b9e3062df719c0d994facb45529a562caed2c36a9b3e91f17881b9",
-  "size_bytes": 30337436,
+  "sha256": "6837e0e842b5aa5cb585eea0848cf9e55e63bf0ee742411d1519d1b3cf38ad66",
+  "size_bytes": 30338336,
   "notes": "ArthERP Pro v4.1.1 - One-Time Locked Invoice Numbering Series (F10 Settings, GST Rule 46 16-char validator), GI-17 Leather & Saddlery Export Invoice + Carton Packing List Template, and Peacock Feather Release Portal.",
   "changelog": [
     "v4.1.1: One-Time Locked Invoice Numbering Series (Domestic GST & Export) with strict 16-char GST Rule 46 validator",

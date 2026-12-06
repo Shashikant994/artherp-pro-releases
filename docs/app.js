@@ -1,21 +1,21 @@
 /* ============================================================================
-   ArthERP Pro v4.1.1 Release Portal — Interactive SaaS Showcase
+   ArthERP Pro v4.2.0 Release Portal — Interactive SaaS Showcase
    Live version.json hydration · Bilingual EN/HI · Peacock Feather Light/Dark
    Interactive Desktop Preview (F1/F2/Export) · Live FTS5 Demo · F1–F12 Strip
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  version: "4.1.1",
+  version: "4.2.0",
   release_date: "2026-12-06",
   download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
   sha256: "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
   size_bytes: 30353406,
-  notes: "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather & Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
+  notes: "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather & Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
   changelog: [
-    "v4.1.1: Complete Enterprise UI/UX Redesign (Peacock Feather Light & Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
-    "v4.1.1: One-Time Locked Domestic & Export Invoice Numbering Series (GST Rule 46 16-char validator & permanent audit lock)",
-    "v4.1.1: Leather & Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO & dual-unit totals)",
-    "v4.1.1: Direct custom 4/6/8-digit HSN entry in HsnPickerDialog and disabled secondary autoDefault for clean Enter-to-Save ergonomics",
+    "v4.2.0: Complete Enterprise UI/UX Redesign (Peacock Feather Light & Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
+    "v4.2.0: One-Time Locked Domestic & Export Invoice Numbering Series (GST Rule 46 16-char validator & permanent audit lock)",
+    "v4.2.0: Leather & Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO & dual-unit totals)",
+    "v4.2.0: Direct custom 4/6/8-digit HSN entry in HsnPickerDialog and disabled secondary autoDefault for clean Enter-to-Save ergonomics",
     "v4.1.0: International Export Invoice & Carton-Wise Packing List engine, Extended Item Master & Company Profile (schema v5), and built-in SHA-256 Check for Updates"
   ],
   min_upgrade_version: "2.0.0"
@@ -238,12 +238,12 @@ const I18N = {
   }
 };
 
-/* 6 Flagship v4.1.1 Bento Cards (3-column grid) */
+/* 6 Flagship v4.2.0 Bento Cards (3-column grid) */
 const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.1.1",
+    badge: "NEW · v4.2.0",
     isNew: true,
     en: {
       title: "International Export & Carton Packing Suite",
@@ -373,7 +373,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "पहले ऊपर दिए PowerShell कमांड से SHA-256 चेकसम वेरिफाई करें। True आने के बाद More info → Run anyway पर क्लिक करें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.1.1 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.2.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -381,16 +381,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर GST व एक्सपोर्ट PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.1.1 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.1.1 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.2.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.2.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.1.1 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.1.1 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.2.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.2.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.1.1 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.1.1 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.2.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.2.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 
@@ -839,7 +839,7 @@ async function hydrateManifest() {
         }
       }
     } catch {
-      // Clean fallback to embedded v4.1.1 manifest
+      // Clean fallback to embedded v4.2.0 manifest
     }
   }
   applyManifest();
