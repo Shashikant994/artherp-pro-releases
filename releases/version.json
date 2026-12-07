@@ -1,15 +1,18 @@
 {
-    "version":  "4.1.1",
-    "release_date":  "2026-12-06",
-    "download_url":  "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-    "sha256":  "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
-    "size_bytes":  30353406,
-    "notes":  "ArthERP Pro v4.1.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather \u0026 Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
-    "changelog":  [
-                      "v4.1.1: Complete Enterprise UI/UX Redesign (Peacock Feather Light \u0026 Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
-                      "v4.1.1: One-Time Locked Domestic \u0026 Export Invoice Numbering Series (GST Rule 46 16-char validator \u0026 permanent audit lock)",
-                      "v4.1.1: Leather \u0026 Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO \u0026 dual-unit totals)",
-                      "v4.1.0: International Export Invoice \u0026 Carton-Wise Packing List engine, Extended Item Master \u0026 Company Profile (schema v5), and built-in SHA-256 Check for Updates"
-                  ],
-    "min_upgrade_version":  "2.0.0"
+  "version": "4.2.0",
+  "release_date": "2026-12-07",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85",
+  "size_bytes": 30374194,
+  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | tiwarishashikant365@gmail.com",
+  "changelog": [
+    "v4.2.0: Complete UI/UX architectural overhaul with Peacock Feather Light/Dark design tokens, 3-zone responsive modal dialogs, zero toolbar clipping on 1280x720/1366x768, and unified v4.2.0 version branding",
+    "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair), live carton reconciliation, atomic stock deduction & GSTR-1 Table 6A INR conversion",
+    "v4.2.0: Extended Item Master (Party SKU, Colour, Size, Unit Net Wt kg) & Company Profile (IEC, LUT, REX, SWIFT, AD Code, Bank Branch Address) via idempotent schema v5 migration",
+    "v4.2.0: Crisp TrueType vector heart (&#9829; / ♥) replacing bitmap emoji across all 6 domestic templates, Export Invoice, Packing List, UI, and installer strings",
+    "v4.2.0: Built-in non-blocking Check for Updates card in F10 License & Support with SHA-256 verified NSIS download and silent startup check",
+    "v4.0.0: Clean-slate modular architecture (core/, database/, services/, ui/), 6 WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, vector QPainter PDF engine, CTS-2010 Cheque Kiosk, Double-Entry Accounting & ArthPay Neural Soundbox",
+    "v4.0.0: 100% backward-compatible additive database migration, AES-256-GCM .arthbak backup/restore, dual ARTH-/MCH- Ed25519 licensing, and 7-Day Demo Shop mode"
+  ],
+  "min_upgrade_version": "2.0.0"
 }
