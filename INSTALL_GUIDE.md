@@ -1,8 +1,8 @@
-# ArthERP Pro `v4.1.1` — Installation, Upgrade & Troubleshooting Guide
+# ArthERP Pro `v4.2.0` — Installation, Upgrade & Troubleshooting Guide
 
 **ArthERP Info Solutions • Smart Billing Smarter Growth**
 
-> **Current Release:** `v4.1.1` (`2026-12-06`) · **Installer:** `ArthERP_Pro_Setup.exe` (`28.95 MB` NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
+> **Current Release:** `v4.2.0` (`2026-12-06`) · **Installer:** `ArthERP_Pro_Setup.exe` (`28.95 MB` NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
 >
 > Looking for a print-ready copy? Download [`docs/pdf/ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf).
 
@@ -35,7 +35,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853
+379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85
 ```
 
 ---
@@ -99,13 +99,13 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 
 ---
 
-## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.1.1`)
+## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.2.0`)
 
-ArthERP Pro `v4.1.1` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
+ArthERP Pro `v4.2.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
 
 1. **Close ArthERP Pro completely** before running the new installer (check the system tray if minimized).
 2. *(Best Practice)* Ensure you have your **32-character Disaster Recovery Key** saved safely.
-3. Run **`ArthERP_Pro_Setup.exe` (`v4.1.1`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
+3. Run **`ArthERP_Pro_Setup.exe` (`v4.2.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
 4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting and the HSN/SAC FTS5 directory) and invalidates cached stylesheets automatically.
 
 ---
@@ -116,7 +116,7 @@ ArthERP Pro `v4.1.1` supports direct in-place upgrades from any version **`v2.0.
 | :--- | :--- |
 | **Windows SmartScreen blocks the installer** | Click **More info → Run anyway** after verifying the official SHA-256 checksum above. |
 | **Antivirus flags `ArthERP_Pro_Setup.exe`** | Add an exclusion for `%LOCALAPPDATA%\Programs\ArthERP_Pro` in Windows Security / your antivirus suite, only after verifying the SHA-256 hash matches `version.json`. |
-| **Soundbox voice test is silent** | Check your counter speaker/Bluetooth volume in Windows. In `v4.1.1`, ArthERP Pro automatically falls back to offline **Windows SAPI** speech if online TTS is unavailable. Verify voice settings under `F10 → Smart Soundbox`. |
+| **Soundbox voice test is silent** | Check your counter speaker/Bluetooth volume in Windows. In `v4.2.0`, ArthERP Pro automatically falls back to offline **Windows SAPI** speech if online TTS is unavailable. Verify voice settings under `F10 → Smart Soundbox`. |
 | **Thermal receipt text wraps or clips** | Open `F10 → Printers`, match your exact paper width (`80mm` 48-column vs `58mm` 32-column), and print the calibration test ruler. |
 | **Logo or signature upload rejected** | Ensure Firm Logo is **`<= 1.0 MB`** (`300 × 120 px` ideal) and Authorised Signature is **`<= 500 KB`** (`300 × 150 px` ideal) in PNG/JPG format. |
 | **Moving to a new PC after hardware failure** | Install ArthERP Pro on the new PC, choose **Restore from Backup**, select your latest `*.arthbak` file, and enter your saved 32-character Recovery Key. Contact **ArthERP Info Solutions** on WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) for hardware license transfer if needed. |

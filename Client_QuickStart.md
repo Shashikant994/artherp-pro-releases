@@ -1,6 +1,6 @@
 # ArthERP Pro — Client Quick Start & Counter Handbook
 
-**ArthERP Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.1.1`)**
+**ArthERP Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.2.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 

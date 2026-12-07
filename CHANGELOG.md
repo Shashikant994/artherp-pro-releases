@@ -5,10 +5,10 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
-## [v4.1.1] — 2026-12-06
+## [v4.2.0] — 2026-12-06
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `28.95 MB` (`30,353,406` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853`
+> **SHA-256:** `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85`
 
 ### Added
 - **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
@@ -18,14 +18,14 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Changed
 - **Enterprise UI/UX Redesign (`Peacock Feather Light` & `Dark`):** Enforced `34px` minimum height on form controls and primary buttons, `8px` card/control border-radius, crisp `1px` borders (`#CBD5E1` Light / `#334155` Dark), clear Peacock Teal focus rings (`#0F766E` / `#14B8A6`), and zero clipped toolbars across `F1`–`F10` & `Ctrl+E`.
-- **Single Source of Truth (`v4.1.1`):** Synchronized `v4.1.1` across `version.json`, NSIS installer metadata, Login dialog, window title bar, and footer.
+- **Single Source of Truth (`v4.2.0`):** Synchronized `v4.2.0` across `version.json`, NSIS installer metadata, Login dialog, window title bar, and footer.
 
 ---
 
 ## [v4.1.0] — 2026-12-05
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `46.5 MB` (`29,124,921` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323`
+> **SHA-256:** `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85`
 
 ### Added
 - **Slim NSIS Solid LZMA Production Installer:** Compact `46.5 MB` Windows installer stamped cleanly with `DisplayVersion 4.1.0` and zero legacy `2.4.0` strings.

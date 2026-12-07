@@ -4,23 +4,23 @@
   <img src="./assets/brand-logo.png" alt="ArthERP Pro — Smart Billing, Smarter Growth" width="380" />
 </p>
 
-# ArthERP Pro `v4.1.1` — Smart Billing Smarter Growth
+# ArthERP Pro `v4.2.0` — Smart Billing Smarter Growth
 
 **ArthERP Pro** by **ArthERP Info Solutions** — *Smart Billing Smarter Growth*. An offline-first, high-speed retail POS, Indian GST compliance, international export & carton packing, double-entry accounting & Smart Soundbox ERP built for Indian general retail, supermarkets, hardware, apparel, leather & saddlery exporters, electricals & distributors.
 
-[![Version](https://img.shields.io/badge/Version-4.1.1-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-4.2.0-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0B253A?style=for-the-badge)](./INSTALL_GUIDE.md)
 [![Installer](https://img.shields.io/badge/Installer-28.95%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe)
 [![Database](https://img.shields.io/badge/Engine-SQLite%20WAL%20%7C%2050K%2B%20SKUs-14B8A6?style=for-the-badge)](#core-capabilities)
 [![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-D97706?style=for-the-badge)](./SECURITY.md)
 
-[Download Setup (`v4.1.1`)](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
+[Download Setup (`v4.2.0`)](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
 
 </div>
 
 ---
 
-## Latest Release (`v4.1.1` — 2026-12-06)
+## Latest Release (`v4.2.0` — 2026-12-06)
 
 | Artifact | Details |
 | :--- | :--- |
@@ -28,14 +28,14 @@
 | **Package Format** | Slim NSIS Solid LZMA (`28.95 MB` / `30,353,406` bytes) |
 | **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
 | **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
-| **SHA-256 Checksum** | `3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853` |
+| **SHA-256 Checksum** | `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85` |
 
 ### Verify Installer Integrity (Windows PowerShell)
 
 Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
 
 ```powershell
-(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853"
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85"
 ```
 
 > Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.
@@ -100,7 +100,7 @@ For clean deployment and strict security separation, this public repository cont
 | **Installation & Setup Guide** | [`INSTALL_GUIDE.md`](./INSTALL_GUIDE.md) | [`ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf) | First-time Windows install, SHA-256 verify, upgrades & troubleshooting |
 | **Client Quick Start Handbook** | [`Client_QuickStart.md`](./Client_QuickStart.md) | [`ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) | Counter staff onboarding, Soundbox, 2nd display, licensing & backup recovery |
 | **1-Page POS Shortcuts Card** | — | [`ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf) | Printing & laminating right beside the retail counter monitor |
-| **Changelog & Release Notes** | [`CHANGELOG.md`](./CHANGELOG.md) | — | Full version history from `v2.4.0` through `v4.1.1` |
+| **Changelog & Release Notes** | [`CHANGELOG.md`](./CHANGELOG.md) | — | Full version history from `v2.4.0` through `v4.2.0` |
 | **Security & Privacy Policy** | [`SECURITY.md`](./SECURITY.md) | — | Ed25519 licensing, AES-256 backups, checksum verification & disclosure |
 | **Interactive Web Portal** | [`docs/index.html`](./docs/index.html) | — | Bilingual (English / हिंदी) download & documentation portal (GitHub Pages ready) |
 
@@ -108,7 +108,7 @@ For clean deployment and strict security separation, this public repository cont
 
 ## Peacock Feather Design System (Peacock Edition)
 
-ArthERP Pro v4.1.1 ships with 8 curated theme palettes led by the **Peacock Feather Signature Theme**:
+ArthERP Pro v4.2.0 ships with 8 curated theme palettes led by the **Peacock Feather Signature Theme**:
 
 - **Daytime Light Mode:** Crisp `#F4F7FA` canvas, `#0B253A` deep navy navigation shell, `#0F766E` peacock teal & `#0EA5E9` sapphire accents.
 - **Shift-Ready Dark Mode:** `#08121E` canvas, `#0F1E2E` elevated surface cards, and `#38BDF8` sapphire plume highlights engineered to reduce eye strain during long retail billing shifts.
