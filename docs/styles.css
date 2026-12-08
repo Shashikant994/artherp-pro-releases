@@ -55,6 +55,9 @@
   --radius-btn: 10px;
   --radius-pill: 999px;
 
+  /* Contrasts with the portal's light and dark surfaces for keyboard focus. */
+  --focus-ring: #478F8A;
+
   --font-sans: "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -169,7 +172,7 @@ button, input {
 }
 
 :focus-visible {
-  outline: 2px solid #10B981;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -645,6 +648,25 @@ button, input {
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
+}
+
+.hero-first-use {
+  max-width: 58ch;
+  margin: -4px 0 16px;
+  color: #CBD5E1;
+  font-size: 13.4px;
+  line-height: 1.5;
+}
+
+.hero-first-use-link {
+  color: #6EE7B7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-first-use-link:hover {
+  color: #FCD34D;
 }
 
 /* One-click SHA-256 verification pill */
@@ -1771,7 +1793,7 @@ button, input {
   border-color: var(--gold);
 }
 
-.shortcut-info h4 {
+.shortcut-info h3 {
   margin: 0 0 4px;
   font-size: 14.3px;
   font-weight: 700;
@@ -2092,7 +2114,8 @@ button, input {
   gap: 10px;
 }
 
-.release-ver strong {
+.release-ver .release-version {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 800;
@@ -2163,7 +2186,7 @@ button, input {
   margin-bottom: 5px;
 }
 
-.pillar-card h4 {
+.pillar-card h3 {
   margin: 0 0 6px;
   font-size: 14.8px;
   font-weight: 800;
@@ -2960,15 +2983,28 @@ button, input {
     font-size: 11.6px;
   }
 
+  /* Give the focusable pill scroller its own full-width row on compact screens. */
+  .strip-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .strip-label {
+    align-self: flex-start;
+  }
+
   /* Smooth horizontal swipe pill bar for F1-F12 on phones */
   .key-pill-bar {
+    flex: 0 0 auto;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    padding: 2px 2px 6px;
+    scroll-padding-inline: 8px;
+    padding: 2px 10px 6px;
     max-width: 100%;
+    min-width: 0;
     width: 100%;
   }
 
@@ -2979,7 +3015,7 @@ button, input {
   .strip-key-pill {
     flex: 0 0 auto;
     min-height: 38px;
-    scroll-snap-align: start;
+    scroll-margin-inline: 8px;
   }
 
   .features-grid.bento-grid,
@@ -3078,6 +3114,36 @@ button, input {
     font-size: 12.4px;
     padding: 9px 8px;
     gap: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-bar {
+    gap: 4px;
+  }
+
+  .brand-wrap {
+    flex: 1 1 auto;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .brand-logo-pill {
+    min-width: 0;
+    padding-inline: 5px;
+  }
+
+  .brand-logo-pill img {
+    max-width: 70px;
+  }
+
+  .version-pill {
+    display: none;
+  }
+
+  .nav-controls {
+    flex: 0 0 auto;
+    gap: 4px;
   }
 }
 
