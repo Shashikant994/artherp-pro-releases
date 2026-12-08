@@ -6,9 +6,12 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    name: Verify Manifests, SHA-256 & Security Guards
+    name: Verify Release Contract, Checksums & Security Guards
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,5 +22,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run release integrity & security guard
-        run: python3 scripts/verify_release.py
+      - name: Run release-integrity regression tests
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Validate release manifests, artifacts, docs, fallbacks, and history
+        run: python3 -B scripts/verify_release.py --check-remote

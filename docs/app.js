@@ -5,20 +5,22 @@
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  version: "4.2.0",
-  release_date: "2026-12-06",
-  download_url: "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  sha256: "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
-  size_bytes: 30353406,
-  notes: "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Features full Enterprise UI/UX Redesign, One-Time Locked Invoice Numbering Series (GST Rule 46), Leather & Saddlery Export Invoice + Carton Packing List (GI-17), and Responsive Laptop-Safe Modal UI.",
-  changelog: [
-    "v4.2.0: Complete Enterprise UI/UX Redesign (Peacock Feather Light & Dark themes, 34px crisp controls, 3-zone responsive laptop-safe modals)",
-    "v4.2.0: One-Time Locked Domestic & Export Invoice Numbering Series (GST Rule 46 16-char validator & permanent audit lock)",
-    "v4.2.0: Leather & Saddlery Export Invoice + Carton-Wise Packing List (GI-17 layout with auto-CBM, multi-PO & dual-unit totals)",
-    "v4.2.0: Direct custom 4/6/8-digit HSN entry in HsnPickerDialog and disabled secondary autoDefault for clean Enter-to-Save ergonomics",
-    "v4.1.0: International Export Invoice & Carton-Wise Packing List engine, Extended Item Master & Company Profile (schema v5), and built-in SHA-256 Check for Updates"
+  "version": "4.2.0",
+  "release_date": "2026-12-07",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85",
+  "size_bytes": 30374194,
+  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | tiwarishashikant365@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
+  "changelog": [
+    "v4.2.0: Complete UI/UX architectural overhaul with Peacock Feather Light/Dark design tokens, 3-zone responsive modal dialogs, zero toolbar clipping on 1280x720/1366x768, and unified v4.2.0 version branding",
+    "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair), live carton reconciliation, atomic stock deduction & GSTR-1 Table 6A INR conversion",
+    "v4.2.0: Extended Item Master (Party SKU, Colour, Size, Unit Net Wt kg) & Company Profile (IEC, LUT, REX, SWIFT, AD Code, Bank Branch Address) via idempotent schema v5 migration",
+    "v4.2.0: Crisp TrueType vector heart (&#9829; / ♥) replacing bitmap emoji across all 6 domestic templates, Export Invoice, Packing List, UI, and installer strings",
+    "v4.2.0: Built-in non-blocking Check for Updates card in F10 License & Support with SHA-256 verified NSIS download and silent startup check",
+    "v4.0.0: Clean-slate modular architecture (core/, database/, services/, ui/), 6 WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, vector QPainter PDF engine, CTS-2010 Cheque Kiosk, Double-Entry Accounting & ArthPay Neural Soundbox",
+    "v4.0.0: 100% backward-compatible additive database migration, AES-256-GCM .arthbak backup/restore, dual ARTH-/MCH- Ed25519 licensing, and 7-Day Demo Shop mode"
   ],
-  min_upgrade_version: "2.0.0"
+  "min_upgrade_version": "2.0.0"
 };
 
 const FOOTER_HEART_HTML = '<span style="color:#DC2626;" aria-label="love">&#9829;</span>';
@@ -108,7 +110,7 @@ const I18N = {
     step3_desc: "Share your Machine ID on WhatsApp or Email for instant offline activation.",
     sup_c2_badge: "DIRECT ENGINEER DESK · IST",
     sup_c2_title: "Instant WhatsApp & Email Help",
-    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and International Export invoices.",
+    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and International Export invoices. Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
     sup_meta_hours: "Mon–Sat · 10:00 AM – 8:00 PM IST",
     sup_meta_transfer: "Zero-Data-Loss PC Transfer",
     btn_whatsapp: "WhatsApp: +91-9839700750",
@@ -214,7 +216,7 @@ const I18N = {
     step3_desc: "तुरंत ऑफलाइन एक्टिवेशन के लिए अपनी Machine ID WhatsApp या Email पर भेजें।",
     sup_c2_badge: "डायरेक्ट इंजीनियर डेस्क · IST",
     sup_c2_title: "तुरंत WhatsApp और Email सहायता",
-    sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और इंटरनेशनल एक्सपोर्ट इनवॉइस के लिए सीधी तकनीकी सहायता।",
+    sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और इंटरनेशनल एक्सपोर्ट इनवॉइस के लिए सीधी तकनीकी सहायता। सपोर्ट नीति: v4.2.x सक्रिय रूप से समर्थित और अनुशंसित; v4.1.x पिछली समर्थित रिलीज़; v4.0.x और इससे पुराने संस्करण legacy / unsupported.",
     sup_meta_hours: "सोम–शनि · सुबह 10:00 – रात 8:00 IST",
     sup_meta_transfer: "ज़ीरो-डेटा-लॉस PC ट्रांसफर",
     btn_whatsapp: "WhatsApp: +91-9839700750",
@@ -415,7 +417,7 @@ const state = {
 };
 
 function formatMB(bytes) {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / 1_000_000).toFixed(2)} MB`;
 }
 
 function escapeHtml(str) {

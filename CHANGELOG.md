@@ -5,10 +5,11 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
-## [v4.2.0] — 2026-12-06
+## [v4.2.0] — 2026-12-07
 
-> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `28.95 MB` (`30,353,406` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.37 MB` (`30,374,194` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
 > **SHA-256:** `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85`
+> **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
 
 ### Added
 - **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
@@ -24,8 +25,9 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ## [v4.1.0] — 2026-12-05
 
-> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe) · **Size:** `46.5 MB` (`29,124,921` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85`
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/952134b45b7885fe83b419496e9bb0cde57d5e04/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.17 MB` (`30,165,751` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960`
+> **Documentation correction (2026-12-08):** Corrects previously misattributed v4.1.0 artifact metadata; the v4.1.0 tag and installer are unchanged.
 
 ### Added
 - **Slim NSIS Solid LZMA Production Installer:** Compact `46.5 MB` Windows installer stamped cleanly with `DisplayVersion 4.1.0` and zero legacy `2.4.0` strings.

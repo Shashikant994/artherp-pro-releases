@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""
-Automated Release Integrity & Security Guard for ArthERP Pro.
-Uses Python standard library only so it runs anywhere (local or GitHub Actions).
-"""
+"""Release integrity and publication consistency checks for ArthERP Pro.
 
+Standard-library only. Run from any directory with:
+  python3 scripts/verify_release.py
+  python3 scripts/verify_release.py --check-remote
+"""
 from __future__ import annotations
 
+import argparse
+import datetime as dt
 import hashlib
+import html
 import json
 import re
 import subprocess
 import sys
-from pathlib import Path
+import time
+from pathlib import Path, PurePosixPath
+from urllib.error import URLError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-
+REPOSITORY = "Shashikant994/artherp-pro-releases"
 REQUIRED_MANIFEST_KEYS = {
     "version",
     "release_date",
@@ -25,156 +33,673 @@ REQUIRED_MANIFEST_KEYS = {
     "changelog",
     "min_upgrade_version",
 }
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
+# Reviewed historical release records. Do not change these to make a check pass;
+# changes require verification against that release's own artifact and record.
+HISTORICAL_RELEASES = {
+    "4.0.0": {
+        "sha256": "e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323",
+        "size_bytes": 29124921,
+        "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.0.0/ArthERP_Pro_Setup.exe",
+    },
+    "4.1.0": {
+        "release_date": "2026-12-05",
+        "sha256": "2139f882db75480f1deb827626755d8875f8889bc40ff93f16307302935b1960",
+        "size_bytes": 30165751,
+        "artifact_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/952134b45b7885fe83b419496e9bb0cde57d5e04/releases/ArthERP_Pro_Setup.exe",
+    },
+}
+SUPPORT_POLICY = (
+    "v4.2.x actively supported and recommended; "
+    "v4.1.x previous supported release; "
+    "v4.0.x and earlier legacy / unsupported."
+)
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
     re.compile(r"^(tools|artherp_core)/", re.IGNORECASE),
     re.compile(r"Publisher_Guide\.md$", re.IGNORECASE),
 ]
-
 EXPECTED_PDFS = [
     "docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf",
     "docs/pdf/ArthERP_Pro_Client_QuickStart.pdf",
     "docs/pdf/ArthERP_Pro_Install_Guide.pdf",
 ]
+CURRENT_INSTALLER_URL_RE = re.compile(
+    rf"^https://raw\.githubusercontent\.com/{re.escape(REPOSITORY)}/[0-9a-f]{{40}}/"
+    r"releases/ArthERP_Pro_Setup\.exe$"
+)
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest().lower()
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def main() -> int:
-    errors: list[str] = []
-    ok_notes: list[str] = []
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    obj: dict[str, object] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
 
-    # 1. Verify strict schema & 3-way manifest sync
-    manifest_paths = [
-        REPO_ROOT / "version.json",
-        REPO_ROOT / "releases" / "version.json",
-        REPO_ROOT / "docs" / "version.json",
-    ]
-    manifests: list[tuple[Path, dict, bytes]] = []
-    for mp in manifest_paths:
-        if not mp.exists():
-            errors.append(f"Missing manifest: {mp.relative_to(REPO_ROOT)}")
+
+def strict_json_loads(raw: str) -> object:
+    return json.loads(raw, object_pairs_hook=_unique_object)
+
+
+def is_version_pinned_url(url: str, version: str) -> bool:
+    """Accept only the official versioned Release asset or a commit-pinned raw URL."""
+    if not isinstance(url, str):
+        return False
+    expected_release_path = (
+        f"/{REPOSITORY}/releases/download/v{version}/ArthERP_Pro_Setup.exe"
+    )
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.query or parts.fragment:
+        return False
+    if parts.netloc == "github.com" and parts.path == expected_release_path:
+        return True
+    return parts.netloc == "raw.githubusercontent.com" and bool(
+        CURRENT_INSTALLER_URL_RE.fullmatch(url)
+    )
+
+
+def parse_sha256sums(text: str) -> dict[str, str]:
+    """Parse sha256sum-compatible lines and reject malformed/duplicate entries."""
+    entries: dict[str, str] = {}
+    for line_no, raw_line in enumerate(text.splitlines(), 1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
             continue
-        raw = mp.read_bytes()
-        try:
-            data = json.loads(raw.decode("utf-8"))
-        except Exception as exc:
-            errors.append(f"Invalid JSON in {mp.relative_to(REPO_ROOT)}: {exc}")
-            continue
-        keys = set(data.keys())
-        if keys != REQUIRED_MANIFEST_KEYS:
-            missing = REQUIRED_MANIFEST_KEYS - keys
-            extra = keys - REQUIRED_MANIFEST_KEYS
-            errors.append(
-                f"Schema mismatch in {mp.relative_to(REPO_ROOT)} "
-                f"(missing={sorted(missing)}, extra={sorted(extra)})"
-            )
-        manifests.append((mp, data, raw))
+        match = re.fullmatch(r"([0-9a-fA-F]{64})\s+[*]?(.+?)\s*", line)
+        if not match:
+            raise ValueError(f"malformed SHA256SUMS line {line_no}")
+        digest, filename = match.group(1).lower(), match.group(2)
+        rel = PurePosixPath(filename)
+        if rel.is_absolute() or ".." in rel.parts or not filename.strip():
+            raise ValueError(f"unsafe SHA256SUMS path on line {line_no}: {filename}")
+        if filename in entries:
+            raise ValueError(f"duplicate SHA256SUMS path: {filename}")
+        entries[filename] = digest
+    return entries
 
-    if len(manifests) == len(manifest_paths):
-        base_data = manifests[0][1]
-        for mp, data, _ in manifests[1:]:
-            if data != base_data:
-                errors.append(f"Manifest out of sync with root version.json: {mp.relative_to(REPO_ROOT)}")
-        ok_notes.append(f"All 3 version.json manifests match strict schema (v{base_data['version']})")
+
+def extract_js_fallback(text: str) -> dict[str, object]:
+    match = re.search(
+        r"const\s+FALLBACK_MANIFEST\s*=\s*(\{.*?\n\});",
+        text,
+        re.DOTALL,
+    )
+    if not match:
+        raise ValueError("FALLBACK_MANIFEST object not found in docs/app.js")
+    # The fallback is deliberately kept JSON-compatible so it can be compared
+    # structurally with the canonical updater manifest.
+    parsed = strict_json_loads(match.group(1))
+    if not isinstance(parsed, dict):
+        raise ValueError("FALLBACK_MANIFEST is not an object")
+    return parsed
+
+
+def html_element_text(document: str, element_id: str) -> str:
+    pattern = re.compile(
+        rf"<(?P<tag>[A-Za-z][\w:-]*)\b[^>]*\bid=[\"']{re.escape(element_id)}[\"'][^>]*>"
+        rf"(?P<body>.*?)</(?P=tag)\s*>",
+        re.IGNORECASE | re.DOTALL,
+    )
+    match = pattern.search(document)
+    if not match:
+        raise ValueError(f"HTML element id={element_id!r} not found")
+    body = re.sub(r"<[^>]+>", "", match.group("body"))
+    return html.unescape(body).strip()
+
+
+def html_download_href(document: str) -> str:
+    match = re.search(
+        r"<a\b[^>]*\bid=[\"']download-btn[\"'][^>]*>",
+        document,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not match:
+        raise ValueError("download button id=download-btn not found")
+    href = re.search(r"\bhref=[\"']([^\"']+)[\"']", match.group(0), re.IGNORECASE)
+    if not href:
+        raise ValueError("download button has no href")
+    return html.unescape(href.group(1))
+
+
+def extract_markdown_section(text: str, heading_pattern: str) -> str:
+    lines = text.splitlines()
+    start = next(
+        (index for index, line in enumerate(lines) if re.search(heading_pattern, line)),
+        None,
+    )
+    if start is None:
+        raise ValueError(f"Markdown section not found: {heading_pattern}")
+    end = next(
+        (index for index in range(start + 1, len(lines)) if re.match(r"^##\s", lines[index])),
+        len(lines),
+    )
+    return "\n".join(lines[start:end])
+
+
+def format_decimal_mb(size_bytes: int) -> str:
+    return f"{size_bytes / 1_000_000:.2f} MB"
+
+
+def _read_text(root: Path, relative: str, errors: list[str]) -> str | None:
+    path = root / relative
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        errors.append(f"Could not read {relative}: {exc}")
+        return None
+
+
+def _load_manifest(root: Path, relative: str, errors: list[str]) -> dict[str, object] | None:
+    raw = _read_text(root, relative, errors)
+    if raw is None:
+        return None
+    try:
+        data = strict_json_loads(raw)
+    except (json.JSONDecodeError, ValueError) as exc:
+        errors.append(f"Invalid JSON in {relative}: {exc}")
+        return None
+    if not isinstance(data, dict):
+        errors.append(f"Manifest {relative} must be a JSON object")
+        return None
+    if set(data) != REQUIRED_MANIFEST_KEYS:
+        errors.append(
+            f"Schema mismatch in {relative}: missing={sorted(REQUIRED_MANIFEST_KEYS - set(data))}, "
+            f"extra={sorted(set(data) - REQUIRED_MANIFEST_KEYS)}"
+        )
+        return None
+    version = data.get("version")
+    release_date = data.get("release_date")
+    download_url = data.get("download_url")
+    sha256 = data.get("sha256")
+    size_bytes = data.get("size_bytes")
+    notes = data.get("notes")
+    changelog = data.get("changelog")
+    min_upgrade = data.get("min_upgrade_version")
+    if not isinstance(version, str) or not SEMVER_RE.fullmatch(version):
+        errors.append(f"Invalid semantic version in {relative}")
+    if not isinstance(release_date, str):
+        errors.append(f"release_date must be a string in {relative}")
     else:
-        base_data = manifests[0][1] if manifests else None
+        try:
+            if dt.date.fromisoformat(release_date).isoformat() != release_date:
+                raise ValueError("not canonical ISO date")
+        except ValueError:
+            errors.append(f"release_date must be YYYY-MM-DD in {relative}")
+    if not isinstance(sha256, str) or not SHA256_RE.fullmatch(sha256):
+        errors.append(f"sha256 must be 64 lowercase hex characters in {relative}")
+    if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes <= 0:
+        errors.append(f"size_bytes must be a positive integer in {relative}")
+    if not isinstance(download_url, str) or not isinstance(version, str) or not is_version_pinned_url(download_url, version):
+        errors.append(f"download_url must be an official versioned or commit-pinned URL in {relative}")
+    if not isinstance(notes, str) or not notes.strip():
+        errors.append(f"notes must be a non-empty string in {relative}")
+    if not isinstance(changelog, list) or not changelog or not all(isinstance(item, str) and item.strip() for item in changelog):
+        errors.append(f"changelog must be a non-empty array of non-empty strings in {relative}")
+    if not isinstance(min_upgrade, str) or not SEMVER_RE.fullmatch(min_upgrade):
+        errors.append(f"min_upgrade_version must be semantic version in {relative}")
+    return data
 
-    # 2. Verify installer binary size and SHA-256
-    if base_data:
-        ver = base_data["version"]
-        sha_expected = base_data["sha256"].lower()
-        size_expected = int(base_data["size_bytes"])
 
-        exe_path = REPO_ROOT / "releases" / "ArthERP_Pro_Setup.exe"
-        if not exe_path.exists():
-            errors.append("Missing installer binary: releases/ArthERP_Pro_Setup.exe")
-        else:
-            actual_size = exe_path.stat().st_size
-            actual_sha = sha256_file(exe_path)
-            if actual_size != size_expected:
-                errors.append(
-                    f"Installer size mismatch: actual={actual_size} bytes, version.json={size_expected} bytes"
-                )
-            if actual_sha != sha_expected:
-                errors.append(
-                    f"Installer SHA-256 mismatch: actual={actual_sha}, version.json={sha_expected}"
-                )
-            if actual_size == size_expected and actual_sha == sha_expected:
-                ok_notes.append(
-                    f"Installer verified: {actual_size:,} bytes, SHA-256={actual_sha[:16]}..."
-                )
+def _check_current_url_links(text: str, version: str, expected_url: str, relative: str, errors: list[str]) -> None:
+    urls = re.findall(r"https://[^\s)\]>\"']+ArthERP_Pro_Setup\.exe", text)
+    if not urls:
+        errors.append(f"No installer URL found in {relative}")
+        return
+    for url in urls:
+        if url.rstrip(".,`") != expected_url or not is_version_pinned_url(url.rstrip(".,`"), version):
+            errors.append(f"Non-canonical or mutable installer URL in {relative}: {url}")
 
-        # 3. Verify documentation version & checksum alignment
-        doc_checks = [
-            ("README.md", True),
-            ("INSTALL_GUIDE.md", True),
-            ("CHANGELOG.md", True),
-            ("SECURITY.md", True),
-            ("Client_QuickStart.md", False),
-            ("docs/index.html", True),
-        ]
-        for rel, require_sha in doc_checks:
-            p = REPO_ROOT / rel
-            if not p.exists():
-                errors.append(f"Missing documentation file: {rel}")
-                continue
-            text = p.read_text(encoding="utf-8")
-            if ver not in text:
-                errors.append(f"{rel} does not reference current version {ver}")
-            if require_sha and sha_expected not in text.lower():
-                errors.append(f"{rel} does not contain current SHA-256 {sha_expected}")
-        ok_notes.append("Documentation & portal match current version and SHA-256")
 
-        # 4. Verify unified F1/F2 shortcut consistency across core docs
-        for rel in ["README.md", "Client_QuickStart.md", "docs/app.js"]:
-            text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-            if "Executive Overview" not in text or "Billing & POS Counter" not in text:
-                errors.append(f"Shortcut taxonomy drift detected in {rel}")
-        ok_notes.append("F1–F12 shortcut mapping unified across docs & portal")
+def _validate_historical(root: Path, changelog: str | None, errors: list[str]) -> bool:
+    before = len(errors)
+    ledger_path = root / "releases" / "HISTORICAL_RELEASES.json"
+    try:
+        ledger = strict_json_loads(ledger_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        errors.append(f"Invalid or missing releases/HISTORICAL_RELEASES.json: {exc}")
+        return False
+    if ledger != HISTORICAL_RELEASES:
+        errors.append("Historical release ledger changed without matching reviewed checks")
+    if changelog is None:
+        return False
+    try:
+        section = extract_markdown_section(changelog, r"^##\s+\[v4\.1\.0\]")
+    except ValueError as exc:
+        errors.append(str(exc))
+        return False
+    v41 = HISTORICAL_RELEASES["4.1.0"]
+    expected_heading = "## [v4.1.0] — 2026-12-05"
+    expected_size = "30,165,751 bytes"
+    expected_display = "30.17 MB"
+    correction_note = (
+        "> **Documentation correction (2026-12-08):** Corrects previously misattributed "
+        "v4.1.0 artifact metadata; the v4.1.0 tag and installer are unchanged."
+    )
+    normalized_section = section.replace("`", "")
+    for expected, label in [
+        (expected_heading, "release date"),
+        (v41["artifact_url"], "version-pinned artifact URL"),
+        (expected_size, "exact artifact size"),
+        (expected_display, "decimal size display"),
+        (v41["sha256"], "historical SHA-256"),
+        (correction_note, "documentation-correction notice"),
+    ]:
+        if expected not in normalized_section:
+            errors.append(f"CHANGELOG.md v4.1.0 section has incorrect {label}")
+    if str(HISTORICAL_RELEASES["4.0.0"]["size_bytes"]) in section:
+        errors.append("v4.1.0 changelog contains the v4.0.0 artifact size")
+    if HISTORICAL_RELEASES["4.0.0"]["sha256"] in section:
+        errors.append("v4.1.0 changelog contains the v4.0.0 artifact checksum")
+    current_manifest = _load_manifest(root, "version.json", errors)
+    if current_manifest and current_manifest.get("sha256") in section:
+        errors.append("v4.1.0 changelog must not reuse the current release checksum")
+    return len(errors) == before
 
-    # 5. Verify branded PDFs exist and are valid PDF headers
-    for rel in EXPECTED_PDFS:
-        p = REPO_ROOT / rel
-        if not p.exists():
-            errors.append(f"Missing branded PDF: {rel}")
+
+def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object], errors: list[str]) -> bool:
+    before = len(errors)
+    version = str(manifest["version"])
+    date = str(manifest["release_date"])
+    digest = str(manifest["sha256"])
+    size = int(manifest["size_bytes"])
+    url = str(manifest["download_url"])
+    size_text = f"{size:,} bytes"
+    display_size = format_decimal_mb(size)
+    support = SUPPORT_POLICY
+
+    readme = _read_text(root, "README.md", errors)
+    if readme is not None:
+        try:
+            section = extract_markdown_section(readme, r"^##\s+Latest Release\b")
+            normalized_section = section.replace("`", "")
+            for expected, label in [
+                (date, "release date"),
+                (size_text, "exact size"),
+                (display_size, "decimal size"),
+                (digest, "SHA-256"),
+                (url, "pinned download URL"),
+                (support, "support policy"),
+            ]:
+                if expected not in normalized_section:
+                    errors.append(f"README.md Latest Release section has incorrect/missing {label}")
+        except ValueError as exc:
+            errors.append(str(exc))
+        _check_current_url_links(readme, version, url, "README.md", errors)
+
+    changelog = _read_text(root, "CHANGELOG.md", errors)
+    if changelog is not None:
+        try:
+            section = extract_markdown_section(changelog, rf"^##\s+\[v{re.escape(version)}\]")
+            normalized_section = section.replace("`", "")
+            for expected, label in [
+                (f"— {date}", "release date"),
+                (size_text, "exact size"),
+                (display_size, "decimal size"),
+                (digest, "SHA-256"),
+                (url, "pinned download URL"),
+                (support, "support policy"),
+            ]:
+                if expected not in normalized_section:
+                    errors.append(f"CHANGELOG.md v{version} section has incorrect/missing {label}")
+        except ValueError as exc:
+            errors.append(str(exc))
+        _check_current_url_links(section, version, url, f"CHANGELOG.md v{version}", errors)
+
+    install_guide = _read_text(root, "INSTALL_GUIDE.md", errors)
+    if install_guide is not None:
+        top = install_guide.split("---", 1)[0]
+        normalized_top = top.replace("`", "")
+        for expected, label in [
+            (date, "release date"),
+            (size_text, "exact size"),
+            (display_size, "decimal size"),
+            (support, "support policy"),
+        ]:
+            if expected not in normalized_top:
+                errors.append(f"INSTALL_GUIDE.md release header has incorrect/missing {label}")
+        if digest not in install_guide:
+            errors.append("INSTALL_GUIDE.md does not state the current SHA-256")
+        _check_current_url_links(install_guide, version, url, "INSTALL_GUIDE.md", errors)
+
+    security = _read_text(root, "SECURITY.md", errors)
+    if security is not None:
+        if digest not in security:
+            errors.append("SECURITY.md does not contain the current release SHA-256")
+        if "`v4.2.x` | Actively supported and recommended" not in security:
+            errors.append("SECURITY.md must mark v4.2.x actively supported and recommended")
+        if "`v4.1.x` | Previous supported release" not in security:
+            errors.append("SECURITY.md must mark v4.1.x as the previous supported release")
+        if "`v4.0.x` and earlier | Legacy / unsupported" not in security:
+            errors.append("SECURITY.md must mark v4.0.x and earlier legacy/unsupported")
+
+    quick_start = _read_text(root, "Client_QuickStart.md", errors)
+    if quick_start is not None:
+        normalized_quick_start = quick_start.replace("`", "")
+        if support not in quick_start:
+            errors.append("Client_QuickStart.md does not state the approved support policy")
+        if f"v{version}" not in quick_start or size_text not in normalized_quick_start or display_size not in normalized_quick_start:
+            errors.append("Client_QuickStart.md current release version/size is inconsistent")
+    return len(errors) == before
+
+
+def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: list[str]) -> bool:
+    before = len(errors)
+    html_text = _read_text(root, "docs/index.html", errors)
+    js_text = _read_text(root, "docs/app.js", errors)
+    if html_text is None or js_text is None:
+        return False
+    try:
+        fallback = extract_js_fallback(js_text)
+        if fallback != manifest:
+            errors.append("docs/app.js FALLBACK_MANIFEST does not exactly match root version.json")
+        version = str(manifest["version"])
+        date = str(manifest["release_date"])
+        digest = str(manifest["sha256"])
+        size = int(manifest["size_bytes"])
+        url = str(manifest["download_url"])
+        expected_html = {
+            "m-version": f"v{version}",
+            "m-date": date,
+            "m-bytes": f"{size:,} B",
+            "m-sha256": digest,
+            "hero-sha-text": digest,
+            "metric-size": format_decimal_mb(size),
+        }
+        for element_id, expected in expected_html.items():
+            actual = html_element_text(html_text, element_id)
+            if actual != expected:
+                errors.append(f"docs/index.html #{element_id} mismatch: expected {expected!r}, got {actual!r}")
+        if html_download_href(html_text) != url:
+            errors.append("docs/index.html download button URL does not match root version.json")
+        if f"Release v{version} · {date}" not in html_element_text(html_text, "hero-chip-text"):
+            errors.append("docs/index.html release-chip date/version mismatch")
+        if digest not in html_element_text(html_text, "ps-verify-code"):
+            errors.append("docs/index.html PowerShell verification fallback has wrong SHA-256")
+        label = html_element_text(html_text, "download-label")
+        if f"v{version}" not in label or format_decimal_mb(size) not in label:
+            errors.append("docs/index.html download-label fallback has wrong version/size")
+        if SUPPORT_POLICY not in html_text or SUPPORT_POLICY not in js_text:
+            errors.append("Release portal must state the approved support policy in HTML and JavaScript")
+        if "artherp-pro-core/releases/tag/v4.2.0" in html_text:
+            errors.append("docs/index.html still points to the non-canonical artherp-pro-core repository")
+        if "raw/main/releases/ArthERP_Pro_Setup.exe" in html_text or "raw/main/releases/ArthERP_Pro_Setup.exe" in js_text:
+            errors.append("Release portal contains a mutable raw/main installer URL")
+        for stale_marker in ["28.95 MB", "30,165,751 B", "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853", "6b09c3d1669ec9668bb0997f5cb441a0c4109d4d6b58332cd73c1779a089b8c7"]:
+            if stale_marker in html_text or stale_marker in js_text:
+                errors.append(f"Release portal contains stale v4.2.0 fallback data: {stale_marker}")
+        if not re.search(r"function\s+formatMB\s*\(bytes\)\s*\{\s*return\s+`\$\{\(bytes\s*/\s*1_000_000\)\.toFixed\(2\)\}\s+MB`;", js_text):
+            errors.append("docs/app.js must display decimal MB using the same convention as release documents")
+    except (ValueError, json.JSONDecodeError) as exc:
+        errors.append(f"Could not validate portal fallback metadata: {exc}")
+    return len(errors) == before
+
+
+def _validate_support_policy_in_manifest(manifest: dict[str, object], errors: list[str]) -> None:
+    notes = manifest.get("notes")
+    if not isinstance(notes, str) or SUPPORT_POLICY not in notes:
+        errors.append("version.json notes must state the approved support policy")
+
+
+def _validate_download_remote(url: str, expected_size: int, expected_sha: str, errors: list[str]) -> bool:
+    request = Request(url, headers={"User-Agent": "ArthERP-Release-Integrity-Check/1.0"})
+    digest = hashlib.sha256()
+    size = 0
+    try:
+        with urlopen(request, timeout=90) as response:
+            if response.status != 200:
+                errors.append(f"Pinned download URL returned HTTP {response.status}")
+                return False
+            for chunk in iter(lambda: response.read(1024 * 1024), b""):
+                size += len(chunk)
+                digest.update(chunk)
+    except (OSError, URLError, TimeoutError) as exc:
+        errors.append(f"Could not fetch pinned installer URL: {exc}")
+        return False
+    remote_sha = digest.hexdigest()
+    if size != expected_size:
+        errors.append(f"Pinned download size mismatch: remote={size}, manifest={expected_size}")
+    if remote_sha != expected_sha:
+        errors.append(f"Pinned download SHA-256 mismatch: remote={remote_sha}, manifest={expected_sha}")
+    return size == expected_size and remote_sha == expected_sha
+
+
+def validate_live_pages(page_url: str, root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
+    """Verify the deployed Pages manifest, fallback assets, and linked installer."""
+    errors: list[str] = []
+    notes: list[str] = []
+    parts = urlsplit(page_url)
+    owner, repository_name = REPOSITORY.split("/", 1)
+    expected_path = f"/{repository_name}"
+    if (
+        parts.scheme != "https"
+        or parts.netloc.lower() != f"{owner.lower()}.github.io"
+        or parts.path.rstrip("/") != expected_path
+        or parts.query
+        or parts.fragment
+    ):
+        errors.append("Live Pages URL must be the HTTPS GitHub Pages origin/path for this repository")
+        return notes, errors
+
+    expected = _load_manifest(root, "version.json", errors)
+    if expected is None:
+        return notes, errors
+    base_url = page_url.rstrip("/") + "/"
+    local_html = (root / "docs" / "index.html").read_bytes()
+    local_js = (root / "docs" / "app.js").read_bytes()
+    last_error = "no response"
+    live_ready = False
+    live_download_url = ""
+    # Pages/CDN publication can lag a successful deployment; poll only while
+    # observing old or incomplete content, rather than sleeping unconditionally.
+    for attempt in range(1, 13):
+        try:
+            live_manifest_raw = _fetch_remote_bytes(urljoin(base_url, "version.json"))
+            live_manifest = strict_json_loads(live_manifest_raw.decode("utf-8"))
+            if live_manifest != expected:
+                raise ValueError("deployed version.json does not exactly match the validated source manifest")
+            live_html = _fetch_remote_bytes(urljoin(base_url, "index.html"))
+            if live_html != local_html:
+                raise ValueError("deployed index.html differs from the validated source fallback")
+            live_js = _fetch_remote_bytes(urljoin(base_url, "app.js"))
+            if live_js != local_js:
+                raise ValueError("deployed app.js differs from the validated source fallback")
+            live_download_url = html_download_href(live_html.decode("utf-8"))
+            if live_download_url != expected.get("download_url"):
+                raise ValueError("live download button URL differs from the validated manifest")
+            live_ready = True
+            break
+        except (OSError, UnicodeError, ValueError, URLError, TimeoutError) as exc:
+            last_error = str(exc)
+            if attempt < 12:
+                time.sleep(5)
+    if not live_ready:
+        errors.append(f"Live GitHub Pages did not converge to the validated release after 12 checks: {last_error}")
+        return notes, errors
+
+    notes.append("Live Pages manifest, HTML/JavaScript fallbacks, and download button match validated source")
+    expected_size = expected.get("size_bytes")
+    expected_sha = expected.get("sha256")
+    if isinstance(expected_size, int) and not isinstance(expected_size, bool) and isinstance(expected_sha, str):
+        if _validate_download_remote(live_download_url, expected_size, expected_sha, errors):
+            notes.append("Installer fetched through live Pages download button and hash-verified")
+    else:
+        errors.append("Validated source manifest has invalid live installer size or SHA-256")
+    return notes, errors
+
+
+def _fetch_remote_bytes(url: str, timeout: int = 30) -> bytes:
+    request = Request(
+        url,
+        headers={
+            "User-Agent": "ArthERP-Release-Integrity-Check/1.0",
+            "Cache-Control": "no-cache",
+        },
+    )
+    with urlopen(request, timeout=timeout) as response:
+        if response.status != 200:
+            raise OSError(f"HTTP {response.status} for {url}")
+        return response.read()
+
+
+def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    notes: list[str] = []
+    manifest_paths = ["version.json", "releases/version.json", "docs/version.json"]
+    manifests: list[tuple[str, dict[str, object]]] = []
+    for relative in manifest_paths:
+        data = _load_manifest(root, relative, errors)
+        if data is not None:
+            manifests.append((relative, data))
+    root_manifest = next((data for name, data in manifests if name == "version.json"), None)
+    if root_manifest is None:
+        return notes, errors
+    if len(manifests) != len(manifest_paths):
+        errors.append("Not all three release manifests could be validated")
+    else:
+        mirror_before = len(errors)
+        for relative, data in manifests:
+            if data != root_manifest:
+                errors.append(f"Manifest {relative} does not exactly match root version.json")
+        if len(errors) == mirror_before:
+            notes.append(f"All three manifests match strict schema (v{root_manifest['version']})")
+
+    _validate_support_policy_in_manifest(root_manifest, errors)
+    history_before = len(errors)
+    changelog_text = _read_text(root, "CHANGELOG.md", errors)
+    _validate_historical(root, changelog_text, errors)
+    if len(errors) == history_before:
+        notes.append("Historical checksums and v4.1.0 documentation correction are protected")
+
+    version = str(root_manifest.get("version", ""))
+    expected_sha = str(root_manifest.get("sha256", ""))
+    expected_size = root_manifest.get("size_bytes")
+    if not isinstance(expected_size, int) or isinstance(expected_size, bool):
+        expected_size = 0
+
+    installer_ok = True
+    for relative in ["releases/ArthERP_Pro_Setup.exe", "ArthERP_Pro_Setup.exe"]:
+        path = root / relative
+        if not path.is_file():
+            errors.append(f"Missing installer binary: {relative}")
+            installer_ok = False
             continue
-        header = p.read_bytes()[:5]
-        if header != b"%PDF-":
-            errors.append(f"Invalid PDF header in {rel}: {header!r}")
-    ok_notes.append(f"Verified {len(EXPECTED_PDFS)} branded PDFs in docs/pdf/")
+        actual_size = path.stat().st_size
+        actual_sha = sha256_file(path)
+        if actual_size != expected_size:
+            errors.append(f"Installer size mismatch in {relative}: actual={actual_size}, expected={expected_size}")
+            installer_ok = False
+        if actual_sha != expected_sha:
+            errors.append(f"Installer SHA-256 mismatch in {relative}: actual={actual_sha}, expected={expected_sha}")
+            installer_ok = False
+    if installer_ok:
+        notes.append(f"Both installer paths verified: {expected_size:,} bytes, SHA-256={expected_sha[:16]}…")
 
-    # 6. Public Repo Security Guard: check git-tracked + untracked-non-ignored files
+    sums_path = root / "releases" / "SHA256SUMS.txt"
+    try:
+        entries = parse_sha256sums(sums_path.read_text(encoding="utf-8"))
+        if entries.get("ArthERP_Pro_Setup.exe") != expected_sha:
+            errors.append("releases/SHA256SUMS.txt installer entry does not match root version.json")
+        else:
+            for filename, digest in entries.items():
+                target = (root / "releases" / filename).resolve()
+                if root.resolve() not in target.parents:
+                    errors.append(f"SHA256SUMS path escapes repository: {filename}")
+                    continue
+                if not target.is_file():
+                    errors.append(f"SHA256SUMS target does not exist: {filename}")
+                    continue
+                if sha256_file(target) != digest:
+                    errors.append(f"SHA256SUMS digest mismatch for {filename}")
+            if not any("SHA256SUMS" in error for error in errors):
+                notes.append(f"SHA256SUMS verified ({len(entries)} entries)")
+    except (OSError, UnicodeError, ValueError) as exc:
+        errors.append(f"Could not validate releases/SHA256SUMS.txt: {exc}")
+
+    markdown_before = len(errors)
+    _validate_markdown_release_metadata(root, root_manifest, errors)
+    if len(errors) == markdown_before:
+        notes.append("README, CHANGELOG, INSTALL_GUIDE, SECURITY, and support docs match release metadata")
+
+    _validate_portal_fallbacks(root, root_manifest, errors)
+    if not any("portal" in error.lower() or "docs/index.html" in error or "docs/app.js" in error for error in errors):
+        notes.append("HTML and JavaScript fallbacks match the canonical manifest and pinned URL")
+
+    # Current updater/release URLs must be immutable-version paths, never raw/main.
+    current_url = root_manifest.get("download_url")
+    if isinstance(current_url, str) and is_version_pinned_url(current_url, version):
+        notes.append("Current download URL is version- or commit-pinned")
+    else:
+        errors.append("Current download URL is not pinned to a version release or full commit SHA")
+
+    # Preserve cross-document shortcut taxonomy and branded PDF checks.
+    for relative in ["README.md", "Client_QuickStart.md", "docs/app.js"]:
+        text = _read_text(root, relative, errors)
+        if text is not None and ("Executive Overview" not in text or "Billing & POS Counter" not in text):
+            errors.append(f"Shortcut taxonomy drift detected in {relative}")
+    for relative in EXPECTED_PDFS:
+        path = root / relative
+        if not path.is_file():
+            errors.append(f"Missing branded PDF: {relative}")
+        elif path.read_bytes()[:5] != b"%PDF-":
+            errors.append(f"Invalid PDF header in {relative}")
+    if not any("branded PDF" in error or "PDF header" in error for error in errors):
+        notes.append(f"Verified {len(EXPECTED_PDFS)} branded PDF headers")
+
     try:
         git_files = subprocess.check_output(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-            cwd=REPO_ROOT,
+            cwd=root,
             text=True,
         ).splitlines()
-        for f in git_files:
-            for pat in FORBIDDEN_PATH_PATTERNS:
-                if pat.search(f):
-                    errors.append(f"SECURITY GUARD VIOLATION — forbidden file in public repo: {f}")
-        ok_notes.append(f"Security guard scanned {len(git_files)} repo files (0 leaks)")
-    except Exception as exc:
+        security_errors = 0
+        for filename in git_files:
+            for pattern in FORBIDDEN_PATH_PATTERNS:
+                if pattern.search(filename):
+                    errors.append(f"SECURITY GUARD VIOLATION — forbidden file in public repo: {filename}")
+                    security_errors += 1
+        if security_errors == 0:
+            notes.append(f"Security guard scanned {len(git_files)} repository files (0 violations)")
+    except (OSError, subprocess.CalledProcessError) as exc:
         errors.append(f"Could not run git file security scan: {exc}")
 
+    if check_remote and isinstance(current_url, str) and isinstance(expected_size, int):
+        remote_before = len(errors)
+        _validate_download_remote(current_url, expected_size, expected_sha, errors)
+        if len(errors) == remote_before:
+            notes.append("Commit-pinned download URL independently fetched and hash-verified")
+    return notes, errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate release metadata, checksums, fallbacks, and repository security.")
+    parser.add_argument("--check-remote", action="store_true", help="download the pinned installer URL and verify its hash and size")
+    parser.add_argument("--check-live-pages", metavar="URL", help="verify deployed Pages content and the installer linked by the live portal")
+    args = parser.parse_args(argv)
+    notes, errors = validate_release(check_remote=args.check_remote)
+    if args.check_live_pages:
+        live_notes, live_errors = validate_live_pages(args.check_live_pages)
+        notes.extend(live_notes)
+        errors.extend(live_errors)
     print("=== ArthERP Pro Release Verification ===")
-    for note in ok_notes:
+    for note in notes:
         print(f"  [PASS] {note}")
     if errors:
         print("\nFAILURES:")
-        for err in errors:
-            print(f"  [FAIL] {err}")
+        for error in errors:
+            print(f"  [FAIL] {error}")
         return 1
-
     print("\nALL RELEASE INTEGRITY & SECURITY CHECKS PASSED.")
     return 0
 

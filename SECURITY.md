@@ -19,9 +19,11 @@ if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.2.0 I
 else { Write-Host "WARNING: Checksum mismatch! Do NOT run this file." -ForegroundColor Red }
 ```
 
-Our automated GitHub Actions workflow (`.github/workflows/validate-release.yml`) verifies on every push and pull request that:
-- `version.json`, `releases/version.json`, and `docs/version.json` are strictly synchronized and schema-valid.
-- `releases/ArthERP_Pro_Setup.exe` matches the published `sha256` hash and exact `size_bytes`.
+The release-validation workflow runs on pushes to its configured branches and pull requests to `main`, and verifies that:
+- `version.json`, `releases/version.json`, and `docs/version.json` have the strict updater schema and match exactly.
+- Both checked-in installer paths match the manifest SHA-256 and exact byte size; `releases/SHA256SUMS.txt` also verifies.
+- README, CHANGELOG, and INSTALL_GUIDE metadata and installer links match; SECURITY, Client Quick Start, and portal copy state the current release/support policy; HTML and JavaScript fallbacks match the canonical manifest.
+- The v4.1.0 historical checksum and size remain tied to that release rather than being replaced by the current digest.
 - Zero private keys (`*.pem`, `*.key`), local databases (`*.db`, `*.sqlite`), source code directories, or internal publisher manuals exist in this public repository.
 
 ---
@@ -41,10 +43,9 @@ Our automated GitHub Actions workflow (`.github/workflows/validate-release.yml`)
 
 | Version | Security & Upgrade Support |
 | :---: | :--- |
-| `v4.1.x` | Actively supported (recommended) |
-| `v3.x` | Supported via direct in-place upgrade to `v4.2.0` |
-| `v2.x` | Direct in-place upgrade supported (`min_upgrade_version: 2.0.0`) |
-| `< v2.0.0` | Unsupported — contact your authorized distributor for migration assistance |
+| `v4.2.x` | Actively supported and recommended |
+| `v4.1.x` | Previous supported release |
+| `v4.0.x` and earlier | Legacy / unsupported |
 
 ---
 
