@@ -38,7 +38,8 @@ const I18N = {
     hero_chip: "ArthERP Info Solutions · Release v{ver} · {date}",
     hero_title: 'Smart Billing. <span class="accent">Smarter Growth.</span> <span class="hero-h1-sub">Built for Indian Retail, Wholesale &amp; Export Businesses.</span>',
     hero_lead: "Offline-first desktop ERP engineered for speed: sub-20ms 50,000+ SKU FTS5 billing, International Export & Carton Packing Suite, Peacock Feather WCAG 2.1 AA UI, GST & Double-Entry Accounting, CTS-2010 Cheque Kiosk, and Smart Soundbox UPI.",
-    btn_download: "Download ArthERP Pro v{ver} ({size})",
+    btn_download: "Download ArthERP Pro v{ver} Windows installer ({size})",
+    first_use_note: "New installation? Follow the <a class=\"hero-first-use-link\" href=\"./pdf/ArthERP_Pro_Install_Guide.pdf\" target=\"_blank\" rel=\"noopener\">Installation Guide</a>. For license activation, see the <a class=\"hero-first-use-link\" href=\"#support\">3-step PIN setup</a>.",
     btn_shortcuts_pdf: "1-Page POS Shortcuts PDF",
     btn_verify: "Verify SHA-256",
     pill_copy: "Copy",
@@ -69,9 +70,9 @@ const I18N = {
     btn_print_card: "Download 1-Page Printable Card (PDF)",
     ver_eyebrow: "Cryptographic Trust & Disaster Recovery",
     ver_title: "Verify Your Installer & Protect Your Books",
-    ver_sub: "Every official binary is checksum-verified before publication, and every upgrade creates an automatic AES-256-GCM pre-migration snapshot.",
+    ver_sub: "Compare the installer's SHA-256 with the digest published here. A match means the file matches that published digest; it does not independently verify publisher identity. Every upgrade also creates an automatic AES-256-GCM pre-migration snapshot.",
     ver_ps_title: "Windows PowerShell SHA-256 Check",
-    ver_ps_desc: "Run this one-liner in PowerShell inside your Downloads folder. It prints True if your installer is 100% authentic:",
+    ver_ps_desc: "Run this command in PowerShell inside your Downloads folder. True means the file's SHA-256 matches the digest published on this page; it does not independently verify who published the file.",
     btn_security_doc: "Read SECURITY.md",
     rec_title: "Crucial: Save Your 32-Char AES-256 Recovery Key",
     rec_body: "Automated daily backups are stored encrypted at %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak. Right after installing, open Settings (F10) → Backups & Security and write down your 32-character Disaster Recovery Key. If your PC fails, restore 100% of bills, Khata & stock on a new PC in under 5 seconds.",
@@ -99,15 +100,15 @@ const I18N = {
     faq_title: "Setup & Troubleshooting FAQ",
     sup_eyebrow: "Official Support & License Activation",
     sup_title: "ArthERP Info Solutions — Smart Billing Smarter Growth",
-    sup_desc: "Need license PIN activation, hardware transfer, thermal printer guidance, or demo assistance? Send your Machine ID (Settings F10 → Licensing & Updates) directly via WhatsApp or Email.",
+    sup_desc: "For license PIN activation, hardware transfer, or technical support, open Settings (F10) → Licensing & Updates and choose Copy Machine ID. Paste the copied ID into your WhatsApp or email message before sending.",
     sup_c1_badge: "FAST-TRACK ACTIVATION",
     sup_c1_title: "3-Step License PIN Setup",
     step1_title: "Open Licensing & Updates",
-    step1_desc: "Launch ArthERP Pro v{ver} and press <kbd>F10</kbd> (Settings) &rarr; Licensing.",
+    step1_desc: "Launch ArthERP Pro v{ver} and press <kbd>F10</kbd> (Settings) &rarr; Licensing &amp; Updates.",
     step2_title: "Copy Your Machine ID",
-    step2_desc: "Click <em>Copy Machine ID</em> (format: <code>ARTH-...</code> or <code>MCH-...</code>).",
-    step3_title: "Receive Ed25519 Activation PIN",
-    step3_desc: "Share your Machine ID on WhatsApp or Email for instant offline activation.",
+    step2_desc: "Click <em>Copy Machine ID</em> (format: <code>ARTH-...</code> or <code>MCH-...</code>), then paste the copied value into your WhatsApp or email message before sending.",
+    step3_title: "Request a License PIN",
+    step3_desc: "Send the copied Machine ID via WhatsApp or email to request a License PIN.",
     sup_c2_badge: "DIRECT ENGINEER DESK · IST",
     sup_c2_title: "Instant WhatsApp & Email Help",
     sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and International Export invoices. Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
@@ -125,7 +126,7 @@ const I18N = {
     ss_json_link: "Live Auto-Updater Manifest (version.json)",
     ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
     mob_whatsapp: "WhatsApp Support",
-    mob_get_ver: "Get v{ver}",
+    mob_download: "Download v{ver}",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 checksum copied to clipboard!",
     toast_ps: "PowerShell verification command copied!",
@@ -144,7 +145,8 @@ const I18N = {
     hero_chip: "ArthERP Info Solutions · रिलीज़ v{ver} · {date}",
     hero_title: 'स्मार्ट बिलिंग। <span class="accent">स्मार्टर ग्रोथ।</span> <span class="hero-h1-sub">भारतीय रिटेल, होलसेल और एक्सपोर्ट बिज़नेस के लिए।</span>',
     hero_lead: "ऑफलाइन-फर्स्ट डेस्कटॉप ERP: 20ms से तेज़ 50,000+ SKU FTS5 बिलिंग, इंटरनेशनल एक्सपोर्ट व कार्टन पैकिंग सूट, Peacock Feather WCAG 2.1 AA UI, GST व डबल-एंट्री अकाउंटिंग, CTS-2010 चेक कियोस्क और स्मार्ट साउंडबॉक्स UPI।",
-    btn_download: "ArthERP Pro v{ver} डाउनलोड करें ({size})",
+    btn_download: "ArthERP Pro v{ver} Windows इंस्टॉलर डाउनलोड करें ({size})",
+    first_use_note: "पहली बार इंस्टॉल कर रहे हैं? <a class=\"hero-first-use-link\" href=\"./pdf/ArthERP_Pro_Install_Guide.pdf\" target=\"_blank\" rel=\"noopener\">Installation Guide</a> देखें। लाइसेंस एक्टिवेशन के लिए <a class=\"hero-first-use-link\" href=\"#support\">3-स्टेप PIN सेटअप</a> देखें।",
     btn_shortcuts_pdf: "1-पेज POS शॉर्टकट PDF",
     btn_verify: "SHA-256 जांचें",
     pill_copy: "कॉपी",
@@ -175,9 +177,9 @@ const I18N = {
     btn_print_card: "1-पेज प्रिंटेबल कार्ड डाउनलोड करें (PDF)",
     ver_eyebrow: "क्रिप्टोग्राफ़िक सुरक्षा और रिकवरी",
     ver_title: "इंस्टॉलर वेरिफाई करें और डेटा सुरक्षित रखें",
-    ver_sub: "हर ऑफिशियल इंस्टॉलर प्रकाशन से पहले SHA-256 से सत्यापित होता है और हर अपग्रेड पर ऑटोमैटिक AES-256-GCM बैकअप बनता है।",
+    ver_sub: "इंस्टॉलर के SHA-256 को यहाँ प्रकाशित digest से मिलाएँ। मेल का अर्थ है कि फ़ाइल उस digest से मेल खाती है; इससे publisher की पहचान स्वतंत्र रूप से प्रमाणित नहीं होती। हर अपग्रेड से पहले automatic AES-256-GCM pre-migration snapshot भी बनता है।",
     ver_ps_title: "Windows PowerShell SHA-256 वेरिफिकेशन",
-    ver_ps_desc: "अपने Downloads फ़ोल्डर में PowerShell खोलकर यह कमांड चलाएँ। यदि फ़ाइल असली है तो True दिखेगा:",
+    ver_ps_desc: "Downloads फ़ोल्डर में PowerShell से यह कमांड चलाएँ। True का अर्थ है कि फ़ाइल का SHA-256 इस पेज पर दिए digest से मेल खाता है; इससे publisher की पहचान स्वतंत्र रूप से प्रमाणित नहीं होती।",
     btn_security_doc: "SECURITY.md पढ़ें",
     rec_title: "ज़रूरी: 32-अक्षर की AES-256 रिकवरी की सुरक्षित लिखें",
     rec_body: "रोज़ाना ऑटोमैटिक एन्क्रिप्टेड बैकअप %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak में सेव होते हैं। इंस्टॉल के तुरंत बाद Settings (F10) → Backups & Security से अपनी 32-अक्षर की Recovery Key लिख लें — नए PC पर 5 सेकंड में 100% बिल, खाता और स्टॉक वापस आ जाएगा।",
@@ -205,15 +207,15 @@ const I18N = {
     faq_title: "सेटअप और ट्रबलशूटिंग FAQ",
     sup_eyebrow: "आधिकारिक सपोर्ट और लाइसेंस एक्टिवेशन",
     sup_title: "ArthERP Info Solutions — Smart Billing Smarter Growth",
-    sup_desc: "लाइसेंस PIN एक्टिवेशन, हार्डवेयर ट्रांसफर, थर्मल प्रिंटर गाइडेंस या डेमो सहायता के लिए अपनी Machine ID (Settings F10 → Licensing & Updates) सीधे WhatsApp या Email पर भेजें।",
+    sup_desc: "लाइसेंस PIN एक्टिवेशन, हार्डवेयर ट्रांसफर या तकनीकी सहायता के लिए Settings (F10) → Licensing & Updates खोलें और Copy Machine ID चुनें। भेजने से पहले कॉपी की गई ID WhatsApp या Email संदेश में पेस्ट करें।",
     sup_c1_badge: "फास्ट-ट्रैक एक्टिवेशन",
     sup_c1_title: "3-स्टेप लाइसेंस PIN सेटअप",
     step1_title: "Licensing & Updates खोलें",
-    step1_desc: "ArthERP Pro v{ver} चलाएँ और <kbd>F10</kbd> (Settings) &rarr; Licensing खोलें।",
+    step1_desc: "ArthERP Pro v{ver} चलाएँ, <kbd>F10</kbd> (Settings) दबाएँ और <strong>Licensing &amp; Updates</strong> खोलें।",
     step2_title: "अपनी Machine ID कॉपी करें",
-    step2_desc: "<em>Copy Machine ID</em> पर क्लिक करें (फ़ॉर्मैट: <code>ARTH-...</code> या <code>MCH-...</code>)।",
-    step3_title: "Ed25519 एक्टिवेशन PIN पाएँ",
-    step3_desc: "तुरंत ऑफलाइन एक्टिवेशन के लिए अपनी Machine ID WhatsApp या Email पर भेजें।",
+    step2_desc: "<em>Copy Machine ID</em> पर क्लिक करें (ARTH-... या MCH-... प्रारूप), फिर भेजने से पहले ID WhatsApp या Email संदेश में पेस्ट करें।",
+    step3_title: "License PIN का अनुरोध करें",
+    step3_desc: "License PIN का अनुरोध करने के लिए कॉपी की गई Machine ID WhatsApp या Email पर भेजें।",
     sup_c2_badge: "डायरेक्ट इंजीनियर डेस्क · IST",
     sup_c2_title: "तुरंत WhatsApp और Email सहायता",
     sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और इंटरनेशनल एक्सपोर्ट इनवॉइस के लिए सीधी तकनीकी सहायता। सपोर्ट नीति: v4.2.x सक्रिय रूप से समर्थित और अनुशंसित; v4.1.x पिछली समर्थित रिलीज़; v4.0.x और इससे पुराने संस्करण legacy / unsupported.",
@@ -231,7 +233,7 @@ const I18N = {
     ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
     ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
     mob_whatsapp: "WhatsApp सपोर्ट",
-    mob_get_ver: "v{ver} डाउनलोड",
+    mob_download: "v{ver} डाउनलोड करें",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
     toast_sha: "SHA-256 चेकसम कॉपी हो गया!",
     toast_ps: "PowerShell वेरिफिकेशन कमांड कॉपी हो गया!",
@@ -371,8 +373,8 @@ const RELEASE_PILLARS = {
 
 const FAQS = [
   {
-    en: ["Windows SmartScreen says 'Windows protected your PC' — is it safe?", "First verify the SHA-256 checksum matches the official manifest on this page. Once confirmed True, click More info → Run anyway. ArthERP Pro installs cleanly per-user into %LOCALAPPDATA%\\Programs\\ArthERP_Pro."],
-    hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "पहले ऊपर दिए PowerShell कमांड से SHA-256 चेकसम वेरिफाई करें। True आने के बाद More info → Run anyway पर क्लिक करें।"]
+    en: ["Windows SmartScreen says 'Windows protected your PC' — is it safe?", "Compare the file's SHA-256 with the digest published on this page. A match only means the file matches that digest; it does not verify publisher identity or guarantee safety. If the hashes differ, do not run the file. Even when they match, proceed only if you trust the source; in SmartScreen, choose More info → Run anyway if you decide to continue. ArthERP Pro installs per-user into %LOCALAPPDATA%\\Programs\\ArthERP_Pro."],
+    hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "फ़ाइल के SHA-256 को इस पेज पर दिए digest से मिलाएँ। मेल का अर्थ केवल इतना है कि फ़ाइल उस digest से मेल खाती है; यह publisher की पहचान सत्यापित नहीं करता और न ही सुरक्षा की गारंटी देता है। यदि hash मेल न खाए, फ़ाइल न चलाएँ। मेल खाने पर भी तभी आगे बढ़ें जब आप स्रोत पर भरोसा करते हों; जारी रखने पर SmartScreen में More info → Run anyway चुनें।"]
   },
   {
     en: ["Can I try ArthERP Pro v4.2.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
@@ -504,6 +506,8 @@ function applyManifest() {
 
   const dl = document.getElementById("download-btn");
   if (dl) dl.href = m.download_url;
+  const mobileDl = document.getElementById("mobile-download-cta");
+  if (mobileDl) mobileDl.href = m.download_url;
 
   setText(
     "ps-verify-code",
@@ -537,6 +541,7 @@ function renderFeatures() {
 function renderShortcutStrip() {
   const bar = document.getElementById("shortcut-strip-bar");
   if (!bar) return;
+  const previousScrollLeft = bar.scrollLeft;
   bar.innerHTML = SHORTCUTS_DATA.map((s) => {
     const isActive = s.key === state.activeStripKey;
     return `
@@ -546,17 +551,55 @@ function renderShortcutStrip() {
         data-key="${s.key}"
         role="option"
         aria-selected="${isActive ? "true" : "false"}"
+        tabindex="${isActive ? "0" : "-1"}"
       >
         <strong>${s.key}</strong>
         <span>${escapeHtml(s.short)}</span>
       </button>
     `;
   }).join("");
+  bar.scrollLeft = previousScrollLeft;
 
-  bar.querySelectorAll(".strip-key-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeStripKey = btn.getAttribute("data-key");
-      renderShortcutStrip();
+  const revealStripPill = (pill) => {
+    if (!pill || !pill.isConnected) return;
+    const barRect = bar.getBoundingClientRect();
+    const pillRect = pill.getBoundingClientRect();
+    const safeInset = 8;
+    const visibleLeft = barRect.left + bar.clientLeft + safeInset;
+    const visibleRight = barRect.left + bar.clientLeft + bar.clientWidth - safeInset;
+    if (pillRect.left < visibleLeft) {
+      bar.scrollLeft -= visibleLeft - pillRect.left;
+    } else if (pillRect.right > visibleRight) {
+      bar.scrollLeft += pillRect.right - visibleRight;
+    }
+  };
+
+  const activateStripKey = (key) => {
+    state.activeStripKey = key;
+    renderShortcutStrip();
+    const selected = Array.from(bar.querySelectorAll(".strip-key-pill"))
+      .find((pill) => pill.getAttribute("data-key") === key);
+    if (selected) {
+      selected.focus();
+      window.requestAnimationFrame(() => revealStripPill(selected));
+    }
+  };
+
+  const stripPills = Array.from(bar.querySelectorAll(".strip-key-pill"));
+  stripPills.forEach((btn, index) => {
+    btn.addEventListener("focus", () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => revealStripPill(btn));
+      });
+    });
+    btn.addEventListener("click", () => activateStripKey(btn.getAttribute("data-key")));
+    btn.addEventListener("keydown", (e) => {
+      let nextIndex;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % stripPills.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + stripPills.length) % stripPills.length;
+      else return;
+      e.preventDefault();
+      activateStripKey(stripPills[nextIndex].getAttribute("data-key"));
     });
   });
 
@@ -581,10 +624,16 @@ function renderShortcuts() {
     const [title, desc] = s[state.lang] || s.en;
     const isSel = s.key === state.activeStripKey;
     return `
-      <div class="shortcut-card ${isSel ? "is-selected" : ""}" data-key="${s.key}" tabindex="0">
+      <div
+        class="shortcut-card ${isSel ? "is-selected" : ""}"
+        data-key="${s.key}"
+        role="button"
+        aria-pressed="${isSel ? "true" : "false"}"
+        tabindex="0"
+      >
         <div class="keycap ${s.style}">${s.key}</div>
         <div class="shortcut-info">
-          <h4>${escapeHtml(title)}</h4>
+          <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(desc)}</p>
         </div>
       </div>
@@ -595,8 +644,11 @@ function renderShortcuts() {
     const select = () => {
       state.activeStripKey = card.getAttribute("data-key");
       renderShortcutStrip();
-      grid.querySelectorAll(".shortcut-card").forEach((c) => c.classList.remove("is-selected"));
-      card.classList.add("is-selected");
+      grid.querySelectorAll(".shortcut-card").forEach((c) => {
+        const selected = c === card;
+        c.classList.toggle("is-selected", selected);
+        c.setAttribute("aria-pressed", String(selected));
+      });
     };
     card.addEventListener("click", select);
     card.addEventListener("keydown", (e) => {
@@ -621,7 +673,7 @@ function renderChangelog() {
     <article class="release-item latest">
       <div class="release-top">
         <div class="release-ver">
-          <strong>v${escapeHtml(state.manifest.version)}</strong>
+          <h3 class="release-version">v${escapeHtml(state.manifest.version)}</h3>
           <span class="live-badge release-badge-light">FLAGSHIP RELEASE</span>
         </div>
         <span class="release-date">${escapeHtml(state.manifest.release_date)} &middot; ${formatMB(state.manifest.size_bytes)}</span>
@@ -634,7 +686,7 @@ function renderChangelog() {
       ${pillars.map((p) => `
         <div class="pillar-card">
           <span class="pillar-kicker">${escapeHtml(p.kicker)}</span>
-          <h4>${escapeHtml(p.title)}</h4>
+          <h3>${escapeHtml(p.title)}</h3>
           <p>${escapeHtml(p.body)}</p>
         </div>
       `).join("")}
@@ -709,6 +761,7 @@ function initShowcase() {
       const active = t.getAttribute("data-screen") === name;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
+      t.setAttribute("tabindex", active ? "0" : "-1");
     });
     screens.forEach((sc) => {
       sc.classList.toggle("active", sc.id === `screen-${name}`);
@@ -718,8 +771,20 @@ function initShowcase() {
     });
   };
 
-  tabs.forEach((t) => {
-    t.addEventListener("click", () => switchScreen(t.getAttribute("data-screen")));
+  const tabList = Array.from(tabs);
+  tabList.forEach((tab, index) => {
+    tab.setAttribute("tabindex", tab.getAttribute("aria-selected") === "true" ? "0" : "-1");
+    tab.addEventListener("click", () => switchScreen(tab.getAttribute("data-screen")));
+    tab.addEventListener("keydown", (e) => {
+      let nextIndex;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % tabList.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabList.length) % tabList.length;
+      else return;
+      e.preventDefault();
+      const nextTab = tabList[nextIndex];
+      switchScreen(nextTab.getAttribute("data-screen"));
+      nextTab.focus();
+    });
   });
   railItems.forEach((r) => {
     r.addEventListener("click", () => switchScreen(r.getAttribute("data-rail")));
@@ -757,6 +822,16 @@ function initMobileNavAndScrollSpy() {
       });
     });
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && nav.classList.contains("open")) {
+        const firstLink = nav.querySelector("a[href]");
+        if (!e.shiftKey && document.activeElement === toggle && firstLink) {
+          e.preventDefault();
+          firstLink.focus();
+        } else if (e.shiftKey && document.activeElement === firstLink) {
+          e.preventDefault();
+          toggle.focus();
+        }
+      }
       if (e.key === "Escape" && nav.classList.contains("open")) {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
@@ -797,10 +872,33 @@ function initMobileQuickBar() {
   const supportEl = document.getElementById("support");
   if (!bar || !supportEl) return;
 
+  const focusableActions = Array.from(
+    bar.querySelectorAll("a, button, input, select, textarea, [tabindex]")
+  );
+  const originalTabIndexes = new Map(
+    focusableActions.map((action) => [action, action.getAttribute("tabindex")])
+  );
+
   const setHidden = (hidden) => {
-    bar.classList.toggle("is-hidden", hidden);
-    bar.setAttribute("aria-hidden", String(hidden));
-    document.body.classList.toggle("has-quick-bar", !hidden);
+    // Keep the bar visible while one of its actions owns focus; hide after focus leaves.
+    const shouldHide = hidden && !bar.contains(document.activeElement);
+    bar.classList.toggle("is-hidden", shouldHide);
+    bar.setAttribute("aria-hidden", String(shouldHide));
+
+    if (shouldHide) {
+      // `inert` removes the subtree from interaction; tabindex is a fallback for older browsers.
+      bar.setAttribute("inert", "");
+      focusableActions.forEach((action) => action.setAttribute("tabindex", "-1"));
+    } else {
+      bar.removeAttribute("inert");
+      focusableActions.forEach((action) => {
+        const originalTabIndex = originalTabIndexes.get(action);
+        if (originalTabIndex === null) action.removeAttribute("tabindex");
+        else action.setAttribute("tabindex", originalTabIndex);
+      });
+    }
+
+    document.body.classList.toggle("has-quick-bar", !shouldHide);
   };
 
   // Initial check so direct `#support` WhatsApp links hide the bar immediately
@@ -809,6 +907,9 @@ function initMobileQuickBar() {
     const inView = rect.top < window.innerHeight - 40 && rect.bottom > 40;
     setHidden(inView);
   };
+
+  // Re-evaluate after focus moves out so a hidden bar never retains a focus target.
+  bar.addEventListener("focusout", () => window.requestAnimationFrame(checkVisible));
 
   checkVisible();
 
@@ -869,16 +970,30 @@ document.addEventListener("DOMContentLoaded", () => {
   if (langEn) langEn.addEventListener("click", () => applyLanguage("en"));
   if (langHi) langHi.addEventListener("click", () => applyLanguage("hi"));
 
-  document.querySelectorAll("#shortcut-filters .filter-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#shortcut-filters .filter-pill").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      state.cat = btn.getAttribute("data-cat");
-      renderShortcuts();
+  const filterTabs = Array.from(document.querySelectorAll("#shortcut-filters .filter-pill"));
+  const activateFilter = (selectedTab) => {
+    filterTabs.forEach((tab) => {
+      const active = tab === selectedTab;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    state.cat = selectedTab.getAttribute("data-cat");
+    renderShortcuts();
+  };
+
+  filterTabs.forEach((tab, index) => {
+    tab.setAttribute("tabindex", tab.getAttribute("aria-selected") === "true" ? "0" : "-1");
+    tab.addEventListener("click", () => activateFilter(tab));
+    tab.addEventListener("keydown", (e) => {
+      let nextIndex;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % filterTabs.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + filterTabs.length) % filterTabs.length;
+      else return;
+      e.preventDefault();
+      const nextTab = filterTabs[nextIndex];
+      activateFilter(nextTab);
+      nextTab.focus();
     });
   });
 
