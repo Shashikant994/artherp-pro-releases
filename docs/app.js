@@ -1,7 +1,8 @@
 /* ============================================================================
-   ArthERP Pro v4.2.0 Release Portal — Interactive SaaS Showcase
-   Live version.json hydration · Bilingual EN/HI · Peacock Feather Light/Dark
-   Interactive Desktop Preview (F1/F2/Export) · Live FTS5 Demo · F1–F12 Strip
+   ArthERP Pro Release Portal — Editorial Peacock Feather Showcase
+   Live version.json hydration · Bilingual EN/HI · Light/Dark Theme
+   Interactive Desktop Preview (F1/F2/Export) · Genuine v4.1.1 Demo Gallery
+   Accessible Lightbox · F1–F12 Shortcuts Studio · SHA-256 Verification
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
@@ -27,6 +28,7 @@ const FOOTER_HEART_HTML = '<span style="color:#DC2626;" aria-label="love">&#9829
 
 const I18N = {
   en: {
+    nav_screens: "Product tour",
     nav_features: "Features",
     nav_shortcuts: "Shortcuts (F1–F12)",
     nav_verify: "Verify SHA-256",
@@ -55,6 +57,41 @@ const I18N = {
     lbl_upgrade: "Upgrade Path",
     btn_copy_sha: "Copy SHA-256",
     btn_copy_ps: "Copy PowerShell Verify",
+    capCounter: "Counter & POS",
+    capCounterSub: "F1–F12 workflows",
+    capGST: "GST & accounts",
+    capGSTSub: "Statutory and ledgers",
+    capExport: "Export documents",
+    capExportSub: "Invoices and packing",
+    capOffline: "Offline-first",
+    capOfflineSub: "Windows desktop ERP",
+    tourEyebrow: "Inside the software",
+    tourTitle: "The everyday work, on screen.",
+    tourLead: "Explore real ArthERP Pro screens captured in the built-in 7-Day Demo environment. These are v4.1.1 demo captures; the current available release download is shown in the release details below.",
+    tourProofLabel: "Real product screens",
+    tourBuild: "Captured from the v4.1.1 demo build",
+    tourCurrentPrefix: "Current portal release",
+    tourDemoData: "Built-in 7-Day Demo · synthetic sample shop data",
+    tourZoom: "View full-size",
+    shotDashboardKicker: "01 / OVERVIEW · v4.1.1 DEMO",
+    shotDashboardTitle: "Executive overview",
+    shotDashboardCopy: "Sales, cashflow, inventory value and daily priorities in one view.",
+    shotPosKicker: "02 / COUNTER · v4.1.1 DEMO",
+    shotPosTitle: "POS billing",
+    shotPosCopy: "Sample cart, GST breakup, payment modes and checkout controls.",
+    shotInventoryKicker: "03 / INVENTORY · v4.1.1 DEMO",
+    shotInventoryTitle: "Stock and items",
+    shotInventoryCopy: "SKU catalogue, stock valuation, search and stock indicators.",
+    shotGstKicker: "04 / COMPLIANCE · v4.1.1 DEMO",
+    shotGstTitle: "GST center",
+    shotGstCopy: "Return summaries, invoice records and HSN/SAC breakdown.",
+    shotBillsKicker: "05 / RECORDS · v4.1.1 DEMO",
+    shotBillsTitle: "Past bills and invoices",
+    shotBillsCopy: "Invoice history, a tax-invoice preview and reprint/export controls.",
+    shotExportKicker: "06 / EXPORT · v4.1.1 DEMO",
+    shotExportTitle: "Export docs studio",
+    shotExportCopy: "Shipment details, buyer fields and packing-list outputs.",
+    screenDialogEyebrow: "Real product UI · v4.1.1 built-in 7-Day Demo",
     strip_label: "F1–F12 Keyboard Workflows",
     strip_view_all: "Explore all →",
     feat_eyebrow: "Flagship v{ver} Capabilities",
@@ -125,6 +162,9 @@ const I18N = {
     ss_pdf3_link: "Installation & Recovery Guide (PDF)",
     ss_json_link: "Live Auto-Updater Manifest (version.json)",
     ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
+    support_policy: "Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
+    closing_title: "A confident next step for your business.",
+    closing_download: "Download installer",
     mob_whatsapp: "WhatsApp Support",
     mob_download: "Download v{ver}",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
@@ -134,6 +174,7 @@ const I18N = {
     toast_email: "Support email copied to clipboard!"
   },
   hi: {
+    nav_screens: "सॉफ़्टवेयर",
     nav_features: "फीचर्स",
     nav_shortcuts: "शॉर्टकट्स (F1–F12)",
     nav_verify: "SHA-256 जांच",
@@ -162,6 +203,41 @@ const I18N = {
     lbl_upgrade: "अपग्रेड पथ",
     btn_copy_sha: "SHA-256 कॉपी करें",
     btn_copy_ps: "PowerShell कमांड कॉपी करें",
+    capCounter: "काउंटर और POS",
+    capCounterSub: "F1–F12 वर्कफ़्लो",
+    capGST: "GST और खाते",
+    capGSTSub: "रिटर्न और लेज़र",
+    capExport: "एक्सपोर्ट दस्तावेज़",
+    capExportSub: "इनवॉइस और पैकिंग",
+    capOffline: "ऑफ़लाइन-फर्स्ट",
+    capOfflineSub: "Windows desktop ERP",
+    tourEyebrow: "सॉफ़्टवेयर के अंदर",
+    tourTitle: "रोज़ का काम, स्क्रीन पर।",
+    tourLead: "बिल्ट-इन 7-Day Demo में कैप्चर किए गए ArthERP Pro के असली स्क्रीन देखें। ये v4.1.1 के demo captures हैं; मौजूदा उपलब्ध रिलीज़ डाउनलोड नीचे release विवरण में है।",
+    tourProofLabel: "असली सॉफ़्टवेयर स्क्रीन",
+    tourBuild: "v4.1.1 demo build से कैप्चर",
+    tourCurrentPrefix: "मौजूदा portal release",
+    tourDemoData: "बिल्ट-इन 7-Day Demo · काल्पनिक दुकान का डेटा",
+    tourZoom: "पूरा स्क्रीन देखें",
+    shotDashboardKicker: "01 / अवलोकन · v4.1.1 डेमो",
+    shotDashboardTitle: "कार्यकारी अवलोकन",
+    shotDashboardCopy: "बिक्री, कैशफ़्लो, स्टॉक मूल्य और रोज़ की प्राथमिकताएँ—एक स्क्रीन पर।",
+    shotPosKicker: "02 / काउंटर · v4.1.1 डेमो",
+    shotPosTitle: "POS बिलिंग",
+    shotPosCopy: "नमूना कार्ट, GST विभाजन, भुगतान तरीके और चेकआउट विकल्प।",
+    shotInventoryKicker: "03 / इन्वेंटरी · v4.1.1 डेमो",
+    shotInventoryTitle: "स्टॉक और आइटम",
+    shotInventoryCopy: "SKU कैटलॉग, स्टॉक मूल्य, खोज और स्टॉक संकेत।",
+    shotGstKicker: "04 / अनुपालन · v4.1.1 डेमो",
+    shotGstTitle: "GST केंद्र",
+    shotGstCopy: "रिटर्न सारांश, इनवॉइस रिकॉर्ड और HSN/SAC विवरण।",
+    shotBillsKicker: "05 / रिकॉर्ड · v4.1.1 डेमो",
+    shotBillsTitle: "पुराने बिल और इनवॉइस",
+    shotBillsCopy: "इनवॉइस इतिहास, टैक्स इनवॉइस प्रीव्यू और रीप्रिंट/एक्सपोर्ट विकल्प।",
+    shotExportKicker: "06 / एक्सपोर्ट · v4.1.1 डेमो",
+    shotExportTitle: "एक्सपोर्ट दस्तावेज़ स्टूडियो",
+    shotExportCopy: "शिपमेंट विवरण, खरीदार फ़ील्ड और पैकिंग लिस्ट विकल्प।",
+    screenDialogEyebrow: "असली सॉफ़्टवेयर UI · v4.1.1 बिल्ट-इन 7-Day Demo",
     strip_label: "F1–F12 कीबोर्ड वर्कफ़्लो",
     strip_view_all: "सभी देखें →",
     feat_eyebrow: "फ्लैगशिप v{ver} सुविधाएँ",
@@ -232,6 +308,9 @@ const I18N = {
     ss_pdf3_link: "इंस्टॉलेशन और रिकवरी गाइड (PDF)",
     ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
     ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
+    support_policy: "सपोर्ट नीति: v4.2.x सक्रिय रूप से समर्थित और अनुशंसित; v4.1.x पिछली समर्थित रिलीज़; v4.0.x और इससे पुराने संस्करण legacy / unsupported.",
+    closing_title: "अपने व्यवसाय के लिए अगला कदम।",
+    closing_download: "इंस्टॉलर डाउनलोड करें",
     mob_whatsapp: "WhatsApp सपोर्ट",
     mob_download: "v{ver} डाउनलोड करें",
     footer_note: `Made with ${FOOTER_HEART_HTML} for Indian Businesses. &bull; &copy; 2026 ArthERP Info Solutions`,
@@ -242,7 +321,7 @@ const I18N = {
   }
 };
 
-/* 6 Flagship v4.2.0 Bento Cards (3-column grid) */
+/* 6 Flagship Bento Cards (3-column grid) */
 const FEATURES = [
   {
     icon: "globe",
@@ -418,9 +497,7 @@ const state = {
   manifest: { ...FALLBACK_MANIFEST }
 };
 
-function formatMB(bytes) {
-  return `${(bytes / 1_000_000).toFixed(2)} MB`;
-}
+function formatMB(bytes) { return `${(bytes / 1_000_000).toFixed(2)} MB`; }
 
 function escapeHtml(str) {
   return String(str)
@@ -495,6 +572,9 @@ function applyManifest() {
     if (el) el.textContent = val;
   };
   setText("nav-version", `v${m.version}`);
+  setText("showcase-ver", `v${m.version}`);
+  setText("tour-current-version", `v${m.version}`);
+  setText("closing-kicker", `ArthERP Pro · v${m.version}`);
   setText("footer-ver", `v${m.version}`);
   setText("m-version", `v${m.version}`);
   setText("m-date", m.release_date);
@@ -503,11 +583,19 @@ function applyManifest() {
   setText("m-sha256", m.sha256);
   setText("hero-sha-text", m.sha256);
   setText("metric-size", mb);
+  setText("header-download-label", state.lang === "hi" ? `v${m.version} डाउनलोड` : `Download v${m.version}`);
 
-  const dl = document.getElementById("download-btn");
-  if (dl) dl.href = m.download_url;
-  const mobileDl = document.getElementById("mobile-download-cta");
-  if (mobileDl) mobileDl.href = m.download_url;
+  ["download-btn", "header-download", "closing-download", "mobile-download-cta"].forEach((id) => {
+    const link = document.getElementById(id);
+    if (link && m.download_url) link.href = m.download_url;
+  });
+  const headerDl = document.getElementById("header-download");
+  if (headerDl) {
+    headerDl.setAttribute(
+      "aria-label",
+      state.lang === "hi" ? `ArthERP Pro v${m.version} डाउनलोड करें` : `Download ArthERP Pro v${m.version}`
+    );
+  }
 
   setText(
     "ps-verify-code",
@@ -518,15 +606,16 @@ function applyManifest() {
 function renderFeatures() {
   const grid = document.getElementById("features-grid");
   if (!grid) return;
-  grid.innerHTML = FEATURES.map((f) => {
+  grid.innerHTML = FEATURES.map((f, idx) => {
     const t = f[state.lang] || f.en;
     const accentCls = f.accent === "teal" ? "" : `accent-${f.accent}`;
     const iconCls = f.accent === "teal" ? "" : f.accent;
+    const num = String(idx + 1).padStart(2, "0");
     return `
       <article class="feature-card ${accentCls}">
         <div class="feature-card-top">
           <div class="feature-icon ${iconCls}">${svgIcon(f.icon)}</div>
-          <span class="feature-badge ${f.isNew ? "is-new" : ""}">${escapeHtml(f.badge)}</span>
+          <span class="feature-badge ${f.isNew ? "is-new" : ""}">${escapeHtml(num)} · ${escapeHtml(f.badge)}</span>
         </div>
         <h3>${escapeHtml(t.title)}</h3>
         <p>${escapeHtml(t.desc)}</p>
@@ -582,6 +671,14 @@ function renderShortcutStrip() {
     if (selected) {
       selected.focus();
       window.requestAnimationFrame(() => revealStripPill(selected));
+    }
+    const grid = document.getElementById("shortcuts-grid");
+    if (grid) {
+      grid.querySelectorAll(".shortcut-card").forEach((c) => {
+        const isSel = c.getAttribute("data-key") === key;
+        c.classList.toggle("is-selected", isSel);
+        c.setAttribute("aria-pressed", String(isSel));
+      });
     }
   };
 
@@ -741,9 +838,17 @@ function applyLanguage(lang) {
     if (dict[key]) el.innerHTML = interpolate(dict[key]);
   });
 
-  const upEl = document.getElementById("m-min-upgrade");
-  if (upEl) upEl.textContent = state.lang === "hi" ? "ऑटो-माइग्रेशन" : "Auto-Migrated";
+  document.querySelectorAll("[data-alt-en]").forEach((element) => {
+    const alt = element.dataset[state.lang === "en" ? "altEn" : "altHi"];
+    if (alt) element.alt = alt;
+  });
 
+  document.querySelectorAll("[data-aria-en]").forEach((element) => {
+    const label = element.dataset[state.lang === "en" ? "ariaEn" : "ariaHi"];
+    if (label) element.setAttribute("aria-label", label);
+  });
+
+  applyManifest();
   renderFeatures();
   renderShortcutStrip();
   renderShortcuts();
@@ -805,6 +910,61 @@ function initShowcase() {
       if (latency) latency.textContent = `${dt.toFixed(1)} ms`;
     });
   }
+}
+
+function initScreenshotGallery() {
+  const screenDialog = document.getElementById("screen-dialog");
+  const screenDialogImage = document.getElementById("screen-dialog-image");
+  const screenDialogTitle = document.getElementById("screen-dialog-title");
+  const screenDialogDescription = document.getElementById("screen-dialog-description");
+  const screenDialogClose = document.getElementById("screen-dialog-close");
+  if (!screenDialog || !screenDialogImage || !screenDialogTitle || !screenDialogDescription || !screenDialogClose) return;
+
+  let lastScreenTrigger = null;
+  document.querySelectorAll(".tour-screen-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const suffix = state.lang === "en" ? "En" : "Hi";
+      const image = button.querySelector("img");
+      lastScreenTrigger = button;
+      screenDialogTitle.textContent = button.dataset[`title${suffix}`] || "";
+      screenDialogDescription.textContent = button.dataset[`description${suffix}`] || "";
+      if (image) {
+        screenDialogImage.src = image.currentSrc || image.getAttribute("src") || "";
+        screenDialogImage.alt = image.alt || "";
+      }
+      if (typeof screenDialog.showModal === "function") {
+        screenDialog.showModal();
+      } else {
+        screenDialog.setAttribute("open", "");
+      }
+      screenDialogClose.focus();
+    });
+  });
+
+  const closeDialog = () => {
+    if (typeof screenDialog.close === "function") {
+      screenDialog.close();
+    } else {
+      screenDialog.removeAttribute("open");
+      if (lastScreenTrigger) lastScreenTrigger.focus();
+    }
+  };
+
+  screenDialogClose.addEventListener("click", closeDialog);
+  screenDialog.addEventListener("click", (event) => {
+    const bounds = screenDialog.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+      closeDialog();
+    }
+  });
+  screenDialog.addEventListener("close", () => {
+    if (lastScreenTrigger) lastScreenTrigger.focus();
+  });
 }
 
 function initMobileNavAndScrollSpy() {
@@ -880,13 +1040,11 @@ function initMobileQuickBar() {
   );
 
   const setHidden = (hidden) => {
-    // Keep the bar visible while one of its actions owns focus; hide after focus leaves.
     const shouldHide = hidden && !bar.contains(document.activeElement);
     bar.classList.toggle("is-hidden", shouldHide);
     bar.setAttribute("aria-hidden", String(shouldHide));
 
     if (shouldHide) {
-      // `inert` removes the subtree from interaction; tabindex is a fallback for older browsers.
       bar.setAttribute("inert", "");
       focusableActions.forEach((action) => action.setAttribute("tabindex", "-1"));
     } else {
@@ -901,16 +1059,13 @@ function initMobileQuickBar() {
     document.body.classList.toggle("has-quick-bar", !shouldHide);
   };
 
-  // Initial check so direct `#support` WhatsApp links hide the bar immediately
   const checkVisible = () => {
     const rect = supportEl.getBoundingClientRect();
     const inView = rect.top < window.innerHeight - 40 && rect.bottom > 40;
     setHidden(inView);
   };
 
-  // Re-evaluate after focus moves out so a hidden bar never retains a focus target.
   bar.addEventListener("focusout", () => window.requestAnimationFrame(checkVisible));
-
   checkVisible();
 
   if ("IntersectionObserver" in window) {
@@ -954,6 +1109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyManifest();
   applyLanguage(state.lang);
   initShowcase();
+  initScreenshotGallery();
   initMobileNavAndScrollSpy();
   initMobileQuickBar();
   hydrateManifest();
