@@ -46,7 +46,7 @@ Audited all 4 themes (`peacock_azure`, `forest`, `nordic`, `bahikhata`) across 8
 - **Mixed Hindi-English Strings:** `reprint_dialog.py:906,966` (`"Sales Invoices (बिक्री बिल)"`, `"Inward Purchases (खरीद बिल)"`) and `templates.py:489,502` contain hardcoded Devanagari in English UI. Serve Hindi strictly via Language Toggle.
 - **`settings_view.py` (`max-width: 880px`):** Fix swapped `City / Town` vs `Business Address`, add full-width 2-col `Complete Business Address` (`QPlainTextEdit`, `76px`), 2 side-by-side `Firm Logo` / `Authorised Sign` Upload Cards (`300x120 px · Max 1 MB`), and 3 clean 2-col cards in `Backups & Recovery` (`Master Recovery Key` as plain label).
 - **Full Party Master (`680px` 2-col):** Only `Party / Trade Name *` and `Phone *` required; all firm-level fields optional; `#0E7490` CTA.
-- **`LoginPinDialog` (`760x480` Peacock Feather Split Card):** Left `#0F1F26` (Logo + `ArthERP Pro` without duplicate `PRO` + `Smart Billing, Smarter Growth` + 3 Lucide lines + `Published by ArthInfo solutions` & `tiwarishashikant365@gmail.com`); Right `#FFFFFF`/`#0D1B22` (`Unlock Workspace` + `Owner / Cashier` pill + 4 rounded PIN boxes + modern `3x4` keypad + `#0E7490` CTA + `Forgot PIN?` & `Try Demo Shop`).
+- **`LoginPinDialog` (`760x480` Peacock Feather Split Card):** Left `#0F1F26` (Logo + `ArthERP Pro` without duplicate `PRO` + `Smart Billing, Smarter Growth` + 3 Lucide lines + `Published by ArthInfo solutions` & `support.arthinfo@gmail.com`); Right `#FFFFFF`/`#0D1B22` (`Unlock Workspace` + `Owner / Cashier` pill + 4 rounded PIN boxes + modern `3x4` keypad + `#0E7490` CTA + `Forgot PIN?` & `Try Demo Shop`).
 
 ---
 

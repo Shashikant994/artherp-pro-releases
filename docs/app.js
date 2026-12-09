@@ -11,7 +11,7 @@ const FALLBACK_MANIFEST = {
   "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe",
   "sha256": "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85",
   "size_bytes": 30374194,
-  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | tiwarishashikant365@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
+  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
   "changelog": [
     "v4.2.0: Complete UI/UX architectural overhaul with Peacock Feather Light/Dark design tokens, 3-zone responsive modal dialogs, zero toolbar clipping on 1280x720/1366x768, and unified v4.2.0 version branding",
     "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair), live carton reconciliation, atomic stock deduction & GSTR-1 Table 6A INR conversion",
@@ -1185,5 +1185,5 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyPhone = document.getElementById("copy-phone-btn");
   const copyEmail = document.getElementById("copy-email-btn");
   if (copyPhone) copyPhone.addEventListener("click", () => copyText("+91-9839700750", "toast_phone"));
-  if (copyEmail) copyEmail.addEventListener("click", () => copyText("tiwarishashikant365@gmail.com", "toast_email"));
+  if (copyEmail) copyEmail.addEventListener("click", () => copyText("support.arthinfo@gmail.com", "toast_email"));
 });

@@ -49,7 +49,7 @@ ArthERP Pro uses offline-verifiable, hardware-bound **Ed25519** digital signatur
 1. Launch ArthERP Pro and press **`F10`** (or click **Settings & Integrations**).
 2. Open the **Licensing & Updates** tab.
 3. Click **"Copy Machine ID"** (e.g., `MCH-9F8A-77C1-4D2B`).
-4. Send your Machine ID to **ArthERP Info Solutions** via WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) or Email ([tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)).
+4. Send your Machine ID to **ArthERP Info Solutions** via WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) or Email ([support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)).
 5. You will receive either a **License PIN** (e.g., `ARTH-ABCD-1234-EF56-7890`) or a `.lic` license file:
    - **If License PIN:** Paste your PIN into the box and click **"Activate via PIN"**.
    - **If License File:** Click **"Load License File (.lic)"** and select your file.
@@ -145,7 +145,7 @@ Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contras
 
 - **Company:** ArthERP Info Solutions (*Smart Billing Smarter Growth*)
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
-- **Email Support:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 - **Official Releases:** [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)
 
 ---
