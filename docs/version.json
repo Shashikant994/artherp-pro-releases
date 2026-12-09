@@ -1,18 +1,14 @@
 {
   "version": "4.2.0",
-  "release_date": "2026-12-07",
-  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85",
-  "size_bytes": 30374194,
-  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds International Export Invoice & Carton-Wise Packing List Engine with multi-PO grouping, GSTR-1 Table 6A INR reporting, atomic stock deduction, and crisp TrueType vector heart glyphs across all PDF templates & UI. Full backward compatibility with existing databases, AES-256 .arthbak backups, and Ed25519 licenses. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
+  "release_date": "2026-12-09",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "22b437c11dab91896f5f6f53a17ac298f40b44c05e04924f15433aeeaa74d3a5",
+  "size_bytes": 30343761,
+  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth. Includes the GI-17 export invoice and carton-wise packing-list engine, invoice-series controls, Peacock Feather interface refinements, and updater/security improvements.",
   "changelog": [
-    "v4.2.0: Complete UI/UX architectural overhaul with Peacock Feather Light/Dark design tokens, 3-zone responsive modal dialogs, zero toolbar clipping on 1280x720/1366x768, and unified v4.2.0 version branding",
-    "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair), live carton reconciliation, atomic stock deduction & GSTR-1 Table 6A INR conversion",
-    "v4.2.0: Extended Item Master (Party SKU, Colour, Size, Unit Net Wt kg) & Company Profile (IEC, LUT, REX, SWIFT, AD Code, Bank Branch Address) via idempotent schema v5 migration",
-    "v4.2.0: Crisp TrueType vector heart (&#9829; / ♥) replacing bitmap emoji across all 6 domestic templates, Export Invoice, Packing List, UI, and installer strings",
-    "v4.2.0: Built-in non-blocking Check for Updates card in F10 License & Support with SHA-256 verified NSIS download and silent startup check",
-    "v4.0.0: Clean-slate modular architecture (core/, database/, services/, ui/), 6 WCAG 2.1 AA themes, sub-20ms 50,000+ SKU FTS5 search, unified F1–F12 workflows, vector QPainter PDF engine, CTS-2010 Cheque Kiosk, Double-Entry Accounting & ArthPay Neural Soundbox",
-    "v4.0.0: 100% backward-compatible additive database migration, AES-256-GCM .arthbak backup/restore, dual ARTH-/MCH- Ed25519 licensing, and 7-Day Demo Shop mode"
+    "v4.2.0: One-Time Locked Invoice Numbering Series (Domestic GST & Export) with strict 16-char GST Rule 46 validator",
+    "v4.2.0: GI-17 Leather & Saddlery Export Invoice + Carton Packing List (GI 1 - GI N) with Dual-Unit Qty (Pcs./Pair), SBI SWIFT, REX/GSP, LUT & CBM auto-totals",
+    "v4.2.0: Mobile-first Release Portal & Support Hub with WhatsApp OG preview and automated artherp-pro-releases sync bridge"
   ],
   "min_upgrade_version": "2.0.0"
 }
