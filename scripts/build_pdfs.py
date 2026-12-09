@@ -43,7 +43,7 @@ PUBLISHER = "ArthERP Info Solutions"
 TAGLINE = "Smart Billing Smarter Growth"
 WHATSAPP_DISPLAY = "+91-9839700750"
 WHATSAPP_URL = "https://wa.me/919839700750"
-SUPPORT_EMAIL = "tiwarishashikant365@gmail.com"
+SUPPORT_EMAIL = "support.arthinfo@gmail.com"
 FOOTER_BRAND = f"© 2026 {PUBLISHER}  |  WhatsApp: {WHATSAPP_DISPLAY}  |  {SUPPORT_EMAIL}"
 
 # Peacock Feather Design Tokens (WCAG AA >= 4.5:1)
@@ -81,25 +81,41 @@ SHORTCUTS = [
 
 
 def register_fonts() -> tuple[str, str, str]:
-    font_dir = Path("/usr/share/fonts/truetype/dejavu")
-    sans = font_dir / "DejaVuSans.ttf"
-    sans_b = font_dir / "DejaVuSans-Bold.ttf"
-    mono = font_dir / "DejaVuSansMono.ttf"
-    mono_b = font_dir / "DejaVuSansMono-Bold.ttf"
-    if sans.exists() and sans_b.exists() and mono.exists():
-        pdfmetrics.registerFont(TTFont("ArthSans", str(sans)))
-        pdfmetrics.registerFont(TTFont("ArthSans-Bold", str(sans_b)))
-        pdfmetrics.registerFont(TTFont("ArthMono", str(mono)))
-        if mono_b.exists():
-            pdfmetrics.registerFont(TTFont("ArthMono-Bold", str(mono_b)))
-        pdfmetrics.registerFontFamily(
-            "ArthSans",
-            normal="ArthSans",
-            bold="ArthSans-Bold",
-            italic="ArthSans",
-            boldItalic="ArthSans-Bold",
-        )
-        return "ArthSans", "ArthSans-Bold", "ArthMono"
+    font_candidates = [
+        (
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"),
+        ),
+        (
+            Path(r"C:\Windows\Fonts\segoeui.ttf"),
+            Path(r"C:\Windows\Fonts\segoeuib.ttf"),
+            Path(r"C:\Windows\Fonts\consola.ttf"),
+            Path(r"C:\Windows\Fonts\consolab.ttf"),
+        ),
+        (
+            Path(r"C:\Windows\Fonts\arial.ttf"),
+            Path(r"C:\Windows\Fonts\arialbd.ttf"),
+            Path(r"C:\Windows\Fonts\consola.ttf"),
+            Path(r"C:\Windows\Fonts\consolab.ttf"),
+        ),
+    ]
+    for sans, sans_b, mono, mono_b in font_candidates:
+        if sans.exists() and sans_b.exists() and mono.exists():
+            pdfmetrics.registerFont(TTFont("ArthSans", str(sans)))
+            pdfmetrics.registerFont(TTFont("ArthSans-Bold", str(sans_b)))
+            pdfmetrics.registerFont(TTFont("ArthMono", str(mono)))
+            if mono_b.exists():
+                pdfmetrics.registerFont(TTFont("ArthMono-Bold", str(mono_b)))
+            pdfmetrics.registerFontFamily(
+                "ArthSans",
+                normal="ArthSans",
+                bold="ArthSans-Bold",
+                italic="ArthSans",
+                boldItalic="ArthSans-Bold",
+            )
+            return "ArthSans", "ArthSans-Bold", "ArthMono"
     return "Helvetica", "Helvetica-Bold", "Courier"
 
 

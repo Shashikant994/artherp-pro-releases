@@ -53,7 +53,7 @@ The release-validation workflow runs on pushes to its configured branches and pu
 
 If you discover a checksum discrepancy, suspicious mirror, or potential security vulnerability, please report it privately rather than opening a public GitHub issue:
 
-- **Security Email:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Security Email:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 - **Urgent WhatsApp Contact:** [`+91-9839700750`](https://wa.me/919839700750)
 
 > **Privacy Reminder:** Never attach live shop `.db` files, `.lic` license files, or your 32-character **AES-256 Disaster Recovery Key** to any email or public issue report.

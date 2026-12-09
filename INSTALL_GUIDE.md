@@ -128,7 +128,7 @@ ArthERP Pro `v4.2.0` supports direct in-place upgrades from any version **`v2.0.
 
 - **Publisher:** ArthERP Info Solutions (*Smart Billing Smarter Growth*)
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
-- **Email Support:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 
 **Next Step:** Read [`Client_QuickStart.md`](./Client_QuickStart.md) for daily counter shortcuts, Smart Soundbox setup, HSN/SAC updates, CTS-2010 Cheque Printing, and Licensing activation.
 

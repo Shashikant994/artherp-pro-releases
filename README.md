@@ -120,7 +120,7 @@ ArthERP Pro v4.2.0 ships with 8 curated theme palettes led by the **Peacock Feat
 ## Support & Licensing — ArthERP Info Solutions
 
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
-- **Email Support:** [tiwarishashikant365@gmail.com](mailto:tiwarishashikant365@gmail.com)
+- **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 - **Official Releases:** [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)
 
 ---
