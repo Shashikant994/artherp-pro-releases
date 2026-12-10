@@ -29,9 +29,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/"
-    "be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe"
+    "2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85"
+CURRENT_SHA = "a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -172,7 +172,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
         def mutate(text: str) -> str:
-            text = text.replace("30,374,194 B", "30,374,193 B", 1)
+            text = text.replace("30,387,347 B", "30,387,346 B", 1)
             return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
 
         errors = self._portal_errors(html_mutation=mutate)
