@@ -5,13 +5,16 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
-## [v4.2.0] — 2026-12-07
+## [v4.2.0] — 2026-12-10
 
-> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.37 MB` (`30,374,194` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85`
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.39 MB` (`30,387,347` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d`
 > **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
 
 ### Added
+- **OneDrive Auto-Backup (`F10 → AES-256 Backup & Security`):** Auto-detects `%OneDriveCommercial%` / `%OneDrive%` / `%USERPROFILE%\OneDrive`, writes AES-256 `.arthbak` snapshots into `<OneDrive>\ArthERP_Pro_Backups\`, supports configurable interval / app-exit / manual backup, and reports clear status.
+- **Cement Dealer & Optional 2-Godown Support (`Schema v6`):** Adds `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional domestic `Vehicle No.`, `Delivery Site Address`, and `Freight / Hamali` fields on `F2` POS & prints, live `check_credit_limit` POS checkout warning, and optional `F10` multi-godown tracking (`Main / Shop` + up to 2 configurable Godowns) with `F3` stock transfer and `F2`/`F7` selection.
+- **Benchmark Print & PDF Layout Upgrade:** Hides empty UPI QR box (`Set in F10`) and `-` bank placeholders across all print formats, enforces continuous vertical column borders through filler rows to `Sub Total`, prevents column/amount wrapping, and applies Royal Morpankh (`#0F4C5C`) print hierarchy with crisp `धन्यवाद! पुनः पधारें!` footer.
 - **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
 - **Leather & Saddlery Export Invoice + Carton Packing List (`GI-17`):** Single-entry workflow with auto-CBM calculation, multi-PO grouping, dual-unit totals (`Pcs` & `Pair`), live carton reconciliation, and GSTR-1 Table 6A INR conversion.
 - **Unified 3-Zone Responsive Modal Architecture (`ResponsiveModalDialog`):** Pinned header bar, scrollable form body (`16px` padding, `12px` spacing), and sticky `Cancel`/`Save` footer (`<= 560px` laptop-safe height for `1280×720` & `1366×768`).

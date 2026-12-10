@@ -10,25 +10,25 @@
 
 [![Version](https://img.shields.io/badge/Version-4.2.0-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0B253A?style=for-the-badge)](./INSTALL_GUIDE.md)
-[![Installer](https://img.shields.io/badge/Installer-30.37%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe)
+[![Installer](https://img.shields.io/badge/Installer-30.39%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe)
 [![Database](https://img.shields.io/badge/Engine-SQLite%20WAL%20%7C%2050K%2B%20SKUs-14B8A6?style=for-the-badge)](#core-capabilities)
 [![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-D97706?style=for-the-badge)](./SECURITY.md)
 
-[Download Setup (`v4.2.0`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
+[Download Setup (`v4.2.0`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
 
 </div>
 
 ---
 
-## Latest Release (`v4.2.0` — 2026-12-07)
+## Latest Release (`v4.2.0` — 2026-12-10)
 
 | Artifact | Details |
 | :--- | :--- |
-| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/be854d599aca7320c243138305ba95416d285363/releases/ArthERP_Pro_Setup.exe) |
-| **Package Format** | Slim NSIS Solid LZMA (`30.37 MB` / `30,374,194` bytes) |
+| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) |
+| **Package Format** | Slim NSIS Solid LZMA (`30.39 MB` / `30,387,347` bytes) |
 | **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
 | **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
-| **SHA-256 Checksum** | `379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85` |
+| **SHA-256 Checksum** | `a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d` |
 | **Support policy** | v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported. |
 
 ### Verify Installer Integrity (Windows PowerShell)
@@ -36,7 +36,7 @@
 Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
 
 ```powershell
-(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85"
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d"
 ```
 
 > Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.
@@ -54,7 +54,8 @@ Before running the installer on your billing PC, verify the downloaded file hash
 | **Khata, Vasooli & Cheque Kiosk (`F4` / `F9`)** | Customer & supplier ledgers, overdue aging buckets (`>15` / `>30` days), WhatsApp Vasooli queue, and calibrated **CTS-2010 Bank Cheque Printing Kiosk** with Indian Rupee words, X/Y mm offsets & 1-click Bounced/Cancelled reversal. |
 | **Flexible Printing & 2nd Display (`F8` / `F11`)** | 80mm/58mm Thermal receipts (TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta), A4 Classic/Modern & A5 Portrait Smart Adaptive laser templates (Color & pure B&W), plus dual-monitor customer-facing cart & QR display. |
 | **7-Day Interactive Demo Shop** | Explore ArthERP Pro safely via **Try Demo Shop** (`artherp_demo.db`) pre-loaded with 7 days of sample GST bills, inventory items, parties, purchases, expenses, and cheques — without touching your real books. |
-| **Offline-First Cryptographic Security** | Zero mandatory cloud lock-in, hardware-bound **Ed25519** digital licensing, and automated daily **AES-256** encrypted backups (`*.arthbak`) with instant 5-second Disaster Recovery on a new PC. |
+| **Offline-First Security & OneDrive Auto-Backup** | Zero mandatory cloud lock-in, hardware-bound **Ed25519** digital licensing, automated local **AES-256** encrypted backups (`*.arthbak`), and optional scheduled/exit **OneDrive Auto-Backup** (`<OneDrive>\ArthERP_Pro_Backups\`). |
+| **Cement & Multi-Godown Ready (`F2` / `F3` / `F7`)** | Built-in `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional `Vehicle No.`, `Delivery Site`, `Freight/Hamali` print fields, live POS Credit Limit warnings, and optional `Main + up to 2 Godowns` stock tracking. |
 
 ---
 
