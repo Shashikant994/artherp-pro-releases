@@ -1,9 +1,9 @@
 {
   "version": "4.2.0",
-  "release_date": "2026-12-09",
+  "release_date": "2026-12-10",
   "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "22b437c11dab91896f5f6f53a17ac298f40b44c05e04924f15433aeeaa74d3a5",
-  "size_bytes": 30343761,
+  "sha256": "59093e23b5225728e6834c466429c3f755ff33bae0f67e85ccaedd2a37a3a776",
+  "size_bytes": 30353022,
   "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth. Includes the GI-17 export invoice and carton-wise packing-list engine, invoice-series controls, Peacock Feather interface refinements, and updater/security improvements.",
   "changelog": [
     "v4.2.0: One-Time Locked Invoice Numbering Series (Domestic GST & Export) with strict 16-char GST Rule 46 validator",
