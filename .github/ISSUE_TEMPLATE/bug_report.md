@@ -8,7 +8,7 @@ labels: bug
 > **Privacy Reminder:** Never paste your 32-character AES-256 Backup Recovery Key, `.lic` license file, GSTIN credentials, or `.db` database files here.
 
 ### Environment
-- **ArthERP Pro Version:** `v4.2.0`
+- **ArthERP Pro Version:** `v4.2.1`
 - **Windows Version:** (e.g., Windows 11 24H2 64-bit / Windows 10)
 - **Printer / Peripheral Model (if relevant):** (e.g., TVS RP-3200 80mm Thermal / HP LaserJet)
 

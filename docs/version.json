@@ -1,13 +1,17 @@
 {
   "version": "4.2.1",
   "release_date": "2026-12-11",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe",
   "sha256": "75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca",
   "size_bytes": 30398849,
-  "notes": "ArthERP Pro v4.2.1 — Smart Billing Smarter Growth. Adds Automated AES-256 OneDrive Auto-Backup, upgraded Tax Invoice/Cash Memo/Challan prints (closed outer frame, dynamic unit totals, conditional transport rows), Bulk & Dispatch dual-UOM (MT <-> Bag), optional 2-Godown stock, POS credit alerts, and the International Export & Carton Packing Suite.",
+  "notes": "ArthERP Pro v4.2.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds OneDrive Auto-Backup (AES-256 .arthbak), upgraded Benchmark Tax Invoice/Cash Memo prints, Bulk / Wholesale & Dispatch (MT <-> 50kg Bag dual-UOM, Vehicle No., Delivery Site, Freight/Hamali), live POS Credit Limit alerts, optional 2-Godown stock, and the International Export & Carton Packing Suite. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
   "changelog": [
-    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk & Dispatch (MT <-> Bag, Vehicle, Freight/Hamali) labels",
-    "v4.2.0: Automated AES-256 OneDrive Auto-Backup, Optional 2-Godown Stock, POS Credit Limit Alerts, GI-17 Export Invoice & Carton Packing Suite, and Peacock Feather Light/Dark UI"
+    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns)",
+    "v4.2.0: Automated AES-256 OneDrive Auto-Backup in Settings (F10) with scheduled, manual & app-exit sync to <OneDrive>\\ArthERP_Pro_Backups",
+    "v4.2.0: Upgraded Print & PDF Invoice/Cash Memo/Challan templates (continuous table borders, hidden empty UPI QR box, conditional Vehicle No., Delivery Site & Freight/Hamali rows)",
+    "v4.2.0: Bulk / Wholesale & Dispatch & Optional 2-Godown Stock (1 MT = 20 Bags dual-UOM, live POS Credit Limit alert, Main + up to 2 Godowns with F3 transfer, F2/F7 selection)",
+    "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair) & GSTR-1 Table 6A INR conversion",
+    "v4.2.0: Complete Peacock Feather Light/Dark WCAG 2.1 AA UI overhaul, One-Time Locked Invoice Numbering Series, and SHA-256 verified Check for Updates"
   ],
   "min_upgrade_version": "2.0.0"
 }

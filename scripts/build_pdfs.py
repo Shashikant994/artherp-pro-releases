@@ -577,7 +577,7 @@ def build_shortcuts_card(meta: dict, styles: dict):
             Paragraph("3. Daily Safety &amp; Recovery", styles["strip_title"]),
             Paragraph(
                 "• Auto daily AES-256 backups: <b>*.arthbak</b>.<br/>"
-                "• Keep 32-char <b>Recovery Key</b> (F10) written safely.<br/>"
+                "• Keep 32-char <b>AES-256 Recovery Key</b> (F10) written safely.<br/>"
                 "• Restore 100% data on a new PC in &lt;5 sec.<br/>"
                 "• Use <b>Try Demo Shop</b> to train new staff safely.",
                 styles["strip_body"],
@@ -721,11 +721,11 @@ def build_client_quickstart(meta: dict, styles: dict):
                 Spacer(1, 2.5 * mm),
                 CalloutBox(
                     usable_w,
-                    "IMPORTANT — Record Your 32-Character Recovery Key Right After Setup!",
+                    "IMPORTANT — Record Your 32-Character AES-256 Recovery Key Right After Setup!",
                     "ArthERP Pro encrypts automated daily backups (<b>%LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak</b>) with "
                     "<b>AES-256</b> encryption. Go to <b>Settings (F10) → Backups &amp; Security</b>, click <b>Copy Recovery Key</b>, "
                     "and write it in a safe physical diary or email draft. If your PC fails or Windows is reinstalled, "
-                    "install ArthERP Pro on the new PC, choose <b>Restore from Backup</b>, and enter your Recovery Key to restore "
+                    "install ArthERP Pro on the new PC, choose <b>Restore from Backup</b>, and enter your AES-256 Recovery Key to restore "
                     "<b>100% of bills, Khata balances, accounting ledgers &amp; stock in under 5 seconds</b>.",
                     bg=AMBER_BG,
                     accent=AMBER_BORDER,
@@ -923,7 +923,7 @@ def build_install_guide(meta: dict, styles: dict):
                         ],
                         [
                             "<b>Soundbox voice silent</b>",
-                            "Check Windows output volume. v3.1.0 includes automatic offline <b>Windows SAPI</b> fallback — test in <b>F10 → Smart Soundbox</b>.",
+                            "Check Windows output volume. v4.2.1 includes automatic offline <b>Windows SAPI</b> fallback — test in <b>F10 → Smart Soundbox</b>.",
                         ],
                         [
                             "<b>Thermal receipt clips / wraps</b>",
@@ -935,7 +935,7 @@ def build_install_guide(meta: dict, styles: dict):
                         ],
                         [
                             "<b>New PC data recovery</b>",
-                            "Install ArthERP Pro, click <b>Restore from Backup</b>, pick your latest <b>*.arthbak</b> file &amp; enter your 32-char Recovery Key.",
+                            "Install ArthERP Pro, click <b>Restore from Backup</b>, pick your latest <b>*.arthbak</b> file &amp; enter your 32-char AES-256 Recovery Key.",
                         ],
                     ],
                     [48 * mm, usable_w - 48 * mm],

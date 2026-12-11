@@ -30,9 +30,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/"
-    "5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe"
+    "a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2"
+CURRENT_SHA = "75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -44,21 +44,21 @@ class ReleaseIntegrityTests(unittest.TestCase):
         self.assertTrue(any("HTML and JavaScript fallbacks" in note for note in notes))
 
     def test_commit_pinned_url_is_accepted(self) -> None:
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.2.0"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.2.1"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(
             is_version_pinned_url(
                 "https://github.com/Shashikant994/artherp-pro-releases/raw/main/"
                 "releases/ArthERP_Pro_Setup.exe",
-                "4.2.0",
+                "4.2.1",
             )
         )
         self.assertFalse(
             is_version_pinned_url(
-                "https://github.com/other/repository/releases/download/v4.2.0/"
+                "https://github.com/other/repository/releases/download/v4.2.1/"
                 "ArthERP_Pro_Setup.exe",
-                "4.2.0",
+                "4.2.1",
             )
         )
 
@@ -101,9 +101,9 @@ class ReleaseIntegrityTests(unittest.TestCase):
     def test_versioned_release_asset_url_is_accepted(self) -> None:
         self.assertTrue(
             is_version_pinned_url(
-                f"https://github.com/{REPOSITORY}/releases/download/v4.2.0/"
+                f"https://github.com/{REPOSITORY}/releases/download/v4.2.1/"
                 "ArthERP_Pro_Setup.exe",
-                "4.2.0",
+                "4.2.1",
             )
         )
 
@@ -117,26 +117,26 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_js_fallback_is_parsed_as_strict_json(self) -> None:
         source = '''const FALLBACK_MANIFEST = {
-  "version": "4.2.0",
+  "version": "4.2.1",
   "release_date": "2026-12-07",
   "download_url": "https://example.invalid/setup.exe",
   "sha256": "379819f80f8194ab02008ddcf528724955954df394a2f707277c1a3b9ad15d85",
   "size_bytes": 30374194,
   "notes": "test",
-  "changelog": ["v4.2.0: test"],
+  "changelog": ["v4.2.1: test"],
   "min_upgrade_version": "2.0.0"
 };'''
         parsed = extract_js_fallback(source)
-        self.assertEqual(parsed["version"], "4.2.0")
+        self.assertEqual(parsed["version"], "4.2.1")
         self.assertEqual(parsed["size_bytes"], 30374194)
 
     def test_html_fallback_extracts_text_and_download_target(self) -> None:
         document = '''<a id="download-btn" href="https://example.invalid/setup.exe">
-          <span id="download-label">Download v4.2.0 (30.37 MB)</span>
+          <span id="download-label">Download v4.2.1 (30.37 MB)</span>
         </a><strong id="m-date">2026-12-07</strong>'''
         self.assertEqual(html_download_href(document), "https://example.invalid/setup.exe")
         self.assertEqual(html_element_text(document, "m-date"), "2026-12-07")
-        self.assertEqual(html_element_text(document, "download-label"), "Download v4.2.0 (30.37 MB)")
+        self.assertEqual(html_element_text(document, "download-label"), "Download v4.2.1 (30.37 MB)")
 
     def test_decimal_mb_uses_base_ten(self) -> None:
         self.assertEqual(format_decimal_mb(30374194), "30.37 MB")
@@ -173,7 +173,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
         def mutate(text: str) -> str:
-            text = text.replace("30,396,615 B", "30,396,614 B", 1)
+            text = text.replace("30,398,849 B", "30,398,848 B", 1)
             return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
 
         errors = self._portal_errors(html_mutation=mutate)
