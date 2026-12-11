@@ -7,10 +7,10 @@
 
 const FALLBACK_MANIFEST = {
   "version": "4.2.0",
-  "release_date": "2026-12-10",
-  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d",
-  "size_bytes": 30387347,
+  "release_date": "2026-12-11",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2",
+  "size_bytes": 30396615,
   "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds OneDrive Auto-Backup (AES-256 .arthbak), upgraded Benchmark Tax Invoice/Cash Memo prints, Cement Dealer MT<->50kg Bag dual-UOM, Transport/Delivery Site/Freight-Hamali fields, live POS Credit Limit alerts, optional 2-Godown stock, and the International Export & Carton Packing Suite. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
   "changelog": [
     "v4.2.0: Automated AES-256 OneDrive Auto-Backup in Settings (F10) with scheduled, manual & app-exit sync to <OneDrive>\\ArthERP_Pro_Backups",
@@ -511,8 +511,11 @@ function svgIcon(name) {
   return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ""}</svg>`;
 }
 
+const INITIAL_URL_LANG = new URLSearchParams(window.location.search).get("lang");
 const state = {
-  lang: localStorage.getItem("artherp_lang") || "en",
+  lang: INITIAL_URL_LANG === "hi" || INITIAL_URL_LANG === "en"
+    ? INITIAL_URL_LANG
+    : (localStorage.getItem("artherp_lang") || "en"),
   theme: localStorage.getItem("artherp_theme") || "light",
   cat: "all",
   activeStripKey: "F2",

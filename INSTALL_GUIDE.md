@@ -2,7 +2,7 @@
 
 **ArthERP Info Solutions • Smart Billing Smarter Growth**
 
-> **Current Release:** `v4.2.0` (`2026-12-10`) · **Installer:** `ArthERP_Pro_Setup.exe` (`30.39 MB` / `30,387,347 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
+> **Current Release:** `v4.2.0` (`2026-12-11`) · **Installer:** `ArthERP_Pro_Setup.exe` (`30.40 MB` / `30,396,615 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
 > **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
 >
 > Looking for a print-ready copy? Download [`docs/pdf/ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf).
@@ -26,7 +26,7 @@ This guide walks you through installing ArthERP Pro on a fresh Windows PC, safel
 
 ## 2. Download & Verify Integrity (Recommended)
 
-1. Download **`ArthERP_Pro_Setup.exe`** from [`releases/ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) or the Release Portal.
+1. Download **`ArthERP_Pro_Setup.exe`** from [`releases/ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) or the Release Portal.
 2. *(Recommended)* Verify the **SHA-256 checksum** in Windows PowerShell to ensure the installer has not been corrupted or tampered with:
 
 ```powershell
@@ -36,7 +36,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d
+a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2
 ```
 
 ---

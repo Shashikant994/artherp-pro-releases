@@ -10,25 +10,25 @@
 
 [![Version](https://img.shields.io/badge/Version-4.2.0-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0B253A?style=for-the-badge)](./INSTALL_GUIDE.md)
-[![Installer](https://img.shields.io/badge/Installer-30.39%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe)
+[![Installer](https://img.shields.io/badge/Installer-30.40%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe)
 [![Database](https://img.shields.io/badge/Engine-SQLite%20WAL%20%7C%2050K%2B%20SKUs-14B8A6?style=for-the-badge)](#core-capabilities)
 [![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-D97706?style=for-the-badge)](./SECURITY.md)
 
-[Download Setup (`v4.2.0`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
+[Download Setup (`v4.2.0`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
 
 </div>
 
 ---
 
-## Latest Release (`v4.2.0` — 2026-12-10)
+## Latest Release (`v4.2.0` — 2026-12-11)
 
 | Artifact | Details |
 | :--- | :--- |
-| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) |
-| **Package Format** | Slim NSIS Solid LZMA (`30.39 MB` / `30,387,347` bytes) |
+| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) |
+| **Package Format** | Slim NSIS Solid LZMA (`30.40 MB` / `30,396,615` bytes) |
 | **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
 | **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
-| **SHA-256 Checksum** | `a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d` |
+| **SHA-256 Checksum** | `a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2` |
 | **Support policy** | v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported. |
 
 ### Verify Installer Integrity (Windows PowerShell)
@@ -36,7 +36,7 @@
 Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
 
 ```powershell
-(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d"
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2"
 ```
 
 > Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.

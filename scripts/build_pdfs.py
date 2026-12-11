@@ -122,8 +122,8 @@ def register_fonts() -> tuple[str, str, str]:
 def load_meta() -> dict:
     with VERSION_FILE.open("r", encoding="utf-8") as fh:
         data = json.load(fh)
-    size_mb = data["size_bytes"] / (1024 * 1024)
-    data["size_mb"] = f"{size_mb:.1f} MB"
+    size_mb = data["size_bytes"] / 1_000_000
+    data["size_mb"] = f"{size_mb:.2f} MB"
     return data
 
 
