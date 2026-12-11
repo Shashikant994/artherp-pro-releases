@@ -5,6 +5,19 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.2.1] — 2026-12-11
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.40 MB` (`30,398,849` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca`
+> **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
+
+### Added / Changed
+- **Business-Neutral Bulk / Wholesale & Dispatch Naming:** Replaced narrow vertical wording in Settings (`F10`), POS (`F2`), and documentation with **Bulk / Wholesale & Dispatch** covering `MT ↔ 50kg Bag` dual-UOM, `Vehicle No.`, `Delivery Site`, `Freight / Hamali`, and optional Godowns (while keeping database schema `v6` 100% backward compatible).
+- **A5 Print & Cash Memo Polish:** Closed the outer right frame border across all item and totals rows, made `GRAND TOTAL` display actual uniform item UOM (e.g. `15 BAG`, or `Qty` when mixed) instead of hardcoded `Pcs`, ensured `Unregistered Dealer` subtitle only renders when seller GSTIN is unregistered, and placed seller email on its own clean header line.
+- **Release Portal & Security Hardening:** Bundled `Noto Sans Devanagari` WOFF2 for cross-platform Hindi rendering, balanced `.tour-grid` & single-row `F1`–`F12` shortcuts bar, standardized **AES-256 Recovery Key** wording, and added `verify_release.py` guards against internal docs in `docs/`.
+
+---
+
 ## [v4.2.0] — 2026-12-11
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.40 MB` (`30,396,615` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
@@ -13,7 +26,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Added
 - **OneDrive Auto-Backup (`F10 → AES-256 Backup & Security`):** Auto-detects `%OneDriveCommercial%` / `%OneDrive%` / `%USERPROFILE%\OneDrive`, writes AES-256 `.arthbak` snapshots into `<OneDrive>\ArthERP_Pro_Backups\`, supports configurable interval / app-exit / manual backup, and reports clear status.
-- **Cement Dealer & Optional 2-Godown Support (`Schema v6`):** Adds `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional domestic `Vehicle No.`, `Delivery Site Address`, and `Freight / Hamali` fields on `F2` POS & prints, live `check_credit_limit` POS checkout warning, and optional `F10` multi-godown tracking (`Main / Shop` + up to 2 configurable Godowns) with `F3` stock transfer and `F2`/`F7` selection.
+- **Bulk / Wholesale & Dispatch & Optional 2-Godown Support (`Schema v6`):** Adds `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional domestic `Vehicle No.`, `Delivery Site Address`, and `Freight / Hamali` fields on `F2` POS & prints, live `check_credit_limit` POS checkout warning, and optional `F10` multi-godown tracking (`Main / Shop` + up to 2 configurable Godowns) with `F3` stock transfer and `F2`/`F7` selection.
 - **Benchmark Print & PDF Layout Upgrade:** Hides empty UPI QR box (`Set in F10`) and `-` bank placeholders across all print formats, enforces continuous vertical column borders through filler rows to `Sub Total`, prevents column/amount wrapping, and applies Royal Morpankh (`#0F4C5C`) print hierarchy with crisp `धन्यवाद! पुनः पधारें!` footer.
 - **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
 - **Leather & Saddlery Export Invoice + Carton Packing List (`GI-17`):** Single-entry workflow with auto-CBM calculation, multi-PO grouping, dual-unit totals (`Pcs` & `Pair`), live carton reconciliation, and GSTR-1 Table 6A INR conversion.

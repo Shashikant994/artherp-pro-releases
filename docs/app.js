@@ -1,21 +1,22 @@
 /* ============================================================================
    ArthERP Pro Release Portal — Editorial Peacock Feather Showcase
    Live version.json hydration · Bilingual EN/HI · Light/Dark Theme
-   Interactive Desktop Preview (F1/F2/Export) · Genuine v4.2.0 Demo Gallery
+   Interactive Desktop Preview (F1/F2/Export) · Genuine v4.2.1 Demo Gallery
    Accessible Lightbox · F1–F12 Shortcuts Studio · SHA-256 Verification
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  "version": "4.2.0",
+  "version": "4.2.1",
   "release_date": "2026-12-11",
-  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2",
-  "size_bytes": 30396615,
-  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds OneDrive Auto-Backup (AES-256 .arthbak), upgraded Benchmark Tax Invoice/Cash Memo prints, Cement Dealer MT<->50kg Bag dual-UOM, Transport/Delivery Site/Freight-Hamali fields, live POS Credit Limit alerts, optional 2-Godown stock, and the International Export & Carton Packing Suite. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe",
+  "sha256": "75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca",
+  "size_bytes": 30398849,
+  "notes": "ArthERP Pro v4.2.1 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds OneDrive Auto-Backup (AES-256 .arthbak), upgraded Benchmark Tax Invoice/Cash Memo prints, Bulk / Wholesale & Dispatch (MT <-> 50kg Bag dual-UOM, Vehicle No., Delivery Site, Freight/Hamali), live POS Credit Limit alerts, optional 2-Godown stock, and the International Export & Carton Packing Suite. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns)",
     "v4.2.0: Automated AES-256 OneDrive Auto-Backup in Settings (F10) with scheduled, manual & app-exit sync to <OneDrive>\\ArthERP_Pro_Backups",
     "v4.2.0: Upgraded Print & PDF Invoice/Cash Memo/Challan templates (continuous table borders, hidden empty UPI QR box, conditional Vehicle No., Delivery Site & Freight/Hamali rows)",
-    "v4.2.0: Cement Dealer & Optional 2-Godown Stock (1 MT = 20 Bags dual-UOM, live POS Credit Limit alert, Main + up to 2 Godowns with F3 transfer, F2/F7 selection)",
+    "v4.2.0: Bulk / Wholesale & Dispatch & Optional 2-Godown Stock (1 MT = 20 Bags dual-UOM, live POS Credit Limit alert, Main + up to 2 Godowns with F3 transfer, F2/F7 selection)",
     "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair) & GSTR-1 Table 6A INR conversion",
     "v4.2.0: Complete Peacock Feather Light/Dark WCAG 2.1 AA UI overhaul, One-Time Locked Invoice Numbering Series, and SHA-256 verified Check for Updates"
   ],
@@ -65,43 +66,43 @@ const I18N = {
     capOfflineSub: "Windows desktop ERP",
     tourEyebrow: "Inside the software",
     tourTitle: "The everyday work, on screen.",
-    tourLead: "Explore real ArthERP Pro screens captured in the built-in 7-Day Demo environment. These are v4.2.0 demo captures; the current available release download is shown in the release details below.",
+    tourLead: "Explore real ArthERP Pro screens captured in the built-in 7-Day Demo environment. These are v4.2.1 demo captures; the current available release download is shown in the release details below.",
     tourProofLabel: "Real product screens",
-    tourBuild: "Captured from the v4.2.0 demo build",
+    tourBuild: "Captured from the v4.2.1 demo build",
     tourCurrentPrefix: "Current portal release",
     tourDemoData: "Built-in 7-Day Demo · synthetic sample shop data",
     tourZoom: "View full-size",
-    shotDashboardKicker: "01 / OVERVIEW · v4.2.0 DEMO",
+    shotDashboardKicker: "01 / OVERVIEW · v4.2.1 DEMO",
     shotDashboardTitle: "Executive overview",
     shotDashboardCopy: "Sales, cashflow, inventory value and daily priorities in one view.",
-    shotPosKicker: "02 / COUNTER · v4.2.0 DEMO",
+    shotPosKicker: "02 / COUNTER · v4.2.1 DEMO",
     shotPosTitle: "POS billing",
     shotPosCopy: "Sample cart, GST breakup, payment modes and checkout controls.",
-    shotInventoryKicker: "03 / INVENTORY · v4.2.0 DEMO",
+    shotInventoryKicker: "03 / INVENTORY · v4.2.1 DEMO",
     shotInventoryTitle: "Stock and items",
     shotInventoryCopy: "SKU catalogue, stock valuation, search and stock indicators.",
-    shotGstKicker: "04 / COMPLIANCE · v4.2.0 DEMO",
+    shotGstKicker: "04 / COMPLIANCE · v4.2.1 DEMO",
     shotGstTitle: "GST center",
     shotGstCopy: "Return summaries, invoice records and HSN/SAC breakdown.",
-    shotBillsKicker: "05 / RECORDS · v4.2.0 DEMO",
+    shotBillsKicker: "05 / RECORDS · v4.2.1 DEMO",
     shotBillsTitle: "Past bills and invoices",
     shotBillsCopy: "Invoice history, a tax-invoice preview and reprint/export controls.",
-    shotExportKicker: "06 / EXPORT · v4.2.0 DEMO",
+    shotExportKicker: "06 / EXPORT · v4.2.1 DEMO",
     shotExportTitle: "Export docs studio",
     shotExportCopy: "Shipment details, buyer fields and packing-list outputs.",
-    shotOnedriveKicker: "07 / CLOUD SYNC · v4.2.0 DEMO",
+    shotOnedriveKicker: "07 / CLOUD SYNC · v4.2.1 DEMO",
     shotOnedriveTitle: "OneDrive AES-256 auto-backup",
     shotOnedriveCopy: "Scheduled, manual & exit-sync encrypted .arthbak snapshots in F10 Settings.",
-    shotGodownsKicker: "08 / MULTI-GODOWN · v4.2.0 DEMO",
+    shotGodownsKicker: "08 / MULTI-GODOWN · v4.2.1 DEMO",
     shotGodownsTitle: "Optional 2-godown stock",
     shotGodownsCopy: "Main Shop plus up to 2 configurable godowns with F3 inter-godown transfers.",
-    shotCementPosKicker: "09 / TRADE POS · v4.2.0 DEMO",
-    shotCementPosTitle: "Cement MT/Bag & transport",
+    shotCementPosKicker: "09 / DISPATCH POS · v4.2.1 DEMO",
+    shotCementPosTitle: "Bulk / Wholesale & Dispatch POS",
     shotCementPosCopy: "1 MT = 20 Bags dual-UOM toggle, Godown selector, Vehicle No., Delivery Site & Freight/Hamali.",
-    shotPrintKicker: "10 / PRINT ENGINE · v4.2.0 DEMO",
+    shotPrintKicker: "10 / PRINT ENGINE · v4.2.1 DEMO",
     shotPrintTitle: "Upgraded Cash Memo print",
     shotPrintCopy: "Continuous table borders, Royal Morpankh (#0F4C5C) palette & clean conditional footer.",
-    screenDialogEyebrow: "Real product UI · v4.2.0 built-in 7-Day Demo",
+    screenDialogEyebrow: "Real product UI · v4.2.1 built-in 7-Day Demo",
     strip_label: "F1–F12 Keyboard Workflows",
     strip_view_all: "Explore all →",
     feat_eyebrow: "Flagship v{ver} Capabilities",
@@ -223,43 +224,43 @@ const I18N = {
     capOfflineSub: "Windows desktop ERP",
     tourEyebrow: "सॉफ़्टवेयर के अंदर",
     tourTitle: "रोज़ का काम, स्क्रीन पर।",
-    tourLead: "बिल्ट-इन 7-Day Demo में कैप्चर किए गए ArthERP Pro के असली स्क्रीन देखें। ये v4.2.0 के demo captures हैं; मौजूदा उपलब्ध रिलीज़ डाउनलोड नीचे release विवरण में है।",
+    tourLead: "बिल्ट-इन 7-Day Demo में कैप्चर किए गए ArthERP Pro के असली स्क्रीन देखें। ये v4.2.1 के demo captures हैं; मौजूदा उपलब्ध रिलीज़ डाउनलोड नीचे release विवरण में है।",
     tourProofLabel: "असली सॉफ़्टवेयर स्क्रीन",
-    tourBuild: "v4.2.0 demo build से कैप्चर",
+    tourBuild: "v4.2.1 demo build से कैप्चर",
     tourCurrentPrefix: "मौजूदा portal release",
     tourDemoData: "बिल्ट-इन 7-Day Demo · काल्पनिक दुकान का डेटा",
     tourZoom: "पूरा स्क्रीन देखें",
-    shotDashboardKicker: "01 / अवलोकन · v4.2.0 डेमो",
+    shotDashboardKicker: "01 / अवलोकन · v4.2.1 डेमो",
     shotDashboardTitle: "कार्यकारी अवलोकन",
     shotDashboardCopy: "बिक्री, कैशफ़्लो, स्टॉक मूल्य और रोज़ की प्राथमिकताएँ—एक स्क्रीन पर।",
-    shotPosKicker: "02 / काउंटर · v4.2.0 डेमो",
+    shotPosKicker: "02 / काउंटर · v4.2.1 डेमो",
     shotPosTitle: "POS बिलिंग",
     shotPosCopy: "नमूना कार्ट, GST विभाजन, भुगतान तरीके और चेकआउट विकल्प।",
-    shotInventoryKicker: "03 / इन्वेंटरी · v4.2.0 डेमो",
+    shotInventoryKicker: "03 / इन्वेंटरी · v4.2.1 डेमो",
     shotInventoryTitle: "स्टॉक और आइटम",
     shotInventoryCopy: "SKU कैटलॉग, स्टॉक मूल्य, खोज और स्टॉक संकेत।",
-    shotGstKicker: "04 / अनुपालन · v4.2.0 डेमो",
+    shotGstKicker: "04 / अनुपालन · v4.2.1 डेमो",
     shotGstTitle: "GST केंद्र",
     shotGstCopy: "रिटर्न सारांश, इनवॉइस रिकॉर्ड और HSN/SAC विवरण।",
-    shotBillsKicker: "05 / रिकॉर्ड · v4.2.0 डेमो",
+    shotBillsKicker: "05 / रिकॉर्ड · v4.2.1 डेमो",
     shotBillsTitle: "पुराने बिल और इनवॉइस",
     shotBillsCopy: "इनवॉइस इतिहास, टैक्स इनवॉइस प्रीव्यू और रीप्रिंट/एक्सपोर्ट विकल्प।",
-    shotExportKicker: "06 / एक्सपोर्ट · v4.2.0 डेमो",
+    shotExportKicker: "06 / एक्सपोर्ट · v4.2.1 डेमो",
     shotExportTitle: "एक्सपोर्ट दस्तावेज़ स्टूडियो",
     shotExportCopy: "शिपमेंट विवरण, खरीदार फ़ील्ड और पैकिंग लिस्ट विकल्प।",
-    shotOnedriveKicker: "07 / क्लाउड सिंक · v4.2.0 डेमो",
+    shotOnedriveKicker: "07 / क्लाउड सिंक · v4.2.1 डेमो",
     shotOnedriveTitle: "OneDrive AES-256 ऑटो-बैकअप",
     shotOnedriveCopy: "F10 सेटिंग्स में शेड्यूल, मैनुअल और ऐप बंद करते समय एन्क्रिप्टेड .arthbak बैकअप।",
-    shotGodownsKicker: "08 / मल्टी-गोदाम · v4.2.0 डेमो",
+    shotGodownsKicker: "08 / मल्टी-गोदाम · v4.2.1 डेमो",
     shotGodownsTitle: "वैकल्पिक 2-गोदाम स्टॉक",
     shotGodownsCopy: "मुख्य दुकान के साथ अधिकतम 2 वैकल्पिक गोदाम और F3 स्टॉक ट्रांसफर।",
-    shotCementPosKicker: "09 / सीमेंट POS · v4.2.0 डेमो",
-    shotCementPosTitle: "MT/बोरी UOM व ट्रांसपोर्ट बिलिंग",
+    shotCementPosKicker: "09 / थोक और डिस्पैच POS · v4.2.1 डेमो",
+    shotCementPosTitle: "थोक व डिस्पैच (MT/बोरी, वाहन व भाड़ा)",
     shotCementPosCopy: "1 MT = 20 बोरी रूपांतरण, गोदाम चयन, वाहन नंबर, डिलीवरी साइट व भाड़ा/हमाली।",
-    shotPrintKicker: "10 / प्रिंट इंजन · v4.2.0 डेमो",
+    shotPrintKicker: "10 / प्रिंट इंजन · v4.2.1 डेमो",
     shotPrintTitle: "अपग्रेडेड कैश मेमो प्रिंट",
     shotPrintCopy: "संपूर्ण टेबल बॉर्डर, रॉयल मोरपंख (#0F4C5C) रंग और साफ़ कंडीशनल फ़ुटर।",
-    screenDialogEyebrow: "असली सॉफ़्टवेयर UI · v4.2.0 बिल्ट-इन 7-Day Demo",
+    screenDialogEyebrow: "असली सॉफ़्टवेयर UI · v4.2.1 बिल्ट-इन 7-Day Demo",
     strip_label: "F1–F12 कीबोर्ड वर्कफ़्लो",
     strip_view_all: "सभी देखें →",
     feat_eyebrow: "फ्लैगशिप v{ver} सुविधाएँ",
@@ -348,7 +349,7 @@ const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.2.0",
+    badge: "NEW · v4.2.1",
     isNew: true,
     en: {
       title: "International Export & Carton Packing Suite",
@@ -478,7 +479,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "फ़ाइल के SHA-256 को इस पेज पर दिए digest से मिलाएँ। मेल का अर्थ केवल इतना है कि फ़ाइल उस digest से मेल खाती है; यह publisher की पहचान सत्यापित नहीं करता और न ही सुरक्षा की गारंटी देता है। यदि hash मेल न खाए, फ़ाइल न चलाएँ। मेल खाने पर भी तभी आगे बढ़ें जब आप स्रोत पर भरोसा करते हों; जारी रखने पर SmartScreen में More info → Run anyway चुनें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.2.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.2.1 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -486,16 +487,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर GST व एक्सपोर्ट PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.2.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.2.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.2.1 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.2.1 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.2.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.2.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.2.1 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.2.1 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.2.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.2.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.2.1 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from USB/cloud copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.2.1 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 
@@ -1122,7 +1123,7 @@ async function hydrateManifest() {
         }
       }
     } catch {
-      // Clean fallback to embedded v4.2.0 manifest
+      // Clean fallback to embedded v4.2.1 manifest
     }
   }
   applyManifest();

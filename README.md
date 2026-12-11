@@ -4,31 +4,31 @@
   <img src="./assets/brand-logo.png" alt="ArthERP Pro — Smart Billing, Smarter Growth" width="380" />
 </p>
 
-# ArthERP Pro `v4.2.0` — Smart Billing Smarter Growth
+# ArthERP Pro `v4.2.1` — Smart Billing Smarter Growth
 
 **ArthERP Pro** by **ArthERP Info Solutions** — *Smart Billing Smarter Growth*. An offline-first, high-speed retail POS, Indian GST compliance, international export & carton packing, double-entry accounting & Smart Soundbox ERP built for Indian general retail, supermarkets, hardware, apparel, leather & saddlery exporters, electricals & distributors.
 
-[![Version](https://img.shields.io/badge/Version-4.2.0-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-4.2.1-0EA5E9?style=for-the-badge)](./CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0B253A?style=for-the-badge)](./INSTALL_GUIDE.md)
-[![Installer](https://img.shields.io/badge/Installer-30.40%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe)
+[![Installer](https://img.shields.io/badge/Installer-30.40%20MB%20NSIS%20LZMA-0F766E?style=for-the-badge)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe)
 [![Database](https://img.shields.io/badge/Engine-SQLite%20WAL%20%7C%2050K%2B%20SKUs-14B8A6?style=for-the-badge)](#core-capabilities)
 [![Security](https://img.shields.io/badge/Crypto-Ed25519%20%7C%20AES--256-D97706?style=for-the-badge)](./SECURITY.md)
 
-[Download Setup (`v4.2.0`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
+[Download Setup (`v4.2.1`)](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe) · [Installation Guide](./INSTALL_GUIDE.md) · [Client Quick Start](./Client_QuickStart.md) · [Changelog](./CHANGELOG.md) · [Printable PDFs](./docs/pdf/) · [Release Portal](./docs/index.html)
 
 </div>
 
 ---
 
-## Latest Release (`v4.2.0` — 2026-12-11)
+## Latest Release (`v4.2.1` — 2026-12-11)
 
 | Artifact | Details |
 | :--- | :--- |
-| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) |
-| **Package Format** | Slim NSIS Solid LZMA (`30.40 MB` / `30,396,615` bytes) |
+| **Windows Installer** | [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe) |
+| **Package Format** | Slim NSIS Solid LZMA (`30.40 MB` / `30,398,849` bytes) |
 | **Minimum Upgrade From** | `v2.0.0` (automatic pre-migration AES-256 backup included) |
 | **Update Manifest** | [`version.json`](./version.json) (synced with [`releases/version.json`](./releases/version.json)) |
-| **SHA-256 Checksum** | `a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2` |
+| **SHA-256 Checksum** | `75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca` |
 | **Support policy** | v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported. |
 
 ### Verify Installer Integrity (Windows PowerShell)
@@ -36,7 +36,7 @@
 Before running the installer on your billing PC, verify the downloaded file hash matches the official release manifest:
 
 ```powershell
-(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2"
+(Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower() -eq "75622e24fa3b3881e4a0bccee3e27558046a1a143a0cce5324083c779e565dca"
 ```
 
 > Expected output: **`True`**. See [`SECURITY.md`](./SECURITY.md) for our cryptographic integrity and offline privacy guarantees.
@@ -55,7 +55,7 @@ Before running the installer on your billing PC, verify the downloaded file hash
 | **Flexible Printing & 2nd Display (`F8` / `F11`)** | 80mm/58mm Thermal receipts (TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta), A4 Classic/Modern & A5 Portrait Smart Adaptive laser templates (Color & pure B&W), plus dual-monitor customer-facing cart & QR display. |
 | **7-Day Interactive Demo Shop** | Explore ArthERP Pro safely via **Try Demo Shop** (`artherp_demo.db`) pre-loaded with 7 days of sample GST bills, inventory items, parties, purchases, expenses, and cheques — without touching your real books. |
 | **Offline-First Security & OneDrive Auto-Backup** | Zero mandatory cloud lock-in, hardware-bound **Ed25519** digital licensing, automated local **AES-256** encrypted backups (`*.arthbak`), and optional scheduled/exit **OneDrive Auto-Backup** (`<OneDrive>\ArthERP_Pro_Backups\`). |
-| **Cement & Multi-Godown Ready (`F2` / `F3` / `F7`)** | Built-in `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional `Vehicle No.`, `Delivery Site`, `Freight/Hamali` print fields, live POS Credit Limit warnings, and optional `Main + up to 2 Godowns` stock tracking. |
+| **Bulk / Wholesale & Dispatch (Multi-Godown Ready) (`F2` / `F3` / `F7`)** | Built-in `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional `Vehicle No.`, `Delivery Site`, `Freight/Hamali` print fields, live POS Credit Limit warnings, and optional `Main + up to 2 Godowns` stock tracking. |
 
 ---
 
@@ -102,7 +102,7 @@ For clean deployment and strict security separation, this public repository cont
 | **Installation & Setup Guide** | [`INSTALL_GUIDE.md`](./INSTALL_GUIDE.md) | [`ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf) | First-time Windows install, SHA-256 verify, upgrades & troubleshooting |
 | **Client Quick Start Handbook** | [`Client_QuickStart.md`](./Client_QuickStart.md) | [`ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) | Counter staff onboarding, Soundbox, 2nd display, licensing & backup recovery |
 | **1-Page POS Shortcuts Card** | — | [`ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf) | Printing & laminating right beside the retail counter monitor |
-| **Changelog & Release Notes** | [`CHANGELOG.md`](./CHANGELOG.md) | — | Full version history from `v2.4.0` through `v4.2.0` |
+| **Changelog & Release Notes** | [`CHANGELOG.md`](./CHANGELOG.md) | — | Full version history from `v2.4.0` through `v4.2.1` |
 | **Security & Privacy Policy** | [`SECURITY.md`](./SECURITY.md) | — | Ed25519 licensing, AES-256 backups, checksum verification & disclosure |
 | **Interactive Web Portal** | [`docs/index.html`](./docs/index.html) | — | Bilingual (English / हिंदी) download & documentation portal (GitHub Pages ready) |
 
@@ -110,7 +110,7 @@ For clean deployment and strict security separation, this public repository cont
 
 ## Peacock Feather Design System (Peacock Edition)
 
-ArthERP Pro v4.2.0 ships with 8 curated theme palettes led by the **Peacock Feather Signature Theme**:
+ArthERP Pro v4.2.1 ships with 8 curated theme palettes led by the **Peacock Feather Signature Theme**:
 
 - **Daytime Light Mode:** Crisp `#F4F7FA` canvas, `#0B253A` deep navy navigation shell, `#0F766E` peacock teal & `#0EA5E9` sapphire accents.
 - **Shift-Ready Dark Mode:** `#08121E` canvas, `#0F1E2E` elevated surface cards, and `#38BDF8` sapphire plume highlights engineered to reduce eye strain during long retail billing shifts.
