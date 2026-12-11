@@ -1,14 +1,16 @@
 {
   "version": "4.2.0",
   "release_date": "2026-12-11",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe",
   "sha256": "a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2",
   "size_bytes": 30396615,
-  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth. Includes the GI-17 export invoice and carton-wise packing-list engine, invoice-series controls, Peacock Feather interface refinements, and updater/security improvements.",
+  "notes": "ArthERP Pro v4.2.0 — Smart Billing Smarter Growth by ArthERP Info Solutions. Adds OneDrive Auto-Backup (AES-256 .arthbak), upgraded Benchmark Tax Invoice/Cash Memo prints, Cement Dealer MT<->50kg Bag dual-UOM, Transport/Delivery Site/Freight-Hamali fields, live POS Credit Limit alerts, optional 2-Godown stock, and the International Export & Carton Packing Suite. Made with ♥ for Indian Businesses. • © 2026 ArthERP Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.",
   "changelog": [
-    "v4.2.0: One-Time Locked Invoice Numbering Series (Domestic GST & Export) with strict 16-char GST Rule 46 validator",
-    "v4.2.0: GI-17 Leather & Saddlery Export Invoice + Carton Packing List (GI 1 - GI N) with Dual-Unit Qty (Pcs./Pair), SBI SWIFT, REX/GSP, LUT & CBM auto-totals",
-    "v4.2.0: Mobile-first Release Portal & Support Hub with WhatsApp OG preview and automated artherp-pro-releases sync bridge"
+    "v4.2.0: Automated AES-256 OneDrive Auto-Backup in Settings (F10) with scheduled, manual & app-exit sync to <OneDrive>\\ArthERP_Pro_Backups",
+    "v4.2.0: Upgraded Print & PDF Invoice/Cash Memo/Challan templates (continuous table borders, hidden empty UPI QR box, conditional Vehicle No., Delivery Site & Freight/Hamali rows)",
+    "v4.2.0: Cement Dealer & Optional 2-Godown Stock (1 MT = 20 Bags dual-UOM, live POS Credit Limit alert, Main + up to 2 Godowns with F3 transfer, F2/F7 selection)",
+    "v4.2.0: International Export Invoice & Carton-Wise Packing List engine with single-entry workflow, multi-PO grouping, UOM-wise totals (Pcs & Pair) & GSTR-1 Table 6A INR conversion",
+    "v4.2.0: Complete Peacock Feather Light/Dark WCAG 2.1 AA UI overhaul, One-Time Locked Invoice Numbering Series, and SHA-256 verified Check for Updates"
   ],
   "min_upgrade_version": "2.0.0"
 }

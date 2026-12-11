@@ -5,10 +5,10 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
-## [v4.2.0] — 2026-12-10
+## [v4.2.0] — 2026-12-11
 
-> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/2e6c95b8cfd1f5da3ef0c1eb63bd89a126d8e6ca/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.39 MB` (`30,387,347` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
-> **SHA-256:** `a94cef50bc35b7cfcf0ab14ec354cab54054180b0f0df2a0e19b9ad366d3cb2d`
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5bb394ae817ed7759b27a7a48554adbc5b457480/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.40 MB` (`30,396,615` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `a3f9535ae006fafb9800bf1e5cbb6c562d748328a220e208cf9ddb322f396fd2`
 > **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
 
 ### Added
