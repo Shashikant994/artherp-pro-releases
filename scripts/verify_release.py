@@ -60,7 +60,19 @@ FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
     re.compile(r"^(tools|artherp_core)/", re.IGNORECASE),
     re.compile(r"Publisher_Guide\.md$", re.IGNORECASE),
+    re.compile(r"^docs/.*(?:audit|security).*\.md$", re.IGNORECASE),
 ]
+
+
+def find_forbidden_repo_paths(filenames: list[str]) -> list[str]:
+    violations: list[str] = []
+    for filename in filenames:
+        normalized = filename.replace("\\", "/")
+        for pattern in FORBIDDEN_PATH_PATTERNS:
+            if pattern.search(normalized):
+                violations.append(filename)
+                break
+    return violations
 EXPECTED_PDFS = [
     "docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf",
     "docs/pdf/ArthERP_Pro_Client_QuickStart.pdf",
@@ -663,13 +675,10 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
             cwd=root,
             text=True,
         ).splitlines()
-        security_errors = 0
-        for filename in git_files:
-            for pattern in FORBIDDEN_PATH_PATTERNS:
-                if pattern.search(filename):
-                    errors.append(f"SECURITY GUARD VIOLATION — forbidden file in public repo: {filename}")
-                    security_errors += 1
-        if security_errors == 0:
+        violations = find_forbidden_repo_paths(git_files)
+        for filename in violations:
+            errors.append(f"SECURITY GUARD VIOLATION — forbidden file in public repo: {filename}")
+        if not violations:
             notes.append(f"Security guard scanned {len(git_files)} repository files (0 violations)")
     except (OSError, subprocess.CalledProcessError) as exc:
         errors.append(f"Could not run git file security scan: {exc}")

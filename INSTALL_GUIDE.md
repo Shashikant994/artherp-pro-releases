@@ -81,9 +81,9 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
    - **Bank Name, Account Number, IFSC**, and **UPI ID** (required for dynamic invoice & counter QR codes).
    - Click **Upload Logo** (Max `1.0 MB`, recommended `300 × 120 px`) and **Upload Signature** (Max `500 KB`, recommended `300 × 150 px`).
    - Click **Save Business Profile**.
-3. **Immediately Save Your Backup Recovery Key:**
+3. **Immediately Save Your AES-256 Recovery Key:**
    - Go to **Settings (`F10`) → Backups & Security**.
-   - Copy or write down your **32-character AES-256 Disaster Recovery Key** in a safe physical diary or secure email draft.
+   - Copy or write down your **32-character AES-256 Recovery Key** in a safe physical diary or secure email draft.
    - Automated daily backups are saved to `%LOCALAPPDATA%\ArthERP\backups\*.arthbak`.
 4. **Configure Your Printer (`F10` → Printers):**
    - Select your Thermal (`80mm` / `58mm`) or Laser (`A4` / `A5`) printer and print a calibration test page.
@@ -105,7 +105,7 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 ArthERP Pro `v4.2.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
 
 1. **Close ArthERP Pro completely** before running the new installer (check the system tray if minimized).
-2. *(Best Practice)* Ensure you have your **32-character Disaster Recovery Key** saved safely.
+2. *(Best Practice)* Ensure you have your **32-character AES-256 Recovery Key** saved safely.
 3. Run **`ArthERP_Pro_Setup.exe` (`v4.2.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
 4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting and the HSN/SAC FTS5 directory) and invalidates cached stylesheets automatically.
 
@@ -120,7 +120,7 @@ ArthERP Pro `v4.2.0` supports direct in-place upgrades from any version **`v2.0.
 | **Soundbox voice test is silent** | Check your counter speaker/Bluetooth volume in Windows. In `v4.2.0`, ArthERP Pro automatically falls back to offline **Windows SAPI** speech if online TTS is unavailable. Verify voice settings under `F10 → Smart Soundbox`. |
 | **Thermal receipt text wraps or clips** | Open `F10 → Printers`, match your exact paper width (`80mm` 48-column vs `58mm` 32-column), and print the calibration test ruler. |
 | **Logo or signature upload rejected** | Ensure Firm Logo is **`<= 1.0 MB`** (`300 × 120 px` ideal) and Authorised Signature is **`<= 500 KB`** (`300 × 150 px` ideal) in PNG/JPG format. |
-| **Moving to a new PC after hardware failure** | Install ArthERP Pro on the new PC, choose **Restore from Backup**, select your latest `*.arthbak` file, and enter your saved 32-character Recovery Key. Contact **ArthERP Info Solutions** on WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) for hardware license transfer if needed. |
+| **Moving to a new PC after hardware failure** | Install ArthERP Pro on the new PC, choose **Restore from Backup**, select your latest `*.arthbak` file, and enter your saved **32-character AES-256 Recovery Key**. Contact **ArthERP Info Solutions** on WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) for hardware license transfer if needed. |
 
 ---
 

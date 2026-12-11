@@ -59,21 +59,21 @@ ArthERP Pro uses offline-verifiable, hardware-bound **Ed25519** digital signatur
 
 ---
 
-## 4. Crucial: New-PC Backup Recovery Key
+## 4. Crucial: New-PC AES-256 Recovery Key
 
 > [!IMPORTANT]
-> **Write down your 32-character Backup Recovery Key immediately after installation!**
+> **Write down your 32-character AES-256 Recovery Key immediately after installation!**
 
 ArthERP Pro encrypts every automated daily backup using **AES-256** encryption so your trade secrets, GST records, and customer credit (Khata) list stay strictly protected.
 
 1. Go to **Settings (`F10`) → Backups & Security**.
-2. Locate your **Disaster Recovery Key** (a 32-character secure passkey).
-3. Click **"Copy Recovery Key"** and record it in a safe physical diary, laminated card, or secure personal email draft.
+2. Locate your **AES-256 Recovery Key** (a 32-character secure passkey).
+3. Click **"Copy Recovery Key"** and record your **AES-256 Recovery Key** in a safe physical diary, laminated card, or secure personal email draft.
 4. **Why this is critical:**
    - Automated daily backups are saved to `%LOCALAPPDATA%\ArthERP\backups\*.arthbak` (and automatically before any version upgrade).
    - Copy `*.arthbak` files periodically to a USB drive or cloud folder for off-site safety.
    - If your PC fails, is stolen, or Windows is reinstalled, install ArthERP Pro on the new PC and select **"Restore from Backup"**.
-   - Entering your saved Recovery Key restores **100% of your bills, Khata balances, accounting ledgers, and stock history in under 5 seconds**.
+   - Entering your saved **AES-256 Recovery Key** restores **100% of your bills, Khata balances, accounting ledgers, and stock history in under 5 seconds**.
 
 ---
 
