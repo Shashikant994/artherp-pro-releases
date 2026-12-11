@@ -18,6 +18,7 @@ from verify_release import (  # noqa: E402
     _validate_historical,
     _validate_portal_fallbacks,
     extract_js_fallback,
+    find_forbidden_repo_paths,
     format_decimal_mb,
     html_download_href,
     html_element_text,
@@ -192,6 +193,20 @@ class ReleaseIntegrityTests(unittest.TestCase):
         errors: list[str] = []
         self.assertFalse(_validate_historical(REPO_ROOT, tampered, errors))
         self.assertTrue(any("historical SHA-256" in error for error in errors))
+
+    def test_internal_audit_or_security_docs_in_docs_are_rejected(self) -> None:
+        violations = find_forbidden_repo_paths(
+            [
+                "docs/SOFTWARE_AUDIT_REPORT.md",
+                "docs/internal_security_notes.md",
+                "docs/index.html",
+                "SECURITY.md",
+            ]
+        )
+        self.assertEqual(
+            violations,
+            ["docs/SOFTWARE_AUDIT_REPORT.md", "docs/internal_security_notes.md"],
+        )
 
 
 if __name__ == "__main__":

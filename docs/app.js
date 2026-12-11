@@ -122,7 +122,7 @@ const I18N = {
     ver_ps_desc: "Run this command in PowerShell inside your Downloads folder. True means the file's SHA-256 matches the digest published on this page; it does not independently verify who published the file.",
     btn_security_doc: "Read SECURITY.md",
     rec_title: "Crucial: Save Your 32-Char AES-256 Recovery Key",
-    rec_body: "Automated daily backups are stored encrypted at %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak. Right after installing, open Settings (F10) → Backups & Security and write down your 32-character Disaster Recovery Key. If your PC fails, restore 100% of bills, Khata & stock on a new PC in under 5 seconds.",
+    rec_body: "Automated daily backups are stored encrypted at %LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak. Right after installing, open Settings (F10) → Backups & Security and write down your 32-character AES-256 Recovery Key. If your PC fails, restore 100% of bills, Khata & stock on a new PC in under 5 seconds.",
     rec_upgrade: "Upgrading an existing ArthERP installation? Close the app and run the v{ver} installer — zero data loss with automatic Pre-Migration Backup.",
     docs_eyebrow: "Print-Ready Manuals & Guides",
     docs_title: "Branded PDF Handbooks & Official Documentation",
@@ -130,7 +130,7 @@ const I18N = {
     pdf1_title: "POS Counter Shortcuts Card",
     pdf1_desc: "Print and laminate beside your billing monitor. Includes all F1–F12 keys, POS checkout tips, Smart Soundbox flow & backup reminder.",
     pdf2_title: "Client Quick Start Handbook",
-    pdf2_desc: "Complete counter handbook covering 1-click setup, Export Suite, Brand Assets, F1–F12 shortcuts, Ed25519 licensing, AES-256 recovery key & printers.",
+    pdf2_desc: "Complete counter handbook covering 1-click setup, Export Suite, Brand Assets, F1–F12 shortcuts, Ed25519 licensing, AES-256 Recovery Key & printers.",
     pdf3_title: "Installation & Troubleshooting Guide",
     pdf3_desc: "System requirements, SHA-256 PowerShell verification, SmartScreen steps, Try Demo Shop, safe upgrades & Windows troubleshooting paths.",
     btn_open_pdf: "Open / Download PDF",
@@ -463,7 +463,7 @@ const RELEASE_PILLARS = {
   en: [
     { kicker: "EXPORT & TRADE", title: "End-to-End Export Docs", body: "Generate color and B&W Commercial Invoices, Airway Bills & Carton Packing Lists with IEC/LUT/AD Code readiness bar." },
     { kicker: "ARCHITECTURE", title: "Modular Layered Core", body: "Zero-SQL UI separation across core, database, services & ui layers backed by offline SQLite WAL transactions." },
-    { kicker: "SECURITY & TRUST", title: "AES-256 & Ed25519", body: "Encrypted daily .arthbak snapshots, 5-second new-PC restore with 32-char recovery key, and hardware-bound offline licensing." }
+    { kicker: "SECURITY & TRUST", title: "AES-256 & Ed25519", body: "Encrypted daily .arthbak snapshots, 5-second new-PC restore with 32-char AES-256 Recovery Key, and hardware-bound offline licensing." }
   ],
   hi: [
     { kicker: "एक्सपोर्ट और ट्रेड", title: "कम्प्लीट एक्सपोर्ट डॉक्स", body: "IEC/LUT/AD कोड रेडीनेस बार के साथ कलर व B&W कमर्शियल इनवॉइस, एयरवे बिल और कार्टन पैकिंग लिस्ट बनाएँ।" },
