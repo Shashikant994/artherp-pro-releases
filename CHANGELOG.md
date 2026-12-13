@@ -5,6 +5,19 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.2.2] — 2026-12-13
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/89dc12d59a12ce9f5919d07d07a231057177fc56/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.83 MB` (`30,827,012` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `af9a109a6f470991764f60c34a4ce4166034872eb7c2d75f0cdf4985d3a16396`
+> **Support policy:** v4.2.x actively supported and recommended; v4.1.x previous supported release; v4.0.x and earlier legacy / unsupported.
+
+### Fixed & Improved
+- **Idempotent Legacy Schema Upgrades & Case Normalization:** Safely upgrades legacy SQLite databases idempotently on first launch and automatically normalizes entered GSTIN values to uppercase.
+- **Single-Instance Desktop Guard (`QtNetwork`):** Prevents duplicate concurrent desktop instances (`SingleInstanceGuard` via `QLocalServer`/`QLocalSocket`) and ensures `Qt6Network.dll` is preserved in the frozen PyInstaller Windows bundle.
+- **Purchase Bills & Windows Build Reliability:** Enforces accurate view-only purchase bill labels and updates `build_windows_release.ps1` + GitHub Actions packaging to target Python `3.12` cleanly.
+
+---
+
 ## [v4.2.1] — 2026-12-11
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a1892b4b20583063eec9f149ffe7933e737964e1/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.40 MB` (`30,398,849` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
