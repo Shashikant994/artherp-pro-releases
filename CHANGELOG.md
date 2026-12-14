@@ -5,6 +5,18 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.3.0] — 2026-12-13
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/0bb8633cf4686f4dd19da9d7f124e84d50c4bd10/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.74 MB` (`30,738,574` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `0c53233afae486c5b87bb9e4c538b2e704725d67aa09ae7bfd161af8ea913e12`
+> **Support policy:** v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.
+
+### Changed & Improved
+- **Streamlined Indian GST & Business ERP:** Focused `F1`–`F12` navigation, splash/login branding (`Offline-First Indian GST & Business ERP`), Tax Invoice / Cash Memo / Challan prints, and GSTR-1 (`B2B`, `B2C`, `CDNR`, `HSN`), GSTR-3B & GSTR-2B workflows.
+- **Full Legacy SQLite Backward Compatibility:** Preserves all existing SQLite database tables and columns cleanly so prior client `.db` files open and migrate without errors.
+
+---
+
 ## [v4.2.2] — 2026-12-13
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/89dc12d59a12ce9f5919d07d07a231057177fc56/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.83 MB` (`30,827,012` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
@@ -41,13 +53,12 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 - **OneDrive Auto-Backup (`F10 → AES-256 Backup & Security`):** Auto-detects `%OneDriveCommercial%` / `%OneDrive%` / `%USERPROFILE%\OneDrive`, writes AES-256 `.arthbak` snapshots into `<OneDrive>\ArthERP_Pro_Backups\`, supports configurable interval / app-exit / manual backup, and reports clear status.
 - **Bulk / Wholesale & Dispatch & Optional 2-Godown Support (`Schema v6`):** Adds `MT ↔ 50kg Bag` (`1 MT = 20 Bags`) dual-UOM stock conversion, optional domestic `Vehicle No.`, `Delivery Site Address`, and `Freight / Hamali` fields on `F2` POS & prints, live `check_credit_limit` POS checkout warning, and optional `F10` multi-godown tracking (`Main / Shop` + up to 2 configurable Godowns) with `F3` stock transfer and `F2`/`F7` selection.
 - **Benchmark Print & PDF Layout Upgrade:** Hides empty UPI QR box (`Set in F10`) and `-` bank placeholders across all print formats, enforces continuous vertical column borders through filler rows to `Sub Total`, prevents column/amount wrapping, and applies Royal Morpankh (`#0F4C5C`) print hierarchy with crisp `धन्यवाद! पुनः पधारें!` footer.
-- **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) and Export (`MBA/EX/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
-- **Leather & Saddlery Export Invoice + Carton Packing List (`GI-17`):** Single-entry workflow with auto-CBM calculation, multi-PO grouping, dual-unit totals (`Pcs` & `Pair`), live carton reconciliation, and GSTR-1 Table 6A INR conversion.
+- **One-Time Locked Invoice Numbering Series (`F10 → Invoice Numbering Series`):** Configurable Domestic (`MBA/26-27/001`) invoice series with strict 16-character GST Rule 46 validation and permanent audit lock once saved.
 - **Unified 3-Zone Responsive Modal Architecture (`ResponsiveModalDialog`):** Pinned header bar, scrollable form body (`16px` padding, `12px` spacing), and sticky `Cancel`/`Save` footer (`<= 560px` laptop-safe height for `1280×720` & `1366×768`).
 - **Custom 4/6/8-Digit HSN Entry & Keyboard Ergonomics:** Direct custom HSN code acceptance in `HsnPickerDialog` and disabled secondary `autoDefault` so `Enter` always saves cleanly.
 
 ### Changed
-- **Enterprise UI/UX Redesign (`Peacock Feather Light` & `Dark`):** Enforced `34px` minimum height on form controls and primary buttons, `8px` card/control border-radius, crisp `1px` borders (`#CBD5E1` Light / `#334155` Dark), clear Peacock Teal focus rings (`#0F766E` / `#14B8A6`), and zero clipped toolbars across `F1`–`F10` & `Ctrl+E`.
+- **Enterprise UI/UX Redesign (`Peacock Feather Light` & `Dark`):** Enforced `34px` minimum height on form controls and primary buttons, `8px` card/control border-radius, crisp `1px` borders (`#CBD5E1` Light / `#334155` Dark), clear Peacock Teal focus rings (`#0F766E` / `#14B8A6`), and zero clipped toolbars across `F1`–`F10`.
 - **Single Source of Truth (`v4.2.0`):** Synchronized `v4.2.0` across `version.json`, NSIS installer metadata, Login dialog, window title bar, and footer.
 
 ---

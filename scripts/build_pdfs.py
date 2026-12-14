@@ -923,7 +923,7 @@ def build_install_guide(meta: dict, styles: dict):
                         ],
                         [
                             "<b>Soundbox voice silent</b>",
-                            "Check Windows output volume. v4.2.2 includes automatic offline <b>Windows SAPI</b> fallback — test in <b>F10 → Smart Soundbox</b>.",
+                            f"Check Windows output volume. v{meta['version']} includes automatic offline <b>Windows SAPI</b> fallback — test in <b>F10 → Smart Soundbox</b>.",
                         ],
                         [
                             "<b>Thermal receipt clips / wraps</b>",
