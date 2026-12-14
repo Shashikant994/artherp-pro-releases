@@ -52,9 +52,9 @@ HISTORICAL_RELEASES = {
     },
 }
 SUPPORT_POLICY = (
-    "v4.2.x actively supported and recommended; "
-    "v4.1.x previous supported release; "
-    "v4.0.x and earlier legacy / unsupported."
+    "v4.3.x actively supported and recommended; "
+    "v4.2.x previous supported release; "
+    "v4.1.x and earlier legacy / unsupported."
 )
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
@@ -389,12 +389,12 @@ def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object],
     if security is not None:
         if digest not in security:
             errors.append("SECURITY.md does not contain the current release SHA-256")
-        if "`v4.2.x` | Actively supported and recommended" not in security:
-            errors.append("SECURITY.md must mark v4.2.x actively supported and recommended")
-        if "`v4.1.x` | Previous supported release" not in security:
-            errors.append("SECURITY.md must mark v4.1.x as the previous supported release")
-        if "`v4.0.x` and earlier | Legacy / unsupported" not in security:
-            errors.append("SECURITY.md must mark v4.0.x and earlier legacy/unsupported")
+        if "`v4.3.x` | Actively supported and recommended" not in security:
+            errors.append("SECURITY.md must mark v4.3.x actively supported and recommended")
+        if "`v4.2.x` | Previous supported release" not in security:
+            errors.append("SECURITY.md must mark v4.2.x as the previous supported release")
+        if "`v4.1.x` and earlier | Legacy / unsupported" not in security:
+            errors.append("SECURITY.md must mark v4.1.x and earlier legacy/unsupported")
 
     quick_start = _read_text(root, "Client_QuickStart.md", errors)
     if quick_start is not None:
