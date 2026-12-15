@@ -1,6 +1,6 @@
 # Security & Integrity Policy — ArthERP Pro
 
-**ArthERP Info Solutions • Smart Billing Smarter Growth**
+**Arth Info Solutions • Smart Billing Smarter Growth**
 
 ArthERP Pro is engineered from the ground up as an **offline-first, cryptographically verified** retail ERP. This document outlines how we protect your business data, how to verify every official release, and how to report security concerns.
 
@@ -13,7 +13,7 @@ Every official ArthERP Pro Windows installer published in this repository is acc
 ### Verify Before Installing (Windows PowerShell)
 
 ```powershell
-$expected = "0c53233afae486c5b87bb9e4c538b2e704725d67aa09ae7bfd161af8ea913e12"
+$expected = "9fc409172786590c93c9cb8ad1426291956a75b9b19004f805f3bd51c465e151"
 $actual   = (Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower()
 if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.3.0 Installer" -ForegroundColor Green } `
 else { Write-Host "WARNING: Checksum mismatch! Do NOT run this file." -ForegroundColor Red }
@@ -60,4 +60,4 @@ If you discover a checksum discrepancy, suspicious mirror, or potential security
 
 ---
 
-*Made with ❤️ for Indian Businesses. • © 2026 ArthERP Info Solutions*
+*Made with ❤️ for Indian Businesses. • © 2026 Arth Info Solutions*

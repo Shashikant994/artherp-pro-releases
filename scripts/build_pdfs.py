@@ -39,7 +39,7 @@ LOGO_PATH = REPO_ROOT / "assets" / "brand-logo.png"
 OUT_DIR = REPO_ROOT / "docs" / "pdf"
 
 # Official Brand & Support Constants
-PUBLISHER = "ArthERP Info Solutions"
+PUBLISHER = "Arth Info Solutions"
 TAGLINE = "Smart Billing Smarter Growth"
 WHATSAPP_DISPLAY = "+91-9839700750"
 WHATSAPP_URL = "https://wa.me/919839700750"
