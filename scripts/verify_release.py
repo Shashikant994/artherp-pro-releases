@@ -453,6 +453,16 @@ def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: 
                 errors.append(f"Release portal contains stale v4.2.0 fallback data: {stale_marker}")
         if not re.search(r"function\s+formatMB\s*\(bytes\)\s*\{\s*return\s+`\$\{\(bytes\s*/\s*1_000_000\)\.toFixed\(2\)\}\s+MB`;", js_text):
             errors.append("docs/app.js must display decimal MB using the same convention as release documents")
+        if '<meta http-equiv="Content-Security-Policy"' not in html_text:
+            errors.append("docs/index.html is missing a Content-Security-Policy meta tag")
+        if re.search(r"\bonerror\s*=", html_text, re.IGNORECASE):
+            errors.append("docs/index.html must not contain inline onerror= handlers")
+        if "isSafeReleaseUrl" not in js_text or "ALLOWED_RELEASE_URL_RE" not in js_text:
+            errors.append("docs/app.js must validate manifest download_url via isSafeReleaseUrl")
+        if "ArthERP Info Solutions" in html_text or "ArthERP Info Solutions" in js_text:
+            errors.append("Release portal contains non-canonical branding: ArthERP Info Solutions")
+        if "Arth Info Solutions" not in html_text or "Arth Info Solutions" not in js_text:
+            errors.append("Release portal must state canonical publisher branding: Arth Info Solutions")
     except (ValueError, json.JSONDecodeError) as exc:
         errors.append(f"Could not validate portal fallback metadata: {exc}")
     return len(errors) == before
@@ -655,11 +665,25 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
     else:
         errors.append("Current download URL is not pinned to a version release or full commit SHA")
 
-    # Preserve cross-document shortcut taxonomy and branded PDF checks.
+    # Preserve cross-document shortcut taxonomy, canonical branding, and branded PDF checks.
     for relative in ["README.md", "Client_QuickStart.md", "docs/app.js"]:
         text = _read_text(root, relative, errors)
         if text is not None and ("Executive Overview" not in text or "Billing & POS Counter" not in text):
             errors.append(f"Shortcut taxonomy drift detected in {relative}")
+    for relative in [
+        "README.md",
+        "INSTALL_GUIDE.md",
+        "Client_QuickStart.md",
+        "SECURITY.md",
+        ".github/ISSUE_TEMPLATE/support_request.md",
+        "version.json",
+    ]:
+        text = _read_text(root, relative, errors)
+        if text is not None:
+            if "ArthERP Info Solutions" in text:
+                errors.append(f"Non-canonical branding 'ArthERP Info Solutions' found in {relative}")
+            if "Arth Info Solutions" not in text:
+                errors.append(f"Canonical branding 'Arth Info Solutions' missing from {relative}")
     for relative in EXPECTED_PDFS:
         path = root / relative
         if not path.is_file():

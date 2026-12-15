@@ -30,9 +30,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/"
-    "0bb8633cf4686f4dd19da9d7f124e84d50c4bd10/releases/ArthERP_Pro_Setup.exe"
+    "a0bb4fba4ae040c307dc20ff520fd4ded7e72022/releases/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "0c53233afae486c5b87bb9e4c538b2e704725d67aa09ae7bfd161af8ea913e12"
+CURRENT_SHA = "9fc409172786590c93c9cb8ad1426291956a75b9b19004f805f3bd51c465e151"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -173,7 +173,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
         def mutate(text: str) -> str:
-            text = text.replace("30,738,574 B", "30,738,573 B", 1)
+            text = text.replace("30,729,865 B", "30,729,864 B", 1)
             return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
 
         errors = self._portal_errors(html_mutation=mutate)
@@ -207,6 +207,26 @@ class ReleaseIntegrityTests(unittest.TestCase):
             violations,
             ["docs/SOFTWARE_AUDIT_REPORT.md", "docs/internal_security_notes.md"],
         )
+
+    def test_portal_security_and_branding_guards(self) -> None:
+        no_csp_errors = self._portal_errors(
+            html_mutation=lambda text: text.replace(
+                '<meta http-equiv="Content-Security-Policy"',
+                '<meta name="removed-csp"',
+                1,
+            )
+        )
+        self.assertTrue(any("Content-Security-Policy" in e for e in no_csp_errors), no_csp_errors)
+
+        inline_err = self._portal_errors(
+            html_mutation=lambda text: text.replace("<img ", '<img onerror="alert(1)" ', 1)
+        )
+        self.assertTrue(any("onerror=" in e for e in inline_err), inline_err)
+
+        bad_brand = self._portal_errors(
+            js_mutation=lambda text: text.replace("Arth Info Solutions", "ArthERP Info Solutions", 1)
+        )
+        self.assertTrue(any("non-canonical branding" in e for e in bad_brand), bad_brand)
 
 
 if __name__ == "__main__":
