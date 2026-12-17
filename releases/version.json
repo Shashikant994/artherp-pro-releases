@@ -1,15 +1,15 @@
 {
   "version": "4.3.1",
   "release_date": "2026-12-16",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/raw/main/releases/ArthERP_Pro_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe",
   "sha256": "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188",
   "size_bytes": 30758745,
-  "notes": "ArthERP Pro v4.3.1 — Smart Billing Smarter Growth. Offline-First Indian GST & Business ERP with unified A5 print borders (continuous BILLED TO divider, aligned HSN/SAC frame, and left/right corner footer layout), Automated AES-256 OneDrive Auto-Backup, Bulk & Dispatch dual-UOM (MT <-> Bag), optional 2-Godown stock, POS credit alerts, and full backward compatibility for existing databases. Supported upgrade lines: v4.3.x, v4.2.x, and v4.1.x.",
+  "notes": "ArthERP Pro v4.3.1 — Smart Billing Smarter Growth by Arth Info Solutions. Offline-First Indian GST & Business ERP with unified A5 print borders (continuous BILLED TO divider, aligned HSN/SAC frame, and left/right corner footer layout), Automated AES-256 OneDrive Auto-Backup, Bulk & Dispatch (MT <-> 50kg Bag dual-UOM, Vehicle No., Delivery Site, Freight/Hamali), optional 2-Godown stock, POS credit alerts, and full SQLite backward compatibility. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.",
   "changelog": [
-    "v4.3.1: A5 print template precision pass — fixed missing BILLED TO middle vertical divider in PDF output, aligned HSN/SAC table outer frame with items-grid, and split bottom footer notice left/right (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
-    "v4.3.0: Focused Indian GST & Business ERP — removed Export Docs studio, Export POS types/fields, F10 Export compliance inputs, GSTR-1 Table 6A UI/exports, and Export print templates while preserving full SQLite backward compatibility for existing databases.",
-    "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12/Qt6Network packaging fix.",
-    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk & Dispatch (MT <-> Bag, Vehicle, Freight/Hamali) labels",
+    "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
+    "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
+    "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix.",
+    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns).",
     "v4.2.0: Automated AES-256 OneDrive Auto-Backup, Optional 2-Godown Stock, POS Credit Limit Alerts, and Peacock Feather Light/Dark UI"
   ],
   "min_upgrade_version": "2.0.0"

@@ -5,6 +5,18 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.3.1] — 2026-12-16
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.76 MB` (`30,758,745` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188`
+> **Support policy:** v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.
+
+### Fixed & Improved
+- **A5 Print & PDF Precision Pass:** Fixed missing `BILLED TO` middle vertical divider in PDF output across Tax Invoice, Cash Memo, Estimate, Credit/Debit Note, and Purchase Bill templates, aligned the `HSN/SAC` summary outer frame cleanly with `items-grid`, and split the bottom A5 footer corners (`धन्यवाद! पुनः पधारें!` left, `This is a Computer-Generated Invoice` / `Purchase Record` right).
+- **Portal & Release Sync Guard:** Updated `release-windows.yml` to sync only release manifest files (`version.json`) without overwriting hardened portal HTML/CSS/JS assets.
+
+---
+
 ## [v4.3.0] — 2026-12-14
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/a0bb4fba4ae040c307dc20ff520fd4ded7e72022/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.73 MB` (`30,729,865` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
