@@ -186,10 +186,24 @@ body {
 .hero-first-use-link { color: #e2c28e; }
 .hero-metrics { gap: 12px; margin-top: 34px; }
 .hero-metrics > * {
-  border: 1px solid rgba(223,237,226,.16);
+  min-width: 0;
+  border: 1px solid rgba(223,237,226,.22);
   border-radius: 11px;
-  background: rgba(255,255,255,.055);
+  background: rgba(255,255,255,.075);
   padding: 12px 14px;
+}
+/* The base stylesheet uses dark-paper tokens; hero cards need explicit light text
+   because they sit on the dark forest hero background. */
+.hero-metrics .metric-val {
+  color: #fffdf6;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.hero-metrics .metric-lbl {
+  color: #c7d8cd;
+  font-size: 10.5px;
+  line-height: 1.45;
 }
 .hero-visual { filter: drop-shadow(0 24px 36px rgba(0,0,0,.16)); }
 .manifest-card {
