@@ -421,3 +421,78 @@ html[data-theme="dark"] textarea,
 html[data-theme="dark"] button {
   color-scheme: dark;
 }
+
+/* Release manifest: the refreshed light card must override the legacy dark-card
+   typography, otherwise the values render white-on-ivory and appear missing. */
+.manifest-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  color: #21382d;
+  background: #fdfdf8;
+  border: 1px solid #d8e1d8;
+  border-radius: 17px;
+}
+.manifest-card .manifest-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.manifest-card .manifest-title { color: #213c2f; }
+.manifest-card .live-badge { flex: 0 0 auto; color: #17634b; background: #e2f1e7; }
+.manifest-card .manifest-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.manifest-card .m-cell {
+  min-width: 0;
+  padding: 10px;
+  background: #f1f5ef;
+  border: 1px solid #dce6dc;
+  border-radius: 9px;
+}
+.manifest-card .m-cell span { color: #53685b; font-size: 10px; line-height: 1.4; }
+.manifest-card .m-cell strong {
+  color: #183b2c;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.manifest-card .hash-box {
+  margin: 12px 0;
+  padding: 12px;
+  background: #edf3ed;
+  border: 1px solid #d5e1d6;
+  border-radius: 9px;
+}
+.manifest-card .hash-label { color: #53685b; }
+.manifest-card .hash-verified { color: #805b25; }
+.manifest-card .hash-code { color: #183b2c; font-size: 11px; overflow-wrap: anywhere; word-break: break-word; }
+.manifest-card .manifest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.manifest-card .manifest-actions .btn { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+.manifest-card .manifest-actions .btn-ghost-dark {
+  color: #254737;
+  background: #edf3ed;
+  border: 1px solid #cbd9ce;
+}
+.manifest-card .manifest-actions .btn-ghost-dark:hover { color: #123c2b; background: #e1ece3; }
+.manifest-card #copy-sha-btn { color: #fff; background: #176448; border-color: #176448; }
+
+html[data-theme="dark"] .manifest-card {
+  color: #e2ece1;
+  background: #17291f;
+  border-color: #314638;
+}
+html[data-theme="dark"] .manifest-card .manifest-title { color: #e7f0e5; }
+html[data-theme="dark"] .manifest-card .live-badge { color: #a8e2bf; background: #244b36; }
+html[data-theme="dark"] .manifest-card .m-cell { background: #203629; border-color: #36513f; }
+html[data-theme="dark"] .manifest-card .m-cell span,
+html[data-theme="dark"] .manifest-card .hash-label { color: #b8cdbd; }
+html[data-theme="dark"] .manifest-card .m-cell strong,
+html[data-theme="dark"] .manifest-card .hash-code { color: #edf5eb; }
+html[data-theme="dark"] .manifest-card .hash-box { background: #102219; border-color: #36513f; }
+html[data-theme="dark"] .manifest-card .hash-verified { color: #e0bd83; }
+html[data-theme="dark"] .manifest-card .manifest-actions .btn-ghost-dark { color: #e1eee3; background: #203629; border-color: #45604d; }
+html[data-theme="dark"] .manifest-card .manifest-actions .btn-ghost-dark:hover { background: #294635; }
+html[data-theme="dark"] .manifest-card #copy-sha-btn { color: #fff; background: #176448; border-color: #287b5b; }
+
+@media (max-width: 640px) {
+  .manifest-card { padding: 15px; }
+  .manifest-card .manifest-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .manifest-card .manifest-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .manifest-card .manifest-actions .btn { width: 100%; min-width: 0; padding-inline: 8px; font-size: 11px; white-space: normal; }
+}
