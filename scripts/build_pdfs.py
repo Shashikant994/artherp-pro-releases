@@ -564,11 +564,11 @@ def build_shortcuts_card(meta: dict, styles: dict):
             ),
         ],
         [
-            Paragraph("2. Smart Soundbox &amp; 0% UPI", styles["strip_title"]),
+            Paragraph("2. Smart Soundbox &amp; Dynamic UPI QR", styles["strip_title"]),
             Paragraph(
-                "• Choose <b>UPI</b> in POS (F2) for dynamic QR.<br/>"
+                "• Choose <b>UPI</b> in POS (F2) for dynamic NPCI QR.<br/>"
                 "• Customer sees live cart &amp; QR on <b>F11</b> screen.<br/>"
-                "• Green <b>PAID VIA ARTHPAY</b> + Hindi/English voice.<br/>"
+                "• Neural Hindi/English voice payment confirmation.<br/>"
                 "• Auto Windows SAPI offline voice fallback.",
                 styles["strip_body"],
             ),
@@ -664,7 +664,8 @@ def build_client_quickstart(meta: dict, styles: dict):
         Spacer(1, 5 * mm),
         Paragraph(
             f"Welcome to <b>ArthERP Pro</b> by <b>{PUBLISHER}</b> — the modern, reliable, offline-first ERP designed specifically "
-            "for Indian retail shops, supermarkets, pharmacies, hardware stores, apparel outlets, and distributors.",
+            "for Indian retail shops, supermarkets, hardware stores, apparel outlets, books, and wholesale distributors "
+            "— paired with <b>Arth License Issuer</b> for Ed25519 licensing and AMC upgrades.",
             styles["body"],
         ),
     ]
@@ -675,7 +676,7 @@ def build_client_quickstart(meta: dict, styles: dict):
     for item in [
         f"• Double-click <b>ArthERP_Pro_Setup.exe</b> ({meta['size_mb']} slim NSIS Solid LZMA installer). If Windows SmartScreen prompts, click <b>More info → Run anyway</b>.",
         "• Follow the setup wizard and click <b>Install</b>. Files install cleanly to <b>%LOCALAPPDATA%\\Programs\\ArthERP_Pro</b> with a Desktop shortcut.",
-        "• <b>Zero Server Setup:</b> The embedded SQLite WAL database (50,000+ SKUs) and local ArthPay UPI gateway daemon (<b>127.0.0.1:8088</b>) start automatically.",
+        "• <b>Zero Server Setup:</b> The embedded SQLite WAL database (50,000+ SKUs) and dynamic NPCI UPI QR generator start automatically — no external server required.",
         "• <b>Safe Staff Practice:</b> Click <b>Try Demo Shop</b> on the Peacock Feather Split Login screen to test 7 days of sample GST bills, inventory, parties & cheques without touching live books.",
     ]:
         story.append(Paragraph(item, styles["bullet"]))
@@ -707,7 +708,7 @@ def build_client_quickstart(meta: dict, styles: dict):
     for item in [
         "• Launch ArthERP Pro, press <b>F10</b> (Settings & Integrations), and open the <b>Licensing & Updates</b> tab.",
         f"• Click <b>Copy Machine ID</b> (example: <b>MCH-9F8A-77C1-4D2B</b>) and send it to <b>{PUBLISHER}</b> via WhatsApp (<b>{WHATSAPP_DISPLAY}</b>) or Email (<b>{SUPPORT_EMAIL}</b>).",
-        "• Activate using either your <b>License PIN</b> (e.g., ARTH-ABCD-1234-EF56-7890) via <b>Activate via PIN</b>, or load your <b>.lic</b> file via <b>Load License File (.lic)</b>.",
+        "• Activate using either your <b>License PIN</b> (e.g., ARTH-ABCD-1234-EF56-7890) via <b>Activate via PIN</b>, or load your <b>.lic</b> file issued via <b>Arth License Issuer</b> (AMC &amp; hardware transfers supported).",
         "• Multi-counter networked LAN environments are configured under Enterprise LAN licenses.",
     ]:
         story.append(Paragraph(item, styles["bullet"]))
@@ -738,11 +739,11 @@ def build_client_quickstart(meta: dict, styles: dict):
 
     # Section 5: Smart Soundbox & 0% UPI
     story.append(Spacer(1, 3 * mm))
-    story.append(section_heading("05", "Smart Soundbox Voice Announcements & 0% UPI", styles, usable_w))
+    story.append(section_heading("05", "Smart Soundbox Voice Announcements & Dynamic UPI QR", styles, usable_w))
     story.append(Spacer(1, 2 * mm))
     for item in [
-        "• In <b>POS Billing (F2)</b>, select <b>UPI</b> to show a dynamic exact-amount payment QR code on your counter and <b>F11</b> customer display.",
-        "• On payment receipt, ArthERP Pro highlights green <b>PAID VIA ARTHPAY</b> and announces aloud: <i>\"₹520 ArthPay par prapt hue\"</i> (Hindi) or <i>\"Payment of Rupees 520 received on ArthPay\"</i> (English).",
+        "• In <b>POS Billing (F2)</b>, select <b>UPI</b> to show a dynamic exact-amount NPCI QR code on your counter invoice and <b>F11</b> customer display.",
+        "• On checkout, ArthERP Pro announces payment confirmation aloud in crisp Hindi or English neural speech (<i>\"₹520 prapt hue — Dhanyavaad!\"</i>).",
         "• Receipt prints silently and cash drawer opens automatically — zero mouse clicks required.",
         "• Customize Hindi/English language, volume, speed, offline <b>Windows SAPI</b> fallback, and personalized shop greeting in <b>F10 → Smart Soundbox</b>.",
     ]:
@@ -958,7 +959,7 @@ def build_install_guide(meta: dict, styles: dict):
                         ["<b>Program Install Folder</b>", "%LOCALAPPDATA%\\Programs\\ArthERP_Pro"],
                         ["<b>Encrypted Daily Backups</b>", "%LOCALAPPDATA%\\ArthERP\\backups\\*.arthbak (AES-256)"],
                         ["<b>Demo Sandbox Database</b>", "artherp_demo.db (isolated 7-day sample retail dataset)"],
-                        ["<b>Local ArthPay UPI Daemon</b>", "http://127.0.0.1:8088 (loopback-only local counter service)"],
+                        ["<b>Dynamic UPI QR Engine</b>", "Built-in offline NPCI upi://pay QR generator (invoices & F11 display)"],
                         ["<b>Official Release Portal</b>", "https://github.com/Shashikant994/artherp-pro-releases"],
                     ],
                     [48 * mm, usable_w - 48 * mm],

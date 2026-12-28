@@ -29,10 +29,10 @@ from verify_release import (  # noqa: E402
 )
 
 CURRENT_URL = (
-    "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/"
-    "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
+    "https://github.com/Shashikant994/artherp-pro-releases/releases/download/"
+    "v4.4.0/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188"
+CURRENT_SHA = "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -44,7 +44,12 @@ class ReleaseIntegrityTests(unittest.TestCase):
         self.assertTrue(any("HTML and JavaScript fallbacks" in note for note in notes))
 
     def test_commit_pinned_url_is_accepted(self) -> None:
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.2.1"))
+        pinned = (
+            f"https://raw.githubusercontent.com/{REPOSITORY}/"
+            "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
+        )
+        self.assertTrue(is_version_pinned_url(pinned, "4.3.1"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.4.0"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(
@@ -173,7 +178,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
         def mutate(text: str) -> str:
-            text = text.replace("30,758,745 B", "30,758,744 B", 1)
+            text = text.replace("29,250,842 B", "29,250,841 B", 1)
             return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
 
         errors = self._portal_errors(html_mutation=mutate)

@@ -5,6 +5,20 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.4.0] — 2026-12-28
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe) · **Size:** `29.25 MB` (`29,250,842` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2`
+> **Support policy:** v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.
+
+### Added & Improved
+- **POS & Print Redesign:** Mode-first discount/scheme controls (`[% / ₹]` before value), linear counter keyboard flow, redesigned A4/A5/thermal invoices & CA-grade 2-tier P&L reports with Bank Details and dynamic NPCI UPI QR.
+- **Statutory & Report Fidelity:** Restored `CIN`/`FSSAI`/`Udyam`, flat discount, informational scheme value, and thermal GST/cess display; preserved caller-supplied Trial Balance & Balance Sheet totals and status.
+- **Reliability & Cleanup:** Additive SQLite migrations `v007`–`v008`, legacy embedded gateway removal, fixed dangling `SettingsView` startup crash, and raised custom scheme dialog buttons to `34px`.
+- **Documentation & Portal Sync:** Removed retired `127.0.0.1:8088` gateway references, repositioned as the **ArthERP Pro + Arth License Issuer** (AMC) suite, and pinned installer downloads to GitHub Release assets.
+
+---
+
 ## [v4.3.1] — 2026-12-16
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe) · **Size:** `30.76 MB` (`30,758,745` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`

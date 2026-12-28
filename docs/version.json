@@ -1,11 +1,12 @@
 {
-  "version": "4.3.1",
-  "release_date": "2026-12-16",
-  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188",
-  "size_bytes": 30758745,
-  "notes": "ArthERP Pro v4.3.1 — Smart Billing Smarter Growth by Arth Info Solutions. Offline-First Indian GST & Business ERP with unified A5 print borders (continuous BILLED TO divider, aligned HSN/SAC frame, and left/right corner footer layout), Automated AES-256 OneDrive Auto-Backup, Bulk & Dispatch (MT <-> 50kg Bag dual-UOM, Vehicle No., Delivery Site, Freight/Hamali), optional 2-Godown stock, POS credit alerts, and full SQLite backward compatibility. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.",
+  "version": "4.4.0",
+  "release_date": "2026-12-28",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe",
+  "sha256": "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2",
+  "size_bytes": 29250842,
+  "notes": "ArthERP Pro v4.4.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major POS & print upgrade featuring counter-speed linear keyboard flow, mode-first discount/scheme controls ([% / ₹] before value), redesigned A4/A5/thermal invoices and CA-grade reports with Bank Details and dynamic UPI QR, full statutory IDs (CIN/FSSAI/Udyam), cess, flat-discount and informational scheme-value visibility, faithful Trial Balance & Balance Sheet totals/status rendering, additive SQLite migrations v007–v008, and legacy embedded gateway removal. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
     "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
     "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix.",

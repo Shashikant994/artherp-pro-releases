@@ -1,18 +1,19 @@
 /* ============================================================================
    ArthERP Pro Release Portal — Editorial Peacock Feather Showcase
    Live version.json hydration · Bilingual EN/HI · Light/Dark Theme
-   Interactive Desktop Preview (F1/F2/Dispatch) · Genuine v4.3.1 Demo Gallery
+   Interactive Desktop Preview (F1/F2/Dispatch) · Genuine v4.4.0 Demo Gallery
    Accessible Lightbox · F1–F12 Shortcuts Studio · SHA-256 Verification
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  "version": "4.3.1",
-  "release_date": "2026-12-16",
-  "download_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe",
-  "sha256": "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188",
-  "size_bytes": 30758745,
-  "notes": "ArthERP Pro v4.3.1 — Smart Billing Smarter Growth by Arth Info Solutions. Offline-First Indian GST & Business ERP with unified A5 print borders (continuous BILLED TO divider, aligned HSN/SAC frame, and left/right corner footer layout), Automated AES-256 OneDrive Auto-Backup, Bulk & Dispatch (MT <-> 50kg Bag dual-UOM, Vehicle No., Delivery Site, Freight/Hamali), optional 2-Godown stock, POS credit alerts, and full SQLite backward compatibility. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.",
+  "version": "4.4.0",
+  "release_date": "2026-12-28",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe",
+  "sha256": "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2",
+  "size_bytes": 29250842,
+  "notes": "ArthERP Pro v4.4.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major POS & print upgrade featuring counter-speed linear keyboard flow, mode-first discount/scheme controls ([% / ₹] before value), redesigned A4/A5/thermal invoices and CA-grade reports with Bank Details and dynamic UPI QR, full statutory IDs (CIN/FSSAI/Udyam), cess, flat-discount and informational scheme-value visibility, faithful Trial Balance & Balance Sheet totals/status rendering, additive SQLite migrations v007–v008, and legacy embedded gateway removal. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
     "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
     "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix.",
@@ -64,45 +65,45 @@ const I18N = {
     capOfflineSub: "Windows desktop ERP",
     tourEyebrow: "Inside the software",
     tourTitle: "The everyday work, on screen.",
-    tourLead: "Explore real ArthERP Pro screens captured in the built-in 7-Day Demo environment. These are v4.3.1 demo captures; the current available release download is shown in the release details below.",
+    tourLead: "Explore real ArthERP Pro screens captured in the built-in 7-Day Demo environment. These are v4.4.0 demo captures; the current available release download is shown in the release details below.",
     tourProofLabel: "Real product screens",
-    tourBuild: "Captured from the v4.3.1 demo build",
+    tourBuild: "Captured from the v4.4.0 demo build",
     tourCurrentPrefix: "Current portal release",
     tourDemoData: "Built-in 7-Day Demo · synthetic sample shop data",
     tourZoom: "View full-size",
-    shotDashboardKicker: "01 / OVERVIEW · v4.3.1 DEMO",
+    shotDashboardKicker: "01 / OVERVIEW · v4.4.0 DEMO",
     shotDashboardTitle: "Executive overview",
     shotDashboardCopy: "Sales, cashflow, inventory value and daily priorities in one view.",
-    shotPosKicker: "02 / COUNTER · v4.3.1 DEMO",
+    shotPosKicker: "02 / COUNTER · v4.4.0 DEMO",
     shotPosTitle: "POS billing",
     shotPosCopy: "Sample cart, GST breakup, payment modes and checkout controls.",
-    shotInventoryKicker: "03 / INVENTORY · v4.3.1 DEMO",
+    shotInventoryKicker: "03 / INVENTORY · v4.4.0 DEMO",
     shotInventoryTitle: "Stock and items",
     shotInventoryCopy: "SKU catalogue, stock valuation, search and stock indicators.",
-    shotGstKicker: "04 / COMPLIANCE · v4.3.1 DEMO",
+    shotGstKicker: "04 / COMPLIANCE · v4.4.0 DEMO",
     shotGstTitle: "GST center",
     shotGstCopy: "Return summaries, invoice records and HSN/SAC breakdown.",
-    shotBillsKicker: "05 / RECORDS · v4.3.1 DEMO",
+    shotBillsKicker: "05 / RECORDS · v4.4.0 DEMO",
     shotBillsTitle: "Past bills and invoices",
     shotBillsCopy: "Invoice history, tax-invoice preview, PDF reprint and E-Way JSON controls.",
-    shotOnedriveKicker: "06 / CLOUD SYNC · v4.3.1 DEMO",
+    shotOnedriveKicker: "06 / CLOUD SYNC · v4.4.0 DEMO",
     shotOnedriveTitle: "OneDrive AES-256 auto-backup",
     shotOnedriveCopy: "Scheduled, manual & exit-sync encrypted .arthbak snapshots in F10 Settings.",
-    shotGodownsKicker: "07 / MULTI-GODOWN · v4.3.1 DEMO",
+    shotGodownsKicker: "07 / MULTI-GODOWN · v4.4.0 DEMO",
     shotGodownsTitle: "Optional 2-godown stock",
     shotGodownsCopy: "Main Shop plus up to 2 configurable godowns with F3 inter-godown transfers.",
-    shotCementPosKicker: "08 / DISPATCH POS · v4.3.1 DEMO",
+    shotCementPosKicker: "08 / DISPATCH POS · v4.4.0 DEMO",
     shotCementPosTitle: "Bulk / Wholesale & Dispatch POS",
     shotCementPosCopy: "1 MT = 20 Bags dual-UOM toggle, Godown selector, Vehicle No., Delivery Site & Freight/Hamali.",
-    shotPrintKicker: "09 / PRINT ENGINE · v4.3.1 DEMO",
+    shotPrintKicker: "09 / PRINT ENGINE · v4.4.0 DEMO",
     shotPrintTitle: "Upgraded Cash Memo print",
     shotPrintCopy: "Continuous table borders, Royal Morpankh (#0F4C5C) palette, UPI SCAN & PAY QR & corner-split footer.",
-    screenDialogEyebrow: "Real product UI · v4.3.1 built-in 7-Day Demo",
+    screenDialogEyebrow: "Real product UI · v4.4.0 built-in 7-Day Demo",
     strip_label: "F1–F12 Keyboard Workflows",
     strip_view_all: "Explore all →",
     feat_eyebrow: "Flagship v{ver} Capabilities",
     feat_title: "Everything You Need in One Self-Contained ERP",
-    feat_sub: "Zero external database server required. Built for Indian retail counters, wholesale distributors, pharmacies, hardware, apparel & bulk supply businesses.",
+    feat_sub: "Zero external database server required. Built for Indian retail counters, wholesale distributors, hardware, apparel, books & bulk supply businesses.",
     sc_eyebrow: "100% Mouse-Free Billing",
     sc_title: "Interactive POS Keyboard Shortcuts (F1–F12)",
     sc_sub: "Filter shortcuts by counter workflow or print our 1-page laminated reference card for your cash desk.",
@@ -154,7 +155,7 @@ const I18N = {
     step3_desc: "Send the copied Machine ID via WhatsApp or email to request a License PIN.",
     sup_c2_badge: "DIRECT ENGINEER DESK · IST",
     sup_c2_title: "Instant WhatsApp & Email Help",
-    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and Multi-Godown / Bulk Dispatch setup. Support policy: v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.",
+    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and Multi-Godown / Bulk Dispatch setup. Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
     sup_meta_hours: "Mon–Sat · 10:00 AM – 8:00 PM IST",
     sup_meta_transfer: "Zero-Data-Loss PC Transfer",
     btn_whatsapp: "WhatsApp: +91-9839700750",
@@ -168,7 +169,7 @@ const I18N = {
     ss_pdf3_link: "Installation & Recovery Guide (PDF)",
     ss_json_link: "Live Auto-Updater Manifest (version.json)",
     ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
-    support_policy: "Support policy: v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.",
+    support_policy: "Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
     closing_title: "A confident next step for your business.",
     closing_download: "Download installer",
     mob_whatsapp: "WhatsApp Support",
@@ -219,45 +220,45 @@ const I18N = {
     capOfflineSub: "Windows desktop ERP",
     tourEyebrow: "सॉफ़्टवेयर के अंदर",
     tourTitle: "रोज़ का काम, स्क्रीन पर।",
-    tourLead: "बिल्ट-इन 7-Day Demo में कैप्चर किए गए ArthERP Pro के असली स्क्रीन देखें। ये v4.3.1 के demo captures हैं; मौजूदा उपलब्ध रिलीज़ डाउनलोड नीचे release विवरण में है।",
+    tourLead: "बिल्ट-इन 7-Day Demo में कैप्चर किए गए ArthERP Pro के असली स्क्रीन देखें। ये v4.4.0 के demo captures हैं; मौजूदा उपलब्ध रिलीज़ डाउनलोड नीचे release विवरण में है।",
     tourProofLabel: "असली सॉफ़्टवेयर स्क्रीन",
-    tourBuild: "v4.3.1 demo build से कैप्चर",
+    tourBuild: "v4.4.0 demo build से कैप्चर",
     tourCurrentPrefix: "मौजूदा portal release",
     tourDemoData: "बिल्ट-इन 7-Day Demo · काल्पनिक दुकान का डेटा",
     tourZoom: "पूरा स्क्रीन देखें",
-    shotDashboardKicker: "01 / अवलोकन · v4.3.1 डेमो",
+    shotDashboardKicker: "01 / अवलोकन · v4.4.0 डेमो",
     shotDashboardTitle: "कार्यकारी अवलोकन",
     shotDashboardCopy: "बिक्री, कैशफ़्लो, स्टॉक मूल्य और रोज़ की प्राथमिकताएँ—एक स्क्रीन पर।",
-    shotPosKicker: "02 / काउंटर · v4.3.1 डेमो",
+    shotPosKicker: "02 / काउंटर · v4.4.0 डेमो",
     shotPosTitle: "POS बिलिंग",
     shotPosCopy: "नमूना कार्ट, GST विभाजन, भुगतान तरीके और चेकआउट विकल्प।",
-    shotInventoryKicker: "03 / इन्वेंटरी · v4.3.1 डेमो",
+    shotInventoryKicker: "03 / इन्वेंटरी · v4.4.0 डेमो",
     shotInventoryTitle: "स्टॉक और आइटम",
     shotInventoryCopy: "SKU कैटलॉग, स्टॉक मूल्य, खोज और स्टॉक संकेत।",
-    shotGstKicker: "04 / अनुपालन · v4.3.1 डेमो",
+    shotGstKicker: "04 / अनुपालन · v4.4.0 डेमो",
     shotGstTitle: "GST केंद्र",
     shotGstCopy: "रिटर्न सारांश, इनवॉइस रिकॉर्ड और HSN/SAC विवरण।",
-    shotBillsKicker: "05 / रिकॉर्ड · v4.3.1 डेमो",
+    shotBillsKicker: "05 / रिकॉर्ड · v4.4.0 डेमो",
     shotBillsTitle: "पुराने बिल और इनवॉइस",
     shotBillsCopy: "इनवॉइस इतिहास, टैक्स इनवॉइस प्रीव्यू, PDF रीप्रिंट और E-Way JSON विकल्प।",
-    shotOnedriveKicker: "06 / क्लाउड सिंक · v4.3.1 डेमो",
+    shotOnedriveKicker: "06 / क्लाउड सिंक · v4.4.0 डेमो",
     shotOnedriveTitle: "OneDrive AES-256 ऑटो-बैकअप",
     shotOnedriveCopy: "F10 सेटिंग्स में शेड्यूल, मैनुअल और ऐप बंद करते समय एन्क्रिप्टेड .arthbak बैकअप।",
-    shotGodownsKicker: "07 / मल्टी-गोदाम · v4.3.1 डेमो",
+    shotGodownsKicker: "07 / मल्टी-गोदाम · v4.4.0 डेमो",
     shotGodownsTitle: "वैकल्पिक 2-गोदाम स्टॉक",
     shotGodownsCopy: "मुख्य दुकान के साथ अधिकतम 2 वैकल्पिक गोदाम और F3 स्टॉक ट्रांसफर।",
-    shotCementPosKicker: "08 / थोक और डिस्पैच POS · v4.3.1 डेमो",
+    shotCementPosKicker: "08 / थोक और डिस्पैच POS · v4.4.0 डेमो",
     shotCementPosTitle: "थोक व डिस्पैच (MT/बोरी, वाहन व भाड़ा)",
     shotCementPosCopy: "1 MT = 20 बोरी रूपांतरण, गोदाम चयन, वाहन नंबर, डिलीवरी साइट व भाड़ा/हमाली।",
-    shotPrintKicker: "09 / प्रिंट इंजन · v4.3.1 डेमो",
+    shotPrintKicker: "09 / प्रिंट इंजन · v4.4.0 डेमो",
     shotPrintTitle: "अपग्रेडेड कैश मेमो प्रिंट",
     shotPrintCopy: "संपूर्ण टेबल बॉर्डर, रॉयल मोरपंख (#0F4C5C) रंग, UPI SCAN & PAY QR व साफ़ फ़ुटर।",
-    screenDialogEyebrow: "असली सॉफ़्टवेयर UI · v4.3.1 बिल्ट-इन 7-Day Demo",
+    screenDialogEyebrow: "असली सॉफ़्टवेयर UI · v4.4.0 बिल्ट-इन 7-Day Demo",
     strip_label: "F1–F12 कीबोर्ड वर्कफ़्लो",
     strip_view_all: "सभी देखें →",
     feat_eyebrow: "फ्लैगशिप v{ver} सुविधाएँ",
     feat_title: "एक ही सॉफ्टवेयर में हर ज़रूरी मॉड्यूल",
-    feat_sub: "किसी अलग डेटाबेस सर्वर या इंटरनेट की ज़रूरत नहीं। भारतीय रिटेल, होलसेल, फार्मेसी, हार्डवेयर, गारमेंट्स और थोक सप्लाई बिज़नेस के लिए तैयार।",
+    feat_sub: "किसी अलग डेटाबेस सर्वर या इंटरनेट की ज़रूरत नहीं। भारतीय रिटेल, होलसेल, हार्डवेयर, गारमेंट्स, किताबों और थोक सप्लाई बिज़नेस के लिए तैयार।",
     sc_eyebrow: "100% माउस-फ्री काउंटर बिलिंग",
     sc_title: "इंटरएक्टिव POS कीबोर्ड शॉर्टकट्स (F1–F12)",
     sc_sub: "वर्कफ़्लो के अनुसार फ़िल्टर करें या काउंटर मॉनिटर के पास लैमिनेट करने के लिए 1-पेज PDF डाउनलोड करें।",
@@ -309,7 +310,7 @@ const I18N = {
     step3_desc: "License PIN का अनुरोध करने के लिए कॉपी की गई Machine ID WhatsApp या Email पर भेजें।",
     sup_c2_badge: "डायरेक्ट इंजीनियर डेस्क · IST",
     sup_c2_title: "तुरंत WhatsApp और Email सहायता",
-    sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और मल्टी-गोदाम / थोक डिस्पैच सेटअप के लिए सीधी तकनीकी सहायता। सपोर्ट नीति: v4.3.x सक्रिय रूप से समर्थित और अनुशंसित; v4.2.x पिछली समर्थित रिलीज़; v4.1.x और इससे पुराने संस्करण legacy / unsupported.",
+    sup_c2_copy: "PC माइग्रेशन, 80mm/58mm थर्मल व CTS-2010 चेक प्रिंटर कैलिब्रेशन, GSTR-1/2B फाइलिंग और मल्टी-गोदाम / थोक डिस्पैच सेटअप के लिए सीधी तकनीकी सहायता। सपोर्ट नीति: v4.4.x सक्रिय रूप से समर्थित और अनुशंसित; v4.3.x पिछली समर्थित रिलीज़; v4.2.x और इससे पुराने संस्करण legacy / unsupported.",
     sup_meta_hours: "सोम–शनि · सुबह 10:00 – रात 8:00 IST",
     sup_meta_transfer: "ज़ीरो-डेटा-लॉस PC ट्रांसफर",
     btn_whatsapp: "WhatsApp: +91-9839700750",
@@ -323,7 +324,7 @@ const I18N = {
     ss_pdf3_link: "इंस्टॉलेशन और रिकवरी गाइड (PDF)",
     ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
     ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
-    support_policy: "सपोर्ट नीति: v4.3.x सक्रिय रूप से समर्थित और अनुशंसित; v4.2.x पिछली समर्थित रिलीज़; v4.1.x और इससे पुराने संस्करण legacy / unsupported.",
+    support_policy: "सपोर्ट नीति: v4.4.x सक्रिय रूप से समर्थित और अनुशंसित; v4.3.x पिछली समर्थित रिलीज़; v4.2.x और इससे पुराने संस्करण legacy / unsupported.",
     closing_title: "अपने व्यवसाय के लिए अगला कदम।",
     closing_download: "इंस्टॉलर डाउनलोड करें",
     mob_whatsapp: "WhatsApp सपोर्ट",
@@ -341,7 +342,7 @@ const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.3.1",
+    badge: "NEW · v4.4.0",
     isNew: true,
     en: {
       title: "Bulk & Multi-Godown Dispatch Suite",
@@ -421,16 +422,16 @@ const FEATURES = [
   {
     icon: "credit-card",
     accent: "gold",
-    badge: "0% MDR UPI",
+    badge: "DYNAMIC UPI QR",
     isNew: false,
     en: {
-      title: "CTS-2010 Cheque Kiosk & Local UPI",
-      desc: "Calibrated 203×92mm bank cheque printing for 6 Indian banks with automatic rupee words & reversal, plus Smart Soundbox voice alerts & embedded local UPI gateway.",
+      title: "CTS-2010 Cheque Kiosk & Dynamic UPI QR",
+      desc: "Calibrated 203×92mm bank cheque printing for 6 Indian banks with automatic rupee words & reversal, plus Smart Soundbox voice alerts & dynamic NPCI UPI QR.",
       tags: ["6 Indian Banks", "203×92mm CTS", "Smart Soundbox"]
     },
     hi: {
-      title: "CTS-2010 चेक कियोस्क और लोकल UPI",
-      desc: "6 भारतीय बैंकों के लिए 203×92mm कैलिब्रेटेड चेक प्रिंटिंग (रुपये शब्दों में व रिवर्सल सहित), स्मार्ट साउंडबॉक्स और इन-बिल्ट लोकल UPI गेटवे।",
+      title: "CTS-2010 चेक कियोस्क और डायनामिक UPI QR",
+      desc: "6 भारतीय बैंकों के लिए 203×92mm कैलिब्रेटेड चेक प्रिंटिंग (रुपये शब्दों में व रिवर्सल सहित), स्मार्ट साउंडबॉक्स और डायनामिक NPCI UPI QR।",
       tags: ["6 भारतीय बैंक", "203×92mm CTS", "स्मार्ट साउंडबॉक्स"]
     }
   }
@@ -471,7 +472,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "फ़ाइल के SHA-256 को इस पेज पर दिए digest से मिलाएँ। मेल का अर्थ केवल इतना है कि फ़ाइल उस digest से मेल खाती है; यह publisher की पहचान सत्यापित नहीं करता और न ही सुरक्षा की गारंटी देता है। यदि hash मेल न खाए, फ़ाइल न चलाएँ। मेल खाने पर भी तभी आगे बढ़ें जब आप स्रोत पर भरोसा करते हों; जारी रखने पर SmartScreen में More info → Run anyway चुनें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.3.1 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.4.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -479,16 +480,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर टैक्स इनवॉइस, कैश मेमो व चालान PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.3.1 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.3.1 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.4.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.4.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.3.1 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.3.1 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.4.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.4.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.3.1 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.3.1 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.4.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.4.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 
@@ -1124,7 +1125,7 @@ async function hydrateManifest() {
         }
       }
     } catch {
-      // Clean fallback to embedded v4.3.1 manifest
+      // Clean fallback to embedded v4.4.0 manifest
     }
   }
   applyManifest();

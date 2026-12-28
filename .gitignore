@@ -8,6 +8,9 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
+# Generated installers (hosted via GitHub Releases, never committed to git)
+*.exe
+
 # Strict security guards (Public repo must NEVER hold private keys or source code)
 *.pem
 *.key

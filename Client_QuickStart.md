@@ -1,21 +1,21 @@
 # ArthERP Pro — Client Quick Start & Counter Handbook
 
-**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.3.1`)**
+**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.4.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 
-Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian retail shops, supermarkets, pharmacies, hardware stores, apparel outlets, and distributors.
+Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
 
-**Support policy:** v4.3.x actively supported and recommended; v4.2.x previous supported release; v4.1.x and earlier legacy / unsupported.
+**Support policy:** v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.
 
 ---
 
 ## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`** (`30.76 MB` / `30,758,745 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`29.25 MB` / `27.90 MiB` · `29,250,842 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
 2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
-4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained. Its embedded SQLite WAL database engine (tested for 50,000+ SKUs) and local UPI gateway daemon (`127.0.0.1:8088`) start automatically in the background.
+4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs) — no external server setup required.
 5. **Want to practice first?** Click **Try Demo Shop** on the login card to explore a 7-day sample retail dataset (`artherp_demo.db`) before entering live firm records.
 
 ---
@@ -77,14 +77,14 @@ ArthERP Pro encrypts every automated daily backup using **AES-256** encryption s
 
 ---
 
-## 5. Smart Soundbox Voice Announcements & 0% UPI
+## 5. Smart Soundbox Voice Announcements & Dynamic UPI QR
 
 ArthERP Pro includes a built-in voice soundbox that speaks directly through your counter speakers or Bluetooth box — eliminating third-party soundbox rental fees:
 
-1. In **POS Billing (`F2`)**, select **UPI** as payment mode to display a dynamic, exact-amount QR code (on your counter and on the optional `F11` Customer 2nd Screen).
-2. As soon as payment is confirmed, ArthERP Pro highlights green **`PAID VIA ARTHPAY`** and announces aloud:
-   - Hindi: *"₹520 ArthPay par prapt hue"*
-   - English: *"Payment of Rupees 520 received on ArthPay"*
+1. In **POS Billing (`F2`)**, select **UPI** as payment mode to display a dynamic, exact-amount `upi://pay` QR code (on your invoice and on the optional `F11` Customer 2nd Screen).
+2. Once you confirm payment received on your phone/bank app, ArthERP Pro marks the bill **`PAID VIA UPI`** and announces aloud:
+   - Hindi: *"₹520 UPI par prapt hue"*
+   - English: *"Payment of Rupees 520 received via UPI"*
 3. The receipt prints automatically and your cash drawer opens without touching the mouse.
 4. Customize voice controls in **Settings (`F10`) → Smart Soundbox**:
    - Switch between **Hindi / English** (with automatic offline Windows **SAPI** fallback if internet is unavailable).

@@ -13,9 +13,9 @@ Every official ArthERP Pro Windows installer published in this repository is acc
 ### Verify Before Installing (Windows PowerShell)
 
 ```powershell
-$expected = "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188"
+$expected = "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2"
 $actual   = (Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower()
-if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.3.1 Installer" -ForegroundColor Green } `
+if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.4.0 Installer" -ForegroundColor Green } `
 else { Write-Host "WARNING: Checksum mismatch! Do NOT run this file." -ForegroundColor Red }
 ```
 
@@ -35,7 +35,6 @@ The release-validation workflow runs on pushes to its configured branches and pu
 | **Data Ownership (Offline-First)** | All billing, GST, Khata, and double-entry accounting records stay locally on your shop computer in an embedded SQLite WAL database. Zero mandatory cloud storage or third-party telemetry. |
 | **Encrypted Daily Backups** | Automated daily backups (`%LOCALAPPDATA%\ArthERP\backups\*.arthbak`) and pre-migration upgrade snapshots are encrypted with **AES-256** using your unique 32-character **Disaster Recovery Key**. |
 | **Tamper-Proof Licensing** | Standalone software licenses are verified locally using hardware-bound **Ed25519** asymmetric digital signatures — no constant online DRM check-ins required. |
-| **Local UPI Daemon Isolation** | The embedded ArthPay gateway helper binds strictly to loopback (`127.0.0.1:8088`), keeping counter traffic isolated to your local machine. |
 
 ---
 
@@ -43,9 +42,9 @@ The release-validation workflow runs on pushes to its configured branches and pu
 
 | Version | Security & Upgrade Support |
 | :---: | :--- |
-| `v4.3.x` | Actively supported and recommended |
-| `v4.2.x` | Previous supported release |
-| `v4.1.x` and earlier | Legacy / unsupported |
+| `v4.4.x` | Actively supported and recommended |
+| `v4.3.x` | Previous supported release |
+| `v4.2.x` and earlier | Legacy / unsupported |
 
 ---
 

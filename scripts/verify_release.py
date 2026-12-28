@@ -50,11 +50,17 @@ HISTORICAL_RELEASES = {
         "size_bytes": 30165751,
         "artifact_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/952134b45b7885fe83b419496e9bb0cde57d5e04/releases/ArthERP_Pro_Setup.exe",
     },
+    "4.3.1": {
+        "release_date": "2026-12-16",
+        "sha256": "56d32c68e9b16ab86746a2399e92279fb6fa5cf391b1478f11a3bee9139b2188",
+        "size_bytes": 30758745,
+        "artifact_url": "https://raw.githubusercontent.com/Shashikant994/artherp-pro-releases/5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe",
+    },
 }
 SUPPORT_POLICY = (
-    "v4.3.x actively supported and recommended; "
-    "v4.2.x previous supported release; "
-    "v4.1.x and earlier legacy / unsupported."
+    "v4.4.x actively supported and recommended; "
+    "v4.3.x previous supported release; "
+    "v4.2.x and earlier legacy / unsupported."
 )
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
@@ -389,12 +395,12 @@ def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object],
     if security is not None:
         if digest not in security:
             errors.append("SECURITY.md does not contain the current release SHA-256")
-        if "`v4.3.x` | Actively supported and recommended" not in security:
-            errors.append("SECURITY.md must mark v4.3.x actively supported and recommended")
-        if "`v4.2.x` | Previous supported release" not in security:
-            errors.append("SECURITY.md must mark v4.2.x as the previous supported release")
-        if "`v4.1.x` and earlier | Legacy / unsupported" not in security:
-            errors.append("SECURITY.md must mark v4.1.x and earlier legacy/unsupported")
+        if "`v4.4.x` | Actively supported and recommended" not in security:
+            errors.append("SECURITY.md must mark v4.4.x actively supported and recommended")
+        if "`v4.3.x` | Previous supported release" not in security:
+            errors.append("SECURITY.md must mark v4.3.x as the previous supported release")
+        if "`v4.2.x` and earlier | Legacy / unsupported" not in security:
+            errors.append("SECURITY.md must mark v4.2.x and earlier legacy/unsupported")
 
     quick_start = _read_text(root, "Client_QuickStart.md", errors)
     if quick_start is not None:
@@ -610,23 +616,29 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
     if not isinstance(expected_size, int) or isinstance(expected_size, bool):
         expected_size = 0
 
-    installer_ok = True
-    for relative in ["releases/ArthERP_Pro_Setup.exe", "ArthERP_Pro_Setup.exe"]:
-        path = root / relative
-        if not path.is_file():
-            errors.append(f"Missing installer binary: {relative}")
-            installer_ok = False
-            continue
-        actual_size = path.stat().st_size
-        actual_sha = sha256_file(path)
-        if actual_size != expected_size:
-            errors.append(f"Installer size mismatch in {relative}: actual={actual_size}, expected={expected_size}")
-            installer_ok = False
-        if actual_sha != expected_sha:
-            errors.append(f"Installer SHA-256 mismatch in {relative}: actual={actual_sha}, expected={expected_sha}")
-            installer_ok = False
-    if installer_ok:
-        notes.append(f"Both installer paths verified: {expected_size:,} bytes, SHA-256={expected_sha[:16]}…")
+    release_asset_hosted = str(root_manifest.get("download_url", "")).startswith(
+        f"https://github.com/{REPOSITORY}/releases/download/"
+    )
+    if release_asset_hosted:
+        notes.append(f"Release-asset hosted installer declared: {expected_size:,} bytes, SHA-256={expected_sha[:16]}…")
+    else:
+        installer_ok = True
+        for relative in ["releases/ArthERP_Pro_Setup.exe", "ArthERP_Pro_Setup.exe"]:
+            path = root / relative
+            if not path.is_file():
+                errors.append(f"Missing installer binary: {relative}")
+                installer_ok = False
+                continue
+            actual_size = path.stat().st_size
+            actual_sha = sha256_file(path)
+            if actual_size != expected_size:
+                errors.append(f"Installer size mismatch in {relative}: actual={actual_size}, expected={expected_size}")
+                installer_ok = False
+            if actual_sha != expected_sha:
+                errors.append(f"Installer SHA-256 mismatch in {relative}: actual={actual_sha}, expected={expected_sha}")
+                installer_ok = False
+        if installer_ok:
+            notes.append(f"Both installer paths verified: {expected_size:,} bytes, SHA-256={expected_sha[:16]}…")
 
     sums_path = root / "releases" / "SHA256SUMS.txt"
     try:
@@ -638,6 +650,8 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
                 target = (root / "releases" / filename).resolve()
                 if root.resolve() not in target.parents:
                     errors.append(f"SHA256SUMS path escapes repository: {filename}")
+                    continue
+                if release_asset_hosted and filename == "ArthERP_Pro_Setup.exe" and not target.exists():
                     continue
                 if not target.is_file():
                     errors.append(f"SHA256SUMS target does not exist: {filename}")
