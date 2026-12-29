@@ -5,11 +5,25 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.5.0] — 2026-12-29
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe) · **Size:** `29.29 MB` (`29,289,694` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23`
+> **Support policy:** v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.
+
+### Added, Hardened & Optimized
+- **Security & Access Hardening:** Blocked frozen-build debug bypass flags, enforced strict parameterized SQLite queries, hardened salted PBKDF2 PIN hashing & throttling, and enforced service-layer RBAC, import, print-template XSS & updater security checks.
+- **Reliability & `.arthbak` Crash Recovery:** Added graceful SQLite WAL checkpoint shutdown, per-view error boundaries across MainWindow modules, idempotent sequential migrations, round-trip `.arthbak` backup/restore drill coverage, and append-only audit trail logging (`core/rea_audit.py`).
+- **SQLite Performance Boost:** Achieved 22× faster Khata aging and 3.5× faster GSTR-3B summaries via indexed/batched SQLite paths plus debounced FTS5 counter search.
+- **Counter Ergonomics & Futuristic Peacock Feather UI:** Added `Ctrl+K` Command Palette, non-blocking POS Undo toast, autosaved POS cart drafts with close guard, 4-step interactive Onboarding Tour, consolidated Notification Inbox (`Alerts`), collapsible `F10` Advanced Settings, and unified design tokens across 6 WCAG 2.1 AA themes.
+
+---
+
 ## [v4.4.0] — 2026-12-28
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe) · **Size:** `29.25 MB` (`29,250,842` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
 > **SHA-256:** `1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2`
-> **Support policy:** v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.
+> **Support policy:** v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.
 
 ### Added & Improved
 - **POS & Print Redesign:** Mode-first discount/scheme controls (`[% / ₹]` before value), linear counter keyboard flow, redesigned A4/A5/thermal invoices & CA-grade 2-tier P&L reports with Bank Details and dynamic NPCI UPI QR.

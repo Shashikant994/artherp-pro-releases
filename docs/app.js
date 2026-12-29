@@ -6,13 +6,14 @@
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  "version": "4.4.0",
-  "release_date": "2026-12-28",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe",
-  "sha256": "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2",
-  "size_bytes": 29250842,
-  "notes": "ArthERP Pro v4.4.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major POS & print upgrade featuring counter-speed linear keyboard flow, mode-first discount/scheme controls ([% / ₹] before value), redesigned A4/A5/thermal invoices and CA-grade reports with Bank Details and dynamic UPI QR, full statutory IDs (CIN/FSSAI/Udyam), cess, flat-discount and informational scheme-value visibility, faithful Trial Balance & Balance Sheet totals/status rendering, additive SQLite migrations v007–v008, and legacy embedded gateway removal. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
+  "version": "4.5.0",
+  "release_date": "2026-12-29",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
+  "sha256": "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
+  "size_bytes": 29289694,
+  "notes": "ArthERP Pro v4.5.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major security, reliability, SQLite speed, and UI/UX release featuring frozen-build debug-flag hardening and RBAC enforcement, crash-safe .arthbak recovery with graceful SQLite WAL shutdown and per-view error boundaries, 22x faster Khata aging and 3.5x faster GSTR-3B queries, Undo toast and Ctrl+K Command Palette with autosaved POS drafts, interactive 4-step Onboarding Tour, consolidated Notification Inbox, collapsible F10 Advanced Settings, and unified Peacock Feather design tokens. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.5.0: Security hardening & RBAC enforcement across core/services; crash-safe AES-256 .arthbak recovery, graceful SQLite WAL shutdown & per-view error boundaries; 22x faster Khata aging & 3.5x faster GSTR-3B via SQLite indexes/batching; non-blocking Undo toast, Ctrl+K Command Palette & POS draft autosave; interactive 4-step Onboarding Tour, actionable Notification Inbox, collapsible F10 Advanced Settings & unified Peacock Feather design tokens.",
     "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
     "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
@@ -155,7 +156,7 @@ const I18N = {
     step3_desc: "Send the copied Machine ID via WhatsApp or email to request a License PIN.",
     sup_c2_badge: "DIRECT ENGINEER DESK · IST",
     sup_c2_title: "Instant WhatsApp & Email Help",
-    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and Multi-Godown / Bulk Dispatch setup. Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
+    sup_c2_copy: "Direct technical assistance for PC migration, 80mm/58mm thermal & CTS-2010 cheque printer calibration, GSTR-1/2B filing, and Multi-Godown / Bulk Dispatch setup. Support policy: v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.",
     sup_meta_hours: "Mon–Sat · 10:00 AM – 8:00 PM IST",
     sup_meta_transfer: "Zero-Data-Loss PC Transfer",
     btn_whatsapp: "WhatsApp: +91-9839700750",
@@ -169,7 +170,7 @@ const I18N = {
     ss_pdf3_link: "Installation & Recovery Guide (PDF)",
     ss_json_link: "Live Auto-Updater Manifest (version.json)",
     ss_sums_link: "Official Checksums (SHA256SUMS.txt)",
-    support_policy: "Support policy: v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.",
+    support_policy: "Support policy: v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.",
     closing_title: "A confident next step for your business.",
     closing_download: "Download installer",
     mob_whatsapp: "WhatsApp Support",
@@ -324,7 +325,7 @@ const I18N = {
     ss_pdf3_link: "इंस्टॉलेशन और रिकवरी गाइड (PDF)",
     ss_json_link: "लाइव ऑटो-अपडेटर मैनिफ़ेस्ट (version.json)",
     ss_sums_link: "आधिकारिक चेकसम (SHA256SUMS.txt)",
-    support_policy: "सपोर्ट नीति: v4.4.x सक्रिय रूप से समर्थित और अनुशंसित; v4.3.x पिछली समर्थित रिलीज़; v4.2.x और इससे पुराने संस्करण legacy / unsupported.",
+    support_policy: "सपोर्ट नीति: v4.5.x सक्रिय रूप से समर्थित और अनुशंसित; v4.4.x पिछली समर्थित रिलीज़; v4.3.x और इससे पुराने संस्करण legacy / unsupported.",
     closing_title: "अपने व्यवसाय के लिए अगला कदम।",
     closing_download: "इंस्टॉलर डाउनलोड करें",
     mob_whatsapp: "WhatsApp सपोर्ट",
@@ -342,7 +343,7 @@ const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.4.0",
+    badge: "NEW · v4.5.0",
     isNew: true,
     en: {
       title: "Bulk & Multi-Godown Dispatch Suite",
@@ -472,7 +473,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "फ़ाइल के SHA-256 को इस पेज पर दिए digest से मिलाएँ। मेल का अर्थ केवल इतना है कि फ़ाइल उस digest से मेल खाती है; यह publisher की पहचान सत्यापित नहीं करता और न ही सुरक्षा की गारंटी देता है। यदि hash मेल न खाए, फ़ाइल न चलाएँ। मेल खाने पर भी तभी आगे बढ़ें जब आप स्रोत पर भरोसा करते हों; जारी रखने पर SmartScreen में More info → Run anyway चुनें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.4.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.5.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -480,16 +481,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर टैक्स इनवॉइस, कैश मेमो व चालान PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.4.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.4.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.5.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.5.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.4.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.4.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.5.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.5.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.4.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.4.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.5.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.5.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 

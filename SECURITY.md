@@ -13,9 +13,9 @@ Every official ArthERP Pro Windows installer published in this repository is acc
 ### Verify Before Installing (Windows PowerShell)
 
 ```powershell
-$expected = "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2"
+$expected = "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23"
 $actual   = (Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256).Hash.ToLower()
-if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.4.0 Installer" -ForegroundColor Green } `
+if ($actual -eq $expected) { Write-Host "VERIFIED: Official ArthERP Pro v4.5.0 Installer" -ForegroundColor Green } `
 else { Write-Host "WARNING: Checksum mismatch! Do NOT run this file." -ForegroundColor Red }
 ```
 
@@ -42,9 +42,9 @@ The release-validation workflow runs on pushes to its configured branches and pu
 
 | Version | Security & Upgrade Support |
 | :---: | :--- |
-| `v4.4.x` | Actively supported and recommended |
-| `v4.3.x` | Previous supported release |
-| `v4.2.x` and earlier | Legacy / unsupported |
+| `v4.5.x` | Actively supported and recommended |
+| `v4.4.x` | Previous supported release |
+| `v4.3.x` and earlier | Legacy / unsupported |
 
 ---
 

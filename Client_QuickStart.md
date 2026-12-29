@@ -1,18 +1,18 @@
 # ArthERP Pro — Client Quick Start & Counter Handbook
 
-**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.4.0`)**
+**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.5.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 
 Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
 
-**Support policy:** v4.4.x actively supported and recommended; v4.3.x previous supported release; v4.2.x and earlier legacy / unsupported.
+**Support policy:** v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.
 
 ---
 
 ## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`** (`29.25 MB` / `27.90 MiB` · `29,250,842 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`29.29 MB` / `27.93 MiB` · `29,289,694 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
 2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
 4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs) — no external server setup required.
