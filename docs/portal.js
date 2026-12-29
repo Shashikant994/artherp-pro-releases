@@ -8,86 +8,170 @@
   let manifest = null;
   let manifestFailed = false;
   let currentLang = document.documentElement.dataset.lang === "hi" ? "hi" : "en";
+  let currentSpot = "pos";
+
+  const SPOTLIGHT_DATA = {
+    pos: {
+      img: "./assets/screenshots/02-billing-pos.png",
+      alt: "ArthERP Pro POS Billing Counter screen",
+      chips: ["F2", "Ctrl+K", "F12"],
+      en: {
+        title: "Fast counter billing without touching the mouse",
+        points: [
+          "Keyboard-first F1–F12 navigation and Ctrl+K Command Palette jump directly to any screen.",
+          "Sub-20ms FTS5 item lookup, dual discounts, 10+1/5+1 schemes and non-blocking Undo toast on line removal.",
+          "Autosaved POS drafts and an unsaved-cart guard on exit protect counter bills during power cuts."
+        ]
+      },
+      hi: {
+        title: "बिना माउस छुए तेज़ काउंटर बिलिंग",
+        points: [
+          "कीबोर्ड-प्रथम F1–F12 नेविगेशन और Ctrl+K कमांड पैलेट सीधे किसी भी स्क्रीन पर ले जाता है।",
+          "20ms से कम FTS5 खोज, ड्यूल डिस्काउंट, 10+1/5+1 स्कीम और आइटम हटाने पर नॉन-ब्लॉकिंग Undo टोस्ट।",
+          "ऑटोसेव POS ड्राफ्ट और बंद करने से पहले अनसेव्ड-कार्ट चेतावनी बिजली जाने पर भी बिल सुरक्षित रखती है।"
+        ]
+      }
+    },
+    inv: {
+      img: "./assets/screenshots/03-inventory.png",
+      alt: "ArthERP Pro Inventory and 50,000+ SKU catalog screen",
+      chips: ["F3", "50,000+ SKUs", "FTS5"],
+      en: {
+        title: "Real-time catalog clarity across main store and godowns",
+        points: [
+          "Virtual inventory grid tested on 50,000+ SKUs with instant FTS5 search by name, SKU, barcode or HSN/SAC.",
+          "Purchase vs retail vs wholesale valuation alongside MRP and GST slab visibility on every item row.",
+          "Optional Main Shop plus up to 2 godowns with controlled inter-godown stock transfers and dual-UOM dispatch."
+        ]
+      },
+      hi: {
+        title: "मुख्य स्टोर और गोदामों में स्टॉक का स्पष्ट नियंत्रण",
+        points: [
+          "50,000+ SKUs के लिए परीक्षित वर्चुअल तालिका — नाम, SKU, बारकोड या HSN/SAC द्वारा तुरंत FTS5 खोज।",
+          "प्रत्येक आइटम पंक्ति पर खरीद मूल्य, रिटेल/थोक दर, MRP और GST स्लैब का सीधा दृश्य।",
+          "वैकल्पिक मुख्य दुकान + 2 गोदामों के बीच स्टॉक ट्रांसफर और ड्यूल-UOM थोक डिस्पैच।"
+        ]
+      }
+    },
+    gst: {
+      img: "./assets/screenshots/04-gst-center.png",
+      alt: "ArthERP Pro GST Statutory Center screen",
+      chips: ["F5 / F6", "Decimal", "GSTR-1/3B"],
+      en: {
+        title: "Exact Decimal GST returns and balanced accounting books",
+        points: [
+          "Integer-paise ledgers and Decimal (ROUND_HALF_UP) math eliminate rounding drift across invoices and returns.",
+          "Canonical GSTIN validation, GSTR-1 and GSTR-3B summaries, plus automated GSTR-2B purchase reconciliation.",
+          "Live Khata aging (>15 / >30 days), Daybook, Trial Balance, P&L and Balance Sheet from one local database."
+        ]
+      },
+      hi: {
+        title: "सटीक Decimal GST रिटर्न और संतुलित लेखा पुस्तकें",
+        points: [
+          "पूर्णांक-पैसे लेजर और Decimal (ROUND_HALF_UP) गणना बिल व रिटर्न के बीच राउंडिंग अंतर समाप्त करती है।",
+          "मानक GSTIN सत्यापन, GSTR-1 व GSTR-3B सारांश और स्वचालित GSTR-2B खरीद मिलान।",
+          "एक ही स्थानीय डेटाबेस से खाता एजिंग (>15 / >30 दिन), डेबुक, ट्रायल बैलेंस, P&L और बैलेंस शीट।"
+        ]
+      }
+    },
+    bak: {
+      img: "./assets/screenshots/07-onedrive-backup.png",
+      alt: "ArthERP Pro AES-256 Backup and 5-tab Settings screen",
+      chips: ["F10", "AES-256", "5 Tabs"],
+      en: {
+        title: "Crash-safe SQLite WAL, encrypted backups & clean 5-tab Settings",
+        points: [
+          "Automated AES-256 .arthbak backups locally and to OneDrive with scheduled intervals and exit backup guard.",
+          "PBKDF2 salted PINs, Owner/Cashier RBAC permissions and clean 5-tab F10 Settings without clutter.",
+          "Offline signed license key per PC; annual AMC renewals & upgrades by Arth Info Solutions."
+        ]
+      },
+      hi: {
+        title: "क्रैश-सुरक्षित SQLite WAL, एन्क्रिप्टेड बैकअप व 5-टैब सेटिंग्स",
+        points: [
+          "निर्धारित अंतराल और एग्जिट बैकअप सुरक्षा के साथ लोकल व OneDrive पर स्वचालित AES-256 .arthbak बैकअप।",
+          "PBKDF2 सॉल्टेड PIN, Owner/Cashier भूमिका नियंत्रण और सरल 5-टैब F10 सेटिंग्स कार्यक्षेत्र।",
+          "प्रति पीसी ऑफलाइन हस्ताक्षरित लाइसेंस कुंजी; Arth Info Solutions द्वारा वार्षिक AMC नवीनीकरण व अपग्रेड।"
+        ]
+      }
+    }
+  };
 
   const I18N = {
     en: {
       skip: "Skip to content",
-      nav_why: "Overview",
+      nav_spotlight: "Tour",
       nav_caps: "Capabilities",
       nav_specs: "Specs",
       nav_screens: "Screenshots",
-      nav_release: "Download & Verify",
+      nav_release: "Download",
       nav_changelog: "Changelog",
       nav_guides: "Guides",
-      nav_cta: "Get installer",
+      nav_cta: "Download",
+      hero_tagline: "ArthERP Pro — Smart Billing, Smarter Growth",
       hero_title: "Offline-first Windows ERP for billing, stock and GST.",
-      hero_lead: "ArthERP Pro keeps fast counter billing, multi-godown inventory, GST returns and encrypted backups running locally on your PC — paired with Arth License Issuer for Ed25519 licensing and AMC upgrades.",
-      hero_screens: "View product screens",
-      meta_os_k: "OS:",
-      meta_os_v: "Windows 10 / 11 (64-bit)",
-      meta_db_k: "Database:",
-      meta_db_v: "Embedded SQLite WAL",
-      meta_amc_k: "Suite:",
-      meta_amc_v: "ArthERP Pro + Arth License Issuer",
-      preview_title: "ARTHERP PRO · BUSINESS OVERVIEW",
-      preview_badge: "7-DAY DEMO",
-      why_kicker: "WHY ARTHERP PRO",
-      why_title: "Practical desktop software for Indian counters.",
-      why_lead: "Designed for daily reliability without separate database servers, browser lag or mandatory cloud subscriptions.",
-      why1_k: "01 / LOCAL DATA OWNERSHIP",
-      why1_t: "Runs locally with SQLite WAL",
-      why1_d: "All bills, stock ledgers and GST records stay on your Windows drive with crash-safe SQLite WAL journaling — zero external database server needed.",
-      why2_k: "02 / COUNTER ERGONOMICS",
-      why2_t: "Built for mouse-free billing",
-      why2_d: "Consistent F1–F12 shortcuts, Ctrl+K quick jump, 50,000+ SKU instant FTS5 lookup, non-blocking Undo toasts and unsaved-cart protection.",
-      why3_k: "03 / TWO-SOFTWARE AMC SUITE",
-      why3_t: "Verified licensing & clean Settings",
-      why3_d: "ArthERP Pro pairs cleanly with publisher-side Arth License Issuer for offline Ed25519 keys, backed by a streamlined 5-tab F10 Settings workspace.",
+      hero_lead: "Fast counter billing, multi-godown inventory, Decimal GST returns and encrypted .arthbak backups on your Windows PC — with an offline signed license key per PC and annual AMC renewals and upgrades by Arth Info Solutions.",
+      hero_screens: "Interactive product tour",
+      preview_title: "ARTHERP PRO · EXECUTIVE OVERVIEW",
+      preview_badge: "LIVE DEMO",
+      pf_skus: "50,000+ SKUs",
+      pf_sqlite: "Offline SQLite",
+      pf_gst: "Decimal GST",
+      pf_backup: "AES-256 Backup",
+      pf_sha: "SHA-256 Verified",
+      sp_kicker: "INTERACTIVE PRODUCT TOUR",
+      sp_title: "Explore core modules in action.",
+      sp_lead: "Select any workflow below to inspect the live interface, counter shortcuts and key operational guarantees.",
+      tab_pos: "POS Counter",
+      tab_inv: "Inventory & Godown",
+      tab_gst: "GST & Reports",
+      tab_bak: "Backup & Security",
+      spot_all_screens: "Inspect all 9 screens below →",
       cap_kicker: "CORE CAPABILITIES",
-      cap_title: "Six modules covering everyday operations.",
-      cap_lead: "Every workflow shares one local SQLite database and standard Indian DD/MM/YYYY and ₹ grouping formats.",
+      cap_title: "Built for daily retail & wholesale operations.",
+      cap_lead: "Every module runs from one local SQLite WAL file using standard Indian DD/MM/YYYY dates and ₹ grouping.",
       c1_k: "01 / FAST POS (F2)",
       c1_t: "POS Billing & Counter Flow",
-      c1_d: "Keyboard-first F1–F12 navigation, Ctrl+K Command Palette, Undo toast when removing cart lines, unsaved-cart exit guard, dual discounts and 10+1/5+1 schemes.",
-      c1_f: "F2 POS · F12 Quick Print",
+      c1_d: "Keyboard-first F1–F12 shortcuts, Ctrl+K Command Palette, Undo toast on line removal, unsaved-cart exit guard, dual discounts and 10+1/5+1 schemes.",
+      c1_f: "F2 POS · Ctrl+K · F12 Quick Print",
       c2_k: "02 / INVENTORY (F3)",
       c2_t: "Inventory & Multi-Godown",
-      c2_d: "Virtual table supporting 50,000+ SKUs with sub-20ms FTS5 search, HSN/SAC picker, stock valuation, plus optional Main + up to 2 godowns with transfers.",
-      c2_f: "F3 Inventory · FTS5 Lookup",
-      c3_k: "03 / GST & ACCOUNTING (F5 / F6)",
-      c3_t: "GST Returns & Double-Entry Books",
-      c3_d: "Exact Decimal (ROUND_HALF_UP) tax math, canonical GSTIN validation, GSTR-1/GSTR-3B summaries, GSTR-2B reconciliation, Khata aging, Trial Balance, P&L and Balance Sheet.",
+      c2_d: "Virtual catalog tested across 50,000+ SKUs with sub-20ms FTS5 search, HSN/SAC picker, stock valuation and optional Main + 2 godown transfers.",
+      c2_f: "F3 Inventory · FTS5 Search",
+      c3_k: "03 / GST & LEDGERS (F5 / F6)",
+      c3_t: "Decimal GST & Double-Entry",
+      c3_d: "Exact Decimal (ROUND_HALF_UP) tax calculation, canonical GSTIN checks, GSTR-1/3B summaries, GSTR-2B import, Khata aging, Trial Balance, P&L and Balance Sheet.",
       c3_f: "F4 Khata · F5 GST · F6 Reports",
-      c4_k: "04 / WHOLESALE & DISPATCH",
+      c4_k: "04 / WHOLESALE (F2 / F7)",
       c4_t: "Bulk UOM & Dispatch Billing",
-      c4_d: "Dual-UOM conversion (MT to 50kg Bag), Vehicle No. and Delivery Site fields, Freight and Hamali totals on bills, purchase inward FIFO and party credit-limit warnings.",
-      c4_f: "F2 Dispatch · F7 Purchases",
-      c5_k: "05 / BACKUP & SECURITY (F10)",
-      c5_t: "AES-256 Backup & Access Control",
-      c5_d: "Encrypted .arthbak snapshots with OneDrive auto-backup, PBKDF2 salted PINs, Owner/Cashier RBAC, Ed25519 license verification and focused 5-tab F10 Settings.",
+      c4_d: "Dual-UOM conversion (MT to 50kg Bag), vehicle and delivery site fields, freight and hamali totals, purchase inward FIFO and credit-limit warnings.",
+      c4_f: "Dual-UOM · F7 Purchases",
+      c5_k: "05 / SECURITY (F10)",
+      c5_t: "Encrypted Backup & RBAC",
+      c5_d: "SQLite WAL durability, AES-256 .arthbak snapshots with OneDrive auto-sync, PBKDF2 PINs, Owner/Cashier access control, offline signed license key per PC and clean 5-tab Settings.",
       c5_f: "F10 5-Tab Settings",
-      c6_k: "06 / DOCUMENTS & PRINTING (F8)",
-      c6_t: "Invoices, Cheques & UPI QR",
-      c6_d: "Tax Invoices, Cash Memos, Challans and CTS-2010 cheques with exact-amount NPCI UPI payment QR codes across 80mm/58mm thermal and A4/A5 laser templates.",
+      c6_k: "06 / PRINTING (F8)",
+      c6_t: "Documents, Cheques & UPI QR",
+      c6_d: "Tax Invoices, Cash Memos, Challans and CTS-2010 cheques with exact-amount NPCI UPI payment QR codes across 80mm/58mm thermal and A4/A5 laser prints.",
       c6_f: "F8 Reprint · F11 2nd Display",
       spec_kicker: "TECHNICAL SPECIFICATIONS",
-      spec_title: "System details and standards.",
-      spec_lead: "Engineered for predictable performance on standard retail counter PCs.",
-      sp1_k: "Platform & Runtime",
-      sp1_v: "Windows 10 / 11 (64-bit), per-user local install, offline-first desktop binary (no external server required)",
-      sp2_k: "Database & Capacity",
-      sp2_v: "Embedded SQLite WAL with FTS5 full-text search tested across 50,000+ SKUs and additive versioned migrations",
-      sp3_k: "Financial & GST Engine",
-      sp3_v: "Integer-paise ledgers, Decimal ROUND_HALF_UP GST math, canonical Mod-36 GSTIN validation, Indian DD/MM/YYYY dates & ₹ formatting",
-      sp4_k: "Security & Backups",
-      sp4_v: "AES-256-GCM .arthbak snapshots (local + OneDrive auto-sync), PBKDF2-SHA256 PINs, Owner/Cashier RBAC & fail-closed SHA-256 updater",
-      sp5_k: "Licensing & AMC Model",
-      sp5_v: "2-software suite: ArthERP Pro (client installer, public key only) + Arth License Issuer (publisher-side Ed25519 signing)",
-      sp6_k: "Printing & Hardware",
-      sp6_v: "80mm / 58mm thermal receipts, A4 & A5 Portrait PDF/print templates, CTS-2010 bank cheques, dynamic NPCI UPI QR & F11 2nd display",
+      spec_title: "Architecture & runtime standards.",
+      spec_lead: "Predictable desktop performance on standard Windows counter hardware.",
+      sp1_k: "Platform & Install",
+      sp1_v: "Windows 10 / 11 (64-bit), offline-first local install, zero external database servers",
+      sp2_k: "Database Engine",
+      sp2_v: "Embedded SQLite WAL with FTS5 instant search tested at 50,000+ SKUs and safe versioned migrations",
+      sp3_k: "Financial & GST Math",
+      sp3_v: "Integer-paise ledgers, Decimal ROUND_HALF_UP GST calculations, canonical GSTIN validation, Indian DD/MM/YYYY dates & ₹ formatting",
+      sp4_k: "Backup & Access",
+      sp4_v: "AES-256 .arthbak archives (local + OneDrive auto-backup), PBKDF2 salted PINs, Owner/Cashier RBAC & SHA-256 verified updates",
+      sp5_k: "Licensing & AMC",
+      sp5_v: "Offline signed license key per PC; annual AMC renewals & upgrades by Arth Info Solutions",
+      sp6_k: "Settings & Printing",
+      sp6_v: "Streamlined 5-tab F10 Settings; 80mm/58mm thermal receipts, A4 & A5 Portrait PDFs, CTS-2010 cheques, NPCI UPI QR & F11 2nd display",
       scr_kicker: "PRODUCT SCREENSHOTS",
-      scr_title: "Inside the 7-Day Demo build.",
-      scr_lead: "Captured directly from ArthERP Pro with synthetic sample shop data. Click any screen to enlarge.",
+      scr_title: "Verified 7-Day Demo captures.",
+      scr_lead: "Real screens from the built-in 7-Day Demo environment. Select any screen to inspect full-size.",
       sc1_t: "Executive overview",
       sc2_t: "POS billing counter",
       sc3_t: "Inventory & FTS5 items",
@@ -97,9 +181,12 @@
       sc7_t: "Optional multi-godown",
       sc8_t: "Bulk & dispatch POS",
       sc9_t: "A5 Cash Memo & UPI QR",
+      st_1: "1. Download",
+      st_2: "2. Verify SHA-256",
+      st_3: "3. Install",
       rel_kicker: "OFFICIAL DOWNLOAD · RUNTIME MANIFEST",
       rel_title: "Download & verify installer.",
-      rel_lead: "All version numbers, byte counts and SHA-256 checksums on this page load live from version.json. Always verify the digest after downloading.",
+      rel_lead: "Version numbers, exact byte sizes and SHA-256 digests are fetched live from version.json. Always verify the digest after downloading.",
       rel_plat_k: "Platform",
       rel_plat_v: "Windows 10 / 11 · 64-bit",
       rel_chan_k: "Channel",
@@ -120,20 +207,21 @@
       chg_loading: "Loading release timeline…",
       gd_kicker: "DOCUMENTATION & PDFs",
       gd_title: "Printable setup & counter guides.",
-      gd_lead: "Self-contained PDF manuals for installation, staff training and counter shortcuts.",
+      gd_lead: "Self-contained PDF manuals for installation, counter workflows and keyboard shortcuts.",
       g1_k: "01 / INSTALL",
       g1_t: "Installation Guide",
       g1_d: "Windows requirements, SHA-256 verification and safe in-place upgrades.",
       g2_k: "02 / HANDBOOK",
       g2_t: "Client Quick Start",
-      g2_d: "Daily counter workflow, NPCI UPI QR, backup recovery and licensing.",
+      g2_d: "Daily counter workflow, NPCI UPI QR, backup recovery and offline signed keys.",
       g3_k: "03 / COUNTER",
       g3_t: "POS Shortcuts Card",
-      g3_d: "One-page F1–F12 reference sheet built for lamination at the billing desk.",
-      sup_kicker: "SUPPORT & LICENSING",
+      g3_d: "One-page F1–F12 reference sheet formatted for lamination at the billing desk.",
+      sup_kicker: "SUPPORT & AMC RENEWALS",
       sup_title: "Contact Arth Info Solutions.",
-      sup_lead: "For installation help, Ed25519 license activation via Arth License Issuer or AMC inquiries, include your installed version and a brief note.",
+      sup_lead: "For installation help, offline signed license keys per PC, or annual AMC renewals and upgrades by Arth Info Solutions, include your installed version and a short note.",
       sup_wa: "WhatsApp Support (+91-9839700750)",
+      foot_brand: "ArthERP Pro — Smart Billing, Smarter Growth · Arth Info Solutions",
       back_top: "Back to top ↑",
       foot_copy: "© 2026 Arth Info Solutions. All rights reserved.",
       foot_note: "Official release portal · Windows desktop ERP",
@@ -150,7 +238,7 @@
       dyn_live_bad: "UNAVAILABLE",
       dyn_status_ok: "Live manifest loaded successfully. Verify the installer checksum before installation.",
       dyn_status_bad: "Release manifest is currently unavailable. Refresh the page or retry shortly.",
-      dyn_copied: "Copied ✓",
+      dyn_copied: "Copied",
       dyn_copied_sha: "SHA-256 checksum copied to clipboard.",
       dyn_copied_ps: "PowerShell SHA-256 verification command copied to clipboard.",
       dyn_theme_dark: "Dark",
@@ -161,82 +249,78 @@
     },
     hi: {
       skip: "मुख्य सामग्री पर जाएँ",
-      nav_why: "परिचय",
+      nav_spotlight: "टूर",
       nav_caps: "क्षमताएँ",
       nav_specs: "तकनीकी विवरण",
       nav_screens: "स्क्रीनशॉट",
-      nav_release: "डाउनलोड व सत्यापन",
-      nav_changelog: "बदलाव इतिहास",
+      nav_release: "डाउनलोड",
+      nav_changelog: "चेंजलॉग",
       nav_guides: "गाइड",
-      nav_cta: "इंस्टॉलर डाउनलोड",
+      nav_cta: "डाउनलोड",
+      hero_tagline: "ArthERP Pro — स्मार्ट बिलिंग, स्मार्टर ग्रोथ",
       hero_title: "बिलिंग, स्टॉक और GST के लिए ऑफलाइन Windows ERP।",
-      hero_lead: "ArthERP Pro आपके कंप्यूटर पर तेज़ काउंटर बिलिंग, मल्टी-गोदाम इन्वेंटरी, GST रिटर्न और एन्क्रिप्टेड बैकअप को स्थानीय रूप से चलाता है — Ed25519 लाइसेंसिंग व AMC अपग्रेड के लिए Arth License Issuer के साथ।",
-      hero_screens: "प्रोडक्ट स्क्रीन देखें",
-      meta_os_k: "सिस्टम:",
-      meta_os_v: "Windows 10 / 11 (64-bit)",
-      meta_db_k: "डेटाबेस:",
-      meta_db_v: "एम्बेडेड SQLite WAL",
-      meta_amc_k: "सूट:",
-      meta_amc_v: "ArthERP Pro + Arth License Issuer",
-      preview_title: "ARTHERP PRO · बिज़नेस ओवरव्यू",
-      preview_badge: "7-दिन डेमो",
-      why_kicker: "ARTHERP PRO क्यों चुनें",
-      why_title: "भारतीय दुकानों और काउंटरों के लिए विश्वसनीय डेस्कटॉप सॉफ्टवेयर।",
-      why_lead: "बिना अलग डेटाबेस सर्वर, ब्राउज़र धीमेपन या अनिवार्य क्लाउड सब्सक्रिप्शन के दैनिक कार्य के लिए निर्मित।",
-      why1_k: "01 / डेटा पर आपका नियंत्रण",
-      why1_t: "SQLite WAL के साथ ऑफलाइन संचालन",
-      why1_d: "सभी बिल, स्टॉक लेजर और GST रिकॉर्ड क्रैश-सुरक्षित SQLite WAL जर्नलिंग के साथ आपके Windows पीसी पर ही सुरक्षित रहते हैं।",
-      why2_k: "02 / तेज़ काउंटर उपयोगिता",
-      why2_t: "माउस-मुक्त तेज़ बिलिंग के लिए तैयार",
-      why2_d: "समान F1–F12 शॉर्टकट्स, Ctrl+K क्विक जंप, 50,000+ SKU पर तुरंत FTS5 खोज, नॉन-ब्लॉकिंग Undo टोस्ट और अधूरा बिल बंद करने से पहले चेतावनी।",
-      why3_k: "03 / 2-सॉफ्टवेयर AMC मॉडल",
-      why3_t: "सत्यापित लाइसेंसिंग व सरल सेटिंग्स",
-      why3_d: "ArthERP Pro पब्लिशर-साइड Arth License Issuer की ऑफलाइन Ed25519 कुंजी के साथ जुड़ता है और स्वच्छ 5-टैब F10 सेटिंग्स देता है।",
+      hero_lead: "आपके Windows पीसी पर तेज़ काउंटर बिलिंग, मल्टी-गोदाम इन्वेंटरी, Decimal GST रिटर्न और एन्क्रिप्टेड .arthbak बैकअप — प्रति पीसी ऑफलाइन हस्ताक्षरित लाइसेंस कुंजी और Arth Info Solutions द्वारा वार्षिक AMC नवीनीकरण व अपग्रेड के साथ।",
+      hero_screens: "इंटरैक्टिव प्रोडक्ट टूर",
+      preview_title: "ARTHERP PRO · एग्जीक्यूटिव ओवरव्यू",
+      preview_badge: "लाइव डेमो",
+      pf_skus: "50,000+ SKUs",
+      pf_sqlite: "ऑफलाइन SQLite",
+      pf_gst: "Decimal GST",
+      pf_backup: "AES-256 बैकअप",
+      pf_sha: "SHA-256 सत्यापित",
+      sp_kicker: "इंटरैक्टिव प्रोडक्ट टूर",
+      sp_title: "प्रमुख मॉड्यूल लाइव देखें।",
+      sp_lead: "इंटरफ़ेस, कीबोर्ड शॉर्टकट और मुख्य परिचालन सुविधाएँ देखने के लिए नीचे कोई भी टैब चुनें।",
+      tab_pos: "POS काउंटर",
+      tab_inv: "इन्वेंटरी व गोदाम",
+      tab_gst: "GST व रिपोर्ट्स",
+      tab_bak: "बैकअप व सुरक्षा",
+      spot_all_screens: "नीचे सभी 9 स्क्रीन देखें →",
       cap_kicker: "मुख्य क्षमताएँ",
-      cap_title: "दैनिक व्यापार संचालन के छह प्रमुख मॉड्यूल।",
-      cap_lead: "हर कार्यप्रवाह एक ही स्थानीय SQLite डेटाबेस और मानक भारतीय DD/MM/YYYY तथा ₹ प्रारूप का पालन करता है।",
+      cap_title: "दैनिक रिटेल और थोक व्यापार के लिए निर्मित।",
+      cap_lead: "हर मॉड्यूल एक ही स्थानीय SQLite WAL फ़ाइल पर मानक भारतीय DD/MM/YYYY दिनांक और ₹ प्रारूप में कार्य करता है।",
       c1_k: "01 / तेज़ POS (F2)",
       c1_t: "POS बिलिंग व काउंटर फ्लो",
-      c1_d: "कीबोर्ड-प्रथम F1–F12 नेविगेशन, Ctrl+K कमांड पैलेट, आइटम हटाने पर Undo टोस्ट, अधूरा बिल सुरक्षा गार्ड, ड्यूल डिस्काउंट और 10+1/5+1 स्कीम।",
-      c1_f: "F2 POS · F12 त्वरित प्रिंट",
+      c1_d: "कीबोर्ड-प्रथम F1–F12 शॉर्टकट्स, Ctrl+K कमांड पैलेट, आइटम हटाने पर Undo टोस्ट, अनसेव्ड-कार्ट सुरक्षा गार्ड, ड्यूल डिस्काउंट और 10+1/5+1 स्कीम।",
+      c1_f: "F2 POS · Ctrl+K · F12 त्वरित प्रिंट",
       c2_k: "02 / इन्वेंटरी (F3)",
-      c2_t: "इन्वेंटरी व मल्टी-गोदाम प्रबंधन",
-      c2_d: "20ms से कम समय में FTS5 खोज के साथ 50,000+ SKUs के लिए वर्चुअल तालिका, HSN/SAC पिकर, स्टॉक मूल्यांकन और मुख्य + 2 वैकल्पिक गोदाम ट्रांसफर।",
+      c2_t: "इन्वेंटरी व मल्टी-गोदाम",
+      c2_d: "20ms से कम FTS5 खोज के साथ 50,000+ SKUs पर परीक्षित कैटलॉग, HSN/SAC पिकर, स्टॉक मूल्यांकन और मुख्य + 2 वैकल्पिक गोदाम ट्रांसफर।",
       c2_f: "F3 इन्वेंटरी · FTS5 खोज",
       c3_k: "03 / GST व लेखा (F5 / F6)",
-      c3_t: "GST रिटर्न व डबल-एंट्री खाते",
-      c3_d: "सटीक Decimal (ROUND_HALF_UP) टैक्स गणना, मानक GSTIN जांच, GSTR-1/GSTR-3B सारांश, GSTR-2B मिलान, खाता एजिंग, ट्रायल बैलेंस, P&L और बैलेंस शीट।",
+      c3_t: "Decimal GST व डबल-एंट्री खाते",
+      c3_d: "सटीक Decimal (ROUND_HALF_UP) कर गणना, मानक GSTIN जांच, GSTR-1/3B सारांश, GSTR-2B आयात, खाता एजिंग, ट्रायल बैलेंस, P&L और बैलेंस शीट।",
       c3_f: "F4 खाता · F5 GST · F6 रिपोर्ट्स",
-      c4_k: "04 / थोक व डिस्पैच",
+      c4_k: "04 / थोक व्यापार (F2 / F7)",
       c4_t: "थोक UOM और डिस्पैच बिलिंग",
-      c4_d: "ड्यूल-UOM रूपांतरण (MT से 50kg बैग), वाहन नंबर और डिलीवरी स्थल, बिल पर भाड़ा/हमाली, परचेज़ इनवर्ड FIFO और ग्राहक क्रेडिट-लिमिट अलर्ट।",
-      c4_f: "F2 डिस्पैच · F7 परचेज़",
-      c5_k: "05 / बैकअप व सुरक्षा (F10)",
-      c5_t: "AES-256 बैकअप व एक्सेस कंट्रोल",
-      c5_d: "OneDrive ऑटो-बैकअप सहित एन्क्रिप्टेड .arthbak स्नैपशॉट, PBKDF2 सॉल्टेड PIN, Owner/Cashier RBAC, Ed25519 लाइसेंस सत्यापन और स्पष्ट 5-टैब F10 सेटिंग्स।",
+      c4_d: "ड्यूल-UOM रूपांतरण (MT से 50kg बैग), वाहन व डिलीवरी स्थल, बिल पर भाड़ा/हमाली, परचेज़ इनवर्ड FIFO और क्रेडिट-लिमिट चेतावनी।",
+      c4_f: "ड्यूल-UOM · F7 परचेज़",
+      c5_k: "05 / सुरक्षा (F10)",
+      c5_t: "एन्क्रिप्टेड बैकअप व भूमिका नियंत्रण",
+      c5_d: "SQLite WAL सुरक्षा, OneDrive ऑटो-सिंक सहित AES-256 .arthbak स्नैपशॉट, PBKDF2 PIN, Owner/Cashier एक्सेस, प्रति पीसी ऑफलाइन लाइसेंस कुंजी और 5-टैब सेटिंग्स।",
       c5_f: "F10 5-टैब सेटिंग्स",
-      c6_k: "06 / दस्तावेज़ व प्रिंटिंग (F8)",
-      c6_t: "इनवॉइस, चेक व UPI QR प्रिंट",
-      c6_d: "80mm/58mm थर्मल और A4/A5 लेज़र टेम्प्लेट्स पर टैक्स इनवॉइस, कैश मेमो, चालान, CTS-2010 बैंक चेक तथा सटीक राशि वाला NPCI UPI भुगतान QR।",
-      c6_f: "F8 रीप्रिंट · F11 दूसरा डिस्प्ले",
+      c6_k: "06 / प्रिंटिंग (F8)",
+      c6_t: "दस्तावेज़, चेक व UPI QR",
+      c6_d: "80mm/58mm थर्मल और A4/A5 लेज़र पर टैक्स इनवॉइस, कैश मेमो, चालान, CTS-2010 बैंक चेक तथा सटीक राशि वाला NPCI UPI भुगतान QR।",
+      c6_f: "F8 रीप्रिंट · F11 कस्टमर स्क्रीन",
       spec_kicker: "तकनीकी विवरण",
-      spec_title: "सिस्टम विनिर्देश और मानक।",
-      spec_lead: "सामान्य रिटेल काउंटर कंप्यूटर पर स्थिर और तेज़ कार्यक्षमता के लिए निर्मित।",
-      sp1_k: "प्लेटफॉर्म व रनटाइम",
-      sp1_v: "Windows 10 / 11 (64-bit), प्रति-यूज़र स्थानीय इंस्टॉल, ऑफलाइन-फर्स्ट डेस्कटॉप सॉफ्टवेयर (कोई अलग सर्वर आवश्यक नहीं)",
-      sp2_k: "डेटाबेस व क्षमता",
-      sp2_v: "FTS5 फुल-टेक्स्ट सर्च के साथ एम्बेडेड SQLite WAL, 50,000+ SKUs और सुरक्षित माइग्रेशन के लिए परीक्षित",
-      sp3_k: "वित्तीय व GST इंजन",
-      sp3_v: "पूर्णांक-पैसे लेजर, Decimal ROUND_HALF_UP टैक्स गणना, Mod-36 GSTIN जांच, भारतीय DD/MM/YYYY दिनांक व ₹ प्रारूप",
-      sp4_k: "सुरक्षा व रिकवरी",
-      sp4_v: "AES-256-GCM .arthbak बैकअप (लोकल + OneDrive ऑटो-सिंक), PBKDF2-SHA256 PIN, Owner/Cashier RBAC व SHA-256 अपडेटर",
-      sp5_k: "लाइसेंसिंग व AMC मॉडल",
-      sp5_v: "2-सॉफ्टवेयर सूट: ArthERP Pro (क्लाइंट इंस्टॉलर, केवल पब्लिक की) + Arth License Issuer (पब्लिशर-साइड Ed25519 हस्ताक्षर)",
-      sp6_k: "प्रिंटिंग व हार्डवेयर",
-      sp6_v: "80mm / 58mm थर्मल रसीद, A4 व A5 पोर्ट्रेट PDF/प्रिंट, CTS-2010 चेक प्रिंटिंग, डायनामिक NPCI UPI QR और F11 कस्टमर स्क्रीन",
+      spec_title: "आर्किटेक्चर और रनटाइम मानक।",
+      spec_lead: "सामान्य Windows काउंटर कंप्यूटर पर स्थिर और विश्वसनीय गति के लिए डिज़ाइन किया गया।",
+      sp1_k: "प्लेटफॉर्म व इंस्टॉल",
+      sp1_v: "Windows 10 / 11 (64-bit), ऑफलाइन-फर्स्ट स्थानीय इंस्टॉल, कोई बाहरी डेटाबेस सर्वर आवश्यक नहीं",
+      sp2_k: "डेटाबेस इंजन",
+      sp2_v: "50,000+ SKUs और सुरक्षित माइग्रेशन के लिए परीक्षित FTS5 त्वरित खोज युक्त एम्बेडेड SQLite WAL",
+      sp3_k: "वित्तीय व GST गणित",
+      sp3_v: "पूर्णांक-पैसे लेजर, Decimal ROUND_HALF_UP टैक्स गणना, मानक GSTIN सत्यापन, भारतीय DD/MM/YYYY दिनांक व ₹ प्रारूप",
+      sp4_k: "बैकअप व सुरक्षा",
+      sp4_v: "AES-256 .arthbak बैकअप (लोकल + OneDrive ऑटो-सिंक), PBKDF2 सॉल्टेड PIN, Owner/Cashier RBAC व SHA-256 सत्यापित अपडेट",
+      sp5_k: "लाइसेंस व AMC",
+      sp5_v: "प्रति पीसी ऑफलाइन हस्ताक्षरित लाइसेंस कुंजी; Arth Info Solutions द्वारा वार्षिक AMC नवीनीकरण व अपग्रेड",
+      sp6_k: "सेटिंग्स व प्रिंटिंग",
+      sp6_v: "सरल 5-टैब F10 सेटिंग्स; 80mm/58mm थर्मल, A4 व A5 पोर्ट्रेट PDF, CTS-2010 चेक, NPCI UPI QR और F11 दूसरा डिस्प्ले",
       scr_kicker: "प्रोडक्ट स्क्रीनशॉट",
-      scr_title: "7-दिन डेमो बिल्ड की झलक।",
-      scr_lead: "नमूना दुकान डेटा के साथ लाइव ArthERP Pro से लिए गए स्क्रीनशॉट। बड़ा देखने के लिए किसी भी स्क्रीन पर क्लिक करें।",
+      scr_title: "सत्यापित 7-दिन डेमो स्क्रीन।",
+      scr_lead: "अंतर्निर्मित 7-दिन डेमो वातावरण से लिए गए वास्तविक स्क्रीनशॉट। बड़ा देखने के लिए किसी भी स्क्रीन पर क्लिक करें।",
       sc1_t: "एग्जीक्यूटिव ओवरव्यू",
       sc2_t: "POS बिलिंग काउंटर",
       sc3_t: "इन्वेंटरी व FTS5 आइटम",
@@ -246,9 +330,12 @@
       sc7_t: "वैकल्पिक मल्टी-गोदाम",
       sc8_t: "थोक व डिस्पैच POS",
       sc9_t: "A5 कैश मेमो व UPI QR",
+      st_1: "1. डाउनलोड करें",
+      st_2: "2. SHA-256 सत्यापित करें",
+      st_3: "3. इंस्टॉल करें",
       rel_kicker: "आधिकारिक डाउनलोड · लाइव मैनिफेस्ट",
       rel_title: "इंस्टॉलर डाउनलोड व सत्यापित करें।",
-      rel_lead: "इस पृष्ठ पर सभी संस्करण संख्या, फ़ाइल आकार और SHA-256 चेकसम सीधे version.json से लोड होते हैं। इंस्टॉल करने से पहले डाइजेस्ट अवश्य मिलाएँ।",
+      rel_lead: "संस्करण संख्या, सटीक फ़ाइल आकार और SHA-256 डाइजेस्ट सीधे version.json से लाइव लोड होते हैं। डाउनलोड के बाद डाइजेस्ट अवश्य मिलाएँ।",
       rel_plat_k: "प्लेटफॉर्म",
       rel_plat_v: "Windows 10 / 11 · 64-bit",
       rel_chan_k: "चैनल",
@@ -275,14 +362,15 @@
       g1_d: "Windows आवश्यकताएँ, SHA-256 जांच और सुरक्षित अपग्रेड चरण।",
       g2_k: "02 / हैंडबुक",
       g2_t: "क्लाइंट क्विक स्टार्ट",
-      g2_d: "दैनिक बिलिंग कार्य, NPCI UPI QR, बैकअप रिस्टोर और लाइसेंसिंग।",
+      g2_d: "दैनिक काउंटर कार्य, NPCI UPI QR, बैकअप रिकवरी और ऑफलाइन लाइसेंस कुंजी।",
       g3_k: "03 / काउंटर",
       g3_t: "POS शॉर्टकट्स कार्ड",
       g3_d: "बिलिंग डेस्क के पास लेमिनेट करके रखने के लिए 1-पृष्ठ F1–F12 चार्ट।",
-      sup_kicker: "सहायता व लाइसेंसिंग",
+      sup_kicker: "सहायता व AMC नवीनीकरण",
       sup_title: "Arth Info Solutions से संपर्क करें।",
-      sup_lead: "इंस्टॉलेशन सहायता, Arth License Issuer द्वारा Ed25519 लाइसेंस सक्रियण या AMC पूछताछ के लिए अपना संस्करण और संक्षिप्त विवरण साझा करें।",
+      sup_lead: "इंस्टॉलेशन सहायता, प्रति पीसी ऑफलाइन हस्ताक्षरित लाइसेंस कुंजी या Arth Info Solutions द्वारा वार्षिक AMC नवीनीकरण व अपग्रेड के लिए अपना संस्करण और संक्षिप्त विवरण भेजें।",
       sup_wa: "WhatsApp सहायता (+91-9839700750)",
+      foot_brand: "ArthERP Pro — स्मार्ट बिलिंग, स्मार्टर ग्रोथ · Arth Info Solutions",
       back_top: "ऊपर जाएँ ↑",
       foot_copy: "© 2026 Arth Info Solutions. सर्वाधिकार सुरक्षित।",
       foot_note: "आधिकारिक रिलीज़ पोर्टल · Windows डेस्कटॉप ERP",
@@ -299,7 +387,7 @@
       dyn_live_bad: "अनुपलब्ध",
       dyn_status_ok: "लाइव मैनिफेस्ट लोड हो गया है। इंस्टॉल करने से पहले चेकसम अवश्य सत्यापित करें।",
       dyn_status_bad: "रिलीज़ मैनिफेस्ट अभी उपलब्ध नहीं है। कृपया पृष्ठ रिफ्रेश करें या कुछ देर बाद प्रयास करें।",
-      dyn_copied: "कॉपी हो गया ✓",
+      dyn_copied: "कॉपी हो गया",
       dyn_copied_sha: "SHA-256 चेकसम क्लिपबोर्ड पर कॉपी हो गया।",
       dyn_copied_ps: "PowerShell सत्यापन कमांड क्लिपबोर्ड पर कॉपी हो गया।",
       dyn_theme_dark: "डार्क",
@@ -331,6 +419,42 @@
     const idx = notes.indexOf("Support policy:");
     return idx >= 0 ? notes.slice(idx).trim() : "";
   };
+
+  const renderSpotlight = (spotKey) => {
+    const key = SPOTLIGHT_DATA[spotKey] ? spotKey : "pos";
+    currentSpot = key;
+    const item = SPOTLIGHT_DATA[key];
+    const copy = item[currentLang] || item.en;
+
+    document.querySelectorAll(".spotlight-tab").forEach((tab) => {
+      const active = tab.dataset.spot === key;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    const img = $("#spotlight-img");
+    if (img && img.getAttribute("src") !== item.img) {
+      img.classList.add("is-swapping");
+      img.setAttribute("src", item.img);
+      img.setAttribute("alt", item.alt);
+      setTimeout(() => img.classList.remove("is-swapping"), 140);
+    }
+
+    item.chips.forEach((chipText, idx) => {
+      const el = $(`#spot-chip-${idx + 1}`);
+      if (el) el.textContent = chipText;
+    });
+
+    if ($("#spotlight-title")) $("#spotlight-title").textContent = copy.title;
+    copy.points.forEach((ptText, idx) => {
+      const el = $(`#spot-pt-${idx + 1}`);
+      if (el) el.textContent = ptText;
+    });
+  };
+
+  document.querySelectorAll(".spotlight-tab").forEach((tab) => {
+    tab.addEventListener("click", () => renderSpotlight(tab.dataset.spot));
+  });
 
   const renderTimeline = (entries) => {
     const list = $("#changelog-list");
@@ -525,6 +649,7 @@
     if (enBtn) enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
     if (hiBtn) hiBtn.setAttribute("aria-pressed", String(currentLang === "hi"));
 
+    renderSpotlight(currentSpot);
     syncThemeUI(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
     if (manifest) {
@@ -568,9 +693,8 @@
       applyUnavailableState();
     });
 
-  async function copy(text, btn, statusMsg) {
+  async function copyText(text, btn, labelEl, origKey, statusMsg) {
     if (!text) return;
-    const old = btn.textContent;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -582,19 +706,24 @@
       ta.remove();
     }
     btn.classList.add("is-copied");
-    btn.textContent = t("dyn_copied");
+    if (labelEl) labelEl.textContent = t("dyn_copied");
     const status = $("#manifest-status");
     if (status && statusMsg) status.textContent = statusMsg;
     setTimeout(() => {
       btn.classList.remove("is-copied");
-      const i18nKey = btn.getAttribute("data-i18n");
-      btn.textContent = i18nKey ? t(i18nKey) : old;
+      if (labelEl) labelEl.textContent = t(origKey);
     }, 1700);
   }
 
   $("#copy-sha")?.addEventListener("click", () => {
     if (manifest) {
-      copy(String(manifest.sha256).trim().toLowerCase(), $("#copy-sha"), t("dyn_copied_sha"));
+      copyText(
+        String(manifest.sha256).trim().toLowerCase(),
+        $("#copy-sha"),
+        $("#copy-sha-label"),
+        "btn_copy_sha",
+        t("dyn_copied_sha")
+      );
     }
   });
 
@@ -602,9 +731,11 @@
     if (manifest) {
       const sha = String(manifest.sha256).trim().toLowerCase();
       const exeName = String(manifest.download_url).trim().split("/").pop() || "setup.exe";
-      copy(
+      copyText(
         `(Get-FileHash "$env:USERPROFILE\\Downloads\\${exeName}" -Algorithm SHA256).Hash.ToLower() -eq "${sha}"`,
         $("#copy-ps"),
+        $("#copy-ps-label"),
+        "btn_copy_ps",
         t("dyn_copied_ps")
       );
     }
@@ -635,6 +766,27 @@
       localStorage.setItem("arth-theme", next);
     } catch {}
   });
+
+  const header = $("#site-header");
+  const navLinks = Array.from(document.querySelectorAll('#nav a[href^="#"]'));
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  const updateScrollUI = () => {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    let activeId = "";
+    const offset = window.scrollY + 120;
+    for (const sec of observedSections) {
+      if (sec.offsetTop <= offset) activeId = `#${sec.id}`;
+    }
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("href") === activeId);
+    });
+  };
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
 
   const menuBtn = $("#menu");
   const nav = $("#nav");

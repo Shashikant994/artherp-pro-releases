@@ -168,6 +168,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             (docs / "portal.js").write_text(portal_js_text, encoding="utf-8")
             (docs / "theme-init.js").write_text(theme_js_text, encoding="utf-8")
             (docs / "portal.css").write_text((REPO_ROOT / "docs/portal.css").read_text(encoding="utf-8"), encoding="utf-8")
+            (docs / "version.json").write_text((REPO_ROOT / "docs/version.json").read_text(encoding="utf-8"), encoding="utf-8")
             (docs / "app.js").write_text(js_text, encoding="utf-8")
             manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
             errors: list[str] = []
@@ -259,6 +260,18 @@ class ReleaseIntegrityTests(unittest.TestCase):
             js_mutation=lambda text: text.replace("Arth Info Solutions", "ArthERP Info Solutions", 1)
         )
         self.assertTrue(any("non-canonical branding" in e for e in bad_brand), bad_brand)
+
+        missing_tagline = self._portal_errors(
+            html_mutation=lambda text: text.replace("Smart Billing, Smarter Growth", "Generic Billing")
+        )
+        self.assertTrue(any("Smart Billing, Smarter Growth" in e for e in missing_tagline), missing_tagline)
+
+        leaked_issuer = self._portal_errors(
+            portal_js_mutation=lambda text: text.replace(
+                "Offline signed license key per PC", "Arth License Issuer via Ed25519", 1
+            )
+        )
+        self.assertTrue(any("Internal licensing term" in e for e in leaked_issuer), leaked_issuer)
 
 
 if __name__ == "__main__":

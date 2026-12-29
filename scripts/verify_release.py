@@ -524,6 +524,29 @@ def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: 
         for banned_portal in ("soundbox", "arthpay", "upi listener", "not built for", "pharma", "loyalty points", "local ai", "macos"):
             if banned_portal in html_text.lower() or banned_portal in portal_js_text.lower():
                 errors.append(f"Excluded portal copy found ({banned_portal}) in docs/index.html or docs/portal.js")
+        if "Smart Billing, Smarter Growth" not in html_text or "Smart Billing, Smarter Growth" not in portal_js_text:
+            errors.append("Canonical tagline 'Smart Billing, Smarter Growth' must appear in docs/index.html and docs/portal.js")
+        docs_manifest_text = _read_text(root, "docs/version.json", errors) or ""
+        banned_internal_licensing = (
+            "arth license issuer",
+            "publisher-side",
+            "2-software",
+            "two-software",
+            "2-सॉफ्टवेयर",
+            "public key only",
+            "पब्लिक की",
+            "ed25519",
+        )
+        for doc_rel, doc_body in (
+            ("docs/index.html", html_text),
+            ("docs/portal.js", portal_js_text),
+            ("docs/theme-init.js", theme_init_text),
+            ("docs/version.json", docs_manifest_text),
+        ):
+            lowered = doc_body.lower()
+            for term in banned_internal_licensing:
+                if term in lowered:
+                    errors.append(f"Internal licensing term {term!r} must be removed from {doc_rel}")
 
         if app_js_path.is_file():
             js_text = _read_text(root, "docs/app.js", errors)

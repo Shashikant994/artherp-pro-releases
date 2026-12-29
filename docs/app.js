@@ -14,7 +14,7 @@ const FALLBACK_MANIFEST = {
   "notes": "ArthERP Pro v4.7.0 — Smart Billing Smarter Growth by Arth Info Solutions. Focused, streamlined desktop ERP release featuring a cleaner 5-tab F10 Settings workspace, faster startup, trimmed runtime dependencies, and a leaner Windows installer. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.",
   "changelog": [
     "v4.7.0: Streamlined F10 Settings into 5 focused tabs (Business Profile & Themes, Invoice Series, Godowns, AES-256 Backup & Security, License & Support), trimmed legacy voice/HTTP packaging dependencies for faster startup and a smaller installer, and added automated cleanup guard tests.",
-    "v4.6.0: Exact Decimal ROUND_HALF_UP GST & invoice-line precision across billing and templates; canonical core/gstin.py Mod-36 validation & standalone core/gdrive.py GDriveCredentialsProvider; full retirement of legacy artherp_core/ (-33,906 LOC) with automated AST import-guard test and clean Arth License Issuer decoupling; MainWindow error-banner controls standardized to 34px.",
+    "v4.6.0: Exact Decimal ROUND_HALF_UP GST & invoice-line precision across billing and templates; canonical core/gstin.py Mod-36 validation & standalone core/gdrive.py GDriveCredentialsProvider; full retirement of legacy artherp_core/ (-33,906 LOC) with automated AST import-guard test and clean offline per-PC licensing decoupling; MainWindow error-banner controls standardized to 34px.",
     "v4.5.0: Security hardening & RBAC enforcement across core/services; crash-safe AES-256 .arthbak recovery, graceful SQLite WAL shutdown & per-view error boundaries; 22x faster Khata aging & 3.5x faster GSTR-3B via SQLite indexes/batching; non-blocking Undo toast, Ctrl+K Command Palette & POS draft autosave; interactive 4-step Onboarding Tour, actionable Notification Inbox, collapsible F10 Advanced Settings & unified Peacock Feather design tokens.",
     "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
@@ -48,7 +48,7 @@ const I18N = {
     metric_installer: "Slim NSIS LZMA",
     metric_speed: "50K+ SKU FTS5",
     metric_offline: "Offline SQLite WAL",
-    metric_crypto: "Ed25519 + Backups",
+    metric_crypto: "Signed Keys + Backups",
     manifest_title: "Official Release Manifest",
     lbl_version: "Version",
     lbl_date: "Release Date",
@@ -128,7 +128,7 @@ const I18N = {
     pdf1_title: "POS Counter Shortcuts Card",
     pdf1_desc: "Print and laminate beside your billing monitor. Includes all F1–F12 keys, POS checkout tips, dynamic UPI QR flow & backup reminder.",
     pdf2_title: "Client Quick Start Handbook",
-    pdf2_desc: "Complete counter handbook covering 1-click setup, Bulk & Multi-Godown Dispatch, Brand Assets, F1–F12 shortcuts, Ed25519 licensing, AES-256 Recovery Key & printers.",
+    pdf2_desc: "Complete counter handbook covering 1-click setup, Bulk & Multi-Godown Dispatch, Brand Assets, F1–F12 shortcuts, offline signed license keys, AES-256 Recovery Key & printers.",
     pdf3_title: "Installation & Troubleshooting Guide",
     pdf3_desc: "System requirements, SHA-256 PowerShell verification, SmartScreen steps, Try Demo Shop, safe upgrades & Windows troubleshooting paths.",
     btn_open_pdf: "Open / Download PDF",
@@ -203,7 +203,7 @@ const I18N = {
     metric_installer: "स्लिम NSIS LZMA",
     metric_speed: "50K+ SKU FTS5",
     metric_offline: "ऑफलाइन SQLite WAL",
-    metric_crypto: "Ed25519 + बैकअप",
+    metric_crypto: "हस्ताक्षरित कुंजी + बैकअप",
     manifest_title: "आधिकारिक रिलीज़ मैनिफ़ेस्ट",
     lbl_version: "वर्ज़न",
     lbl_date: "रिलीज़ तारीख",
@@ -283,7 +283,7 @@ const I18N = {
     pdf1_title: "POS काउंटर शॉर्टकट्स कार्ड",
     pdf1_desc: "अपने बिलिंग मॉनिटर के पास प्रिंट और लैमिनेट करें। सभी F1–F12 शॉर्टकट, POS टिप्स, साउंडबॉक्स और बैकअप रिमाइंडर।",
     pdf2_title: "क्लाइंट क्विक स्टार्ट हैंडबुक",
-    pdf2_desc: "1-क्लिक सेटअप, थोक व गोदाम डिस्पैच, ब्रांड एसेट्स, F1–F12, Ed25519 लाइसेंस, AES-256 रिकवरी की और प्रिंटर सेटअप।",
+    pdf2_desc: "1-क्लिक सेटअप, थोक व गोदाम डिस्पैच, ब्रांड एसेट्स, F1–F12, ऑफलाइन लाइसेंस कुंजी, AES-256 रिकवरी की और प्रिंटर सेटअप।",
     pdf3_title: "इंस्टॉलेशन और ट्रबलशूटिंग गाइड",
     pdf3_desc: "सिस्टम ज़रूरतें, SHA-256 जांच, SmartScreen समाधान, Demo Shop, सुरक्षित अपग्रेड और तकनीकी समाधान।",
     btn_open_pdf: "PDF खोलें / डाउनलोड करें",
@@ -458,12 +458,12 @@ const RELEASE_PILLARS = {
   en: [
     { kicker: "CLOUD & DISPATCH", title: "OneDrive Sync & 2-Godown", body: "Auto-detected AES-256 OneDrive .arthbak backups, MT ↔ 50kg Bag UOM conversion, and Main + 2 configurable godowns." },
     { kicker: "ARCHITECTURE", title: "Modular Layered Core", body: "Zero-SQL UI separation across core, database, services & ui layers backed by offline SQLite WAL transactions." },
-    { kicker: "SECURITY & TRUST", title: "AES-256 & Ed25519", body: "Encrypted daily .arthbak snapshots, 5-second new-PC restore with 32-char AES-256 Recovery Key, and hardware-bound offline licensing." }
+    { kicker: "SECURITY & TRUST", title: "AES-256 & Signed Keys", body: "Encrypted daily .arthbak snapshots, 5-second new-PC restore with 32-char AES-256 Recovery Key, and offline signed license key per PC." }
   ],
   hi: [
     { kicker: "क्लाउड और डिस्पैच", title: "OneDrive सिंक और 2-गोदाम", body: "ऑटो-डिटेक्ट AES-256 OneDrive .arthbak बैकअप, MT ↔ 50kg बोरी रूपांतरण और मुख्य + 2 वैकल्पिक गोदाम सपोर्ट।" },
     { kicker: "आर्किटेक्चर", title: "मॉड्यूलर लेयर्ड कोर", body: "ऑफलाइन SQLite WAL ट्रांज़ैक्शन और तेज़ FTS5 इंडेक्सिंग के साथ उच्च-स्थिरता वाला डेस्कटॉप आर्किटेक्चर।" },
-    { kicker: "सुरक्षा और भरोसा", title: "AES-256 और Ed25519", body: "रोज़ाना एन्क्रिप्टेड .arthbak बैकअप, 32-अक्षर की रिकवरी की से 5 सेकंड में रिस्टोर और ऑफलाइन Ed25519 लाइसेंस।" }
+    { kicker: "सुरक्षा और भरोसा", title: "AES-256 और हस्ताक्षरित कुंजी", body: "रोज़ाना एन्क्रिप्टेड .arthbak बैकअप, 32-अक्षर की रिकवरी की से 5 सेकंड में रिस्टोर और प्रति पीसी ऑफलाइन लाइसेंस कुंजी।" }
   ]
 };
 
@@ -485,7 +485,7 @@ const FAQS = [
     hi: ["काउंटर पर डायनेमिक NPCI UPI QR कैसे काम करता है?", "Settings (F10) → Business Profile में अपना UPI ID सेव करें और POS (F2) में UPI चुनें। ArthERP Pro बिल और F11 कस्टमर स्क्रीन पर सटीक राशि का लाइव NPCI QR दिखाता है।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.7.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.7.0 installer. Your live database, offline signed license key, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
     hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.7.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
