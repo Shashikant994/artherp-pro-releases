@@ -74,7 +74,7 @@ SHORTCUTS = [
     ("F7", "Purchases &amp; Inward", "Supplier purchase bills, FIFO COGS &amp; automatic GSTR-2B reconcile."),
     ("F8", "Reprint &amp; Bill History", "Instant Thermal (80mm/58mm) or Laser (A4/A5) invoice reprint studio."),
     ("F9", "Receive Payment / Vasooli", "Collect customer credit balance, record vouchers &amp; cheque entries."),
-    ("F10", "Settings &amp; Integrations", "Firm profile, GSTIN, UPI ID, Printers, Soundbox, Backups &amp; Licensing."),
+    ("F10", "Settings &amp; Integrations", "Firm profile, GSTIN, UPI ID, Invoice Series, Godowns, Backups &amp; Licensing."),
     ("F11", "Customer 2nd Display", "Dual-monitor live cart, savings banner &amp; dynamic UPI payment QR."),
     ("F12", "Save &amp; Silent Print", "Complete POS checkout, silent thermal print &amp; auto cash drawer open."),
 ]
@@ -564,12 +564,12 @@ def build_shortcuts_card(meta: dict, styles: dict):
             ),
         ],
         [
-            Paragraph("2. Smart Soundbox &amp; Dynamic UPI QR", styles["strip_title"]),
+            Paragraph("2. Dynamic NPCI UPI QR &amp; 2nd Screen", styles["strip_title"]),
             Paragraph(
                 "• Choose <b>UPI</b> in POS (F2) for dynamic NPCI QR.<br/>"
+                "• Exact amount pre-filled — zero manual typing.<br/>"
                 "• Customer sees live cart &amp; QR on <b>F11</b> screen.<br/>"
-                "• Neural Hindi/English voice payment confirmation.<br/>"
-                "• Auto Windows SAPI offline voice fallback.",
+                "• Zero third-party gateway fees or extra hardware.",
                 styles["strip_body"],
             ),
         ],
@@ -737,15 +737,15 @@ def build_client_quickstart(meta: dict, styles: dict):
         )
     )
 
-    # Section 5: Smart Soundbox & 0% UPI
+    # Section 5: Dynamic NPCI UPI QR & Split Payments
     story.append(Spacer(1, 3 * mm))
-    story.append(section_heading("05", "Smart Soundbox Voice Announcements & Dynamic UPI QR", styles, usable_w))
+    story.append(section_heading("05", "Dynamic NPCI UPI QR & Split Counter Payments", styles, usable_w))
     story.append(Spacer(1, 2 * mm))
     for item in [
         "• In <b>POS Billing (F2)</b>, select <b>UPI</b> to show a dynamic exact-amount NPCI QR code on your counter invoice and <b>F11</b> customer display.",
-        "• On checkout, ArthERP Pro announces payment confirmation aloud in crisp Hindi or English neural speech (<i>\"₹520 prapt hue — Dhanyavaad!\"</i>).",
-        "• Receipt prints silently and cash drawer opens automatically — zero mouse clicks required.",
-        "• Customize Hindi/English language, volume, speed, offline <b>Windows SAPI</b> fallback, and personalized shop greeting in <b>F10 → Smart Soundbox</b>.",
+        "• Record instant Cash, UPI, Card, or Split payments cleanly with automatic Khata &amp; Daybook postings.",
+        "• Receipt prints cleanly and cash drawer opens automatically — zero mouse clicks required.",
+        "• Configure your shop UPI ID, prefix formatting, and thermal/A4/A5 print layout preferences in <b>F10 → Business Profile &amp; Themes</b>.",
     ]:
         story.append(Paragraph(item, styles["bullet"]))
 
@@ -923,8 +923,8 @@ def build_install_guide(meta: dict, styles: dict):
                             "Add an exclusion for <b>%LOCALAPPDATA%\\Programs\\ArthERP_Pro</b> after confirming the SHA-256 checksum.",
                         ],
                         [
-                            "<b>Soundbox voice silent</b>",
-                            f"Check Windows output volume. v{meta['version']} includes automatic offline <b>Windows SAPI</b> fallback — test in <b>F10 → Smart Soundbox</b>.",
+                            "<b>UPI QR not displaying on bill</b>",
+                            "Verify your valid UPI ID (e.g. <b>shop@upi</b>) is saved under <b>F10 → Business Profile &amp; Themes</b> and UPI payment mode is selected.",
                         ],
                         [
                             "<b>Thermal receipt clips / wraps</b>",

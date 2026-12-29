@@ -1,9 +1,9 @@
-# ArthERP Pro `v4.6.0` — Installation, Upgrade & Troubleshooting Guide
+# ArthERP Pro `v4.7.0` — Installation, Upgrade & Troubleshooting Guide
 
 **Arth Info Solutions • Smart Billing Smarter Growth**
 
-> **Current Release:** `v4.6.0` (`2026-12-29`) · **Installer:** `ArthERP_Pro_Setup.exe` (`29.12 MB` / `27.78 MiB` · `29,124,792 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
-> **Support policy:** v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.
+> **Current Release:** `v4.7.0` (`2026-12-29`) · **Installer:** `ArthERP_Pro_Setup.exe` (`27.96 MB` / `26.66 MiB` · `27,958,278 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
+> **Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
 >
 > Looking for a print-ready copy? Download [`docs/pdf/ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf).
 
@@ -26,7 +26,7 @@ This guide walks you through installing ArthERP Pro on a fresh Windows PC, safel
 
 ## 2. Download & Verify Integrity (Recommended)
 
-1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.6.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe) or the Release Portal.
+1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.7.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe) or the Release Portal.
 2. *(Recommended)* Verify the **SHA-256 checksum** in Windows PowerShell to ensure the installer has not been corrupted or tampered with:
 
 ```powershell
@@ -36,7 +36,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de
+cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426
 ```
 
 ---
@@ -68,7 +68,7 @@ Click **Try Demo Shop** on the login screen to launch an isolated 7-day sample r
 - 5 sample parties (customers & suppliers)
 - 7 GST sales bills, 2 purchase invoices, 2 expenses & 2 bank cheques
 
-Practice POS billing (`F2`), thermal printing, Soundbox announcements, GST reports (`F5`), and Financial P&L (`F6`) with zero risk to your live accounts.
+Practice POS billing (`F2`), thermal printing, dynamic NPCI UPI QR checkout, GST reports (`F5`), and Financial P&L (`F6`) with zero risk to your live accounts.
 
 ### Option B: Configure Your Live Business Profile
 On first live launch, the **30-Day Full Feature Trial** activates automatically.
@@ -100,13 +100,13 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 
 ---
 
-## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.6.0`)
+## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.7.0`)
 
-ArthERP Pro `v4.6.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
+ArthERP Pro `v4.7.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
 
 1. **Close ArthERP Pro completely** before running the new installer (check the system tray if minimized).
 2. *(Best Practice)* Ensure you have your **32-character AES-256 Recovery Key** saved safely.
-3. Run **`ArthERP_Pro_Setup.exe` (`v4.6.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
+3. Run **`ArthERP_Pro_Setup.exe` (`v4.7.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
 4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting, HSN/SAC FTS5 directory, and migrations `v007`–`v008`) and invalidates cached stylesheets automatically.
 
 ---
@@ -117,7 +117,7 @@ ArthERP Pro `v4.6.0` supports direct in-place upgrades from any version **`v2.0.
 | :--- | :--- |
 | **Windows SmartScreen blocks the installer** | Click **More info → Run anyway** after verifying the official SHA-256 checksum above. |
 | **Antivirus flags `ArthERP_Pro_Setup.exe`** | Add an exclusion for `%LOCALAPPDATA%\Programs\ArthERP_Pro` in Windows Security / your antivirus suite, only after verifying the SHA-256 hash matches `version.json`. |
-| **Soundbox voice test is silent** | Check your counter speaker/Bluetooth volume in Windows. In `v4.6.0`, ArthERP Pro automatically falls back to offline **Windows SAPI** speech if online TTS is unavailable. Verify voice settings under `F10 → Smart Soundbox`. |
+| **UPI QR not displaying on bill** | Ensure your valid shop UPI ID (e.g., `shop@upi`) is saved under `F10 → Business Profile & Themes` and select **UPI** at POS checkout. |
 | **Thermal receipt text wraps or clips** | Open `F10 → Printers`, match your exact paper width (`80mm` 48-column vs `58mm` 32-column), and print the calibration test ruler. |
 | **Logo or signature upload rejected** | Ensure Firm Logo is **`<= 1.0 MB`** (`300 × 120 px` ideal) and Authorised Signature is **`<= 500 KB`** (`300 × 150 px` ideal) in PNG/JPG format. |
 | **Moving to a new PC after hardware failure** | Install ArthERP Pro on the new PC, choose **Restore from Backup**, select your latest `*.arthbak` file, and enter your saved **32-character AES-256 Recovery Key**. Contact **Arth Info Solutions** on WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) for hardware license transfer if needed. |
@@ -130,7 +130,7 @@ ArthERP Pro `v4.6.0` supports direct in-place upgrades from any version **`v2.0.
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
 - **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 
-**Next Step:** Read [`Client_QuickStart.md`](./Client_QuickStart.md) for daily counter shortcuts, Smart Soundbox setup, HSN/SAC updates, CTS-2010 Cheque Printing, and Licensing activation.
+**Next Step:** Read [`Client_QuickStart.md`](./Client_QuickStart.md) for daily counter shortcuts, dynamic NPCI UPI QR setup, HSN/SAC updates, CTS-2010 Cheque Printing, and Licensing activation.
 
 ---
 

@@ -1,18 +1,18 @@
 # ArthERP Pro — Client Quick Start & Counter Handbook
 
-**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Smart Soundbox POS (`v4.6.0`)**
+**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Dynamic UPI QR POS (`v4.7.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 
 Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
 
-**Support policy:** v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.
+**Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
 
 ---
 
 ## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`** (`29.12 MB` / `27.78 MiB` · `29,124,792 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`27.96 MB` / `26.66 MiB` · `27,958,278 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
 2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
 4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs) — no external server setup required.
@@ -35,7 +35,7 @@ ArthERP Pro is engineered for rapid, 100% mouse-free counter billing:
 | **`F7`** | **Purchases & Inward** | Supplier inward stock entry, FIFO COGS & automated GSTR-2B reconciliation |
 | **`F8`** | **Reprint & Bill History** | Instant Thermal (`80mm`/`58mm`) or Laser (`A4`/`A5`) invoice reprint studio |
 | **`F9`** | **Receive Payment / Vasooli** | Collect customer balance, record payment vouchers & manage cheque entries |
-| **`F10`** | **Settings & Integrations** | Business profile, GSTIN, UPI ID, Printers, Smart Soundbox, Backups & Licensing |
+| **`F10`** | **Settings & Integrations** | Business profile, GSTIN, UPI ID, Invoice Series, Godowns, Backups & Licensing |
 | **`F11`** | **Customer 2nd Display** | Toggle dual-monitor customer-facing live cart, savings & dynamic QR screen |
 | **`F12`** | **Save & Silent Print** | Complete POS checkout, print receipt silently & open cash drawer |
 
@@ -77,19 +77,14 @@ ArthERP Pro encrypts every automated daily backup using **AES-256** encryption s
 
 ---
 
-## 5. Smart Soundbox Voice Announcements & Dynamic UPI QR
+## 5. Dynamic NPCI UPI QR & Split Counter Payments
 
-ArthERP Pro includes a built-in voice soundbox that speaks directly through your counter speakers or Bluetooth box — eliminating third-party soundbox rental fees:
+ArthERP Pro generates exact-amount dynamic NPCI UPI payment QRs directly at your counter without any third-party gateway fees or extra hardware:
 
 1. In **POS Billing (`F2`)**, select **UPI** as payment mode to display a dynamic, exact-amount `upi://pay` QR code (on your invoice and on the optional `F11` Customer 2nd Screen).
-2. Once you confirm payment received on your phone/bank app, ArthERP Pro marks the bill **`PAID VIA UPI`** and announces aloud:
-   - Hindi: *"₹520 UPI par prapt hue"*
-   - English: *"Payment of Rupees 520 received via UPI"*
+2. Confirm payment received on your counter device and complete checkout as **`PAID VIA UPI`** (or split across Cash / UPI / Card cleanly with automatic Khata & Daybook postings).
 3. The receipt prints automatically and your cash drawer opens without touching the mouse.
-4. Customize voice controls in **Settings (`F10`) → Smart Soundbox**:
-   - Switch between **Hindi / English** (with automatic offline Windows **SAPI** fallback if internet is unavailable).
-   - Adjust announcement volume and speech speed.
-   - Set a custom shop greeting (e.g., *"Shree Ganesh Supermarket mein aapka swagat hai"*).
+4. Configure your shop UPI ID and profile preferences in **Settings (`F10`) → Business Profile & Themes**.
 
 ---
 

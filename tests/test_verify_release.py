@@ -32,9 +32,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://github.com/Shashikant994/artherp-pro-releases/releases/download/"
-    "v4.6.0/ArthERP_Pro_Setup.exe"
+    "v4.7.0/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de"
+CURRENT_SHA = "cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -51,7 +51,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
         )
         self.assertTrue(is_version_pinned_url(pinned, "4.3.1"))
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.6.0"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.7.0"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(

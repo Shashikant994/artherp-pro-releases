@@ -5,6 +5,18 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.7.0] — 2026-12-29
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe) · **Size:** `27.96 MB` (`27,958,278` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426`
+> **Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
+
+### Changed, Trimmed & Verified
+- **Streamlined Settings & Dependency Trim:** Simplified `F10` Settings into 5 focused tabs (`Business Profile & Themes`, `Invoice Numbering Series`, `Godowns (Optional)`, `AES-256 Backup & Security`, `License & Support`), retired legacy voice/HTTP packaging dependencies for faster startup and a smaller `27.96 MB` (`27,958,278`-byte) installer, and added automated cleanup guard tests (`tests/test_no_legacy_soundbox_or_arthpay.py`).
+- **Release Portal & Guide Refresh:** Refreshed all 9 setup portal screenshots from live `ArthERP Pro v4.7.0` 7-Day Demo builds and regenerated the 3 printable PDF handbooks.
+
+---
+
 ## [v4.6.0] — 2026-12-29
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe) · **Size:** `29.12 MB` (`29,124,792` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`

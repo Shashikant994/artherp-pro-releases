@@ -68,11 +68,17 @@ HISTORICAL_RELEASES = {
         "size_bytes": 29289694,
         "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
     },
+    "4.6.0": {
+        "release_date": "2026-12-29",
+        "sha256": "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de",
+        "size_bytes": 29124792,
+        "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe",
+    },
 }
 SUPPORT_POLICY = (
-    "v4.6.x actively supported and recommended; "
-    "v4.5.x previous supported release; "
-    "v4.4.x and earlier legacy / unsupported."
+    "v4.7.x actively supported and recommended; "
+    "v4.6.x previous supported release; "
+    "v4.5.x and earlier legacy / unsupported."
 )
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),

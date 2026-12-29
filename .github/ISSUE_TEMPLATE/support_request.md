@@ -1,6 +1,6 @@
 ---
 name: Setup & Support Question
-about: Ask a question about installation, printer calibration, UPI Soundbox, or upgrades
+about: Ask a question about installation, printer calibration, UPI QR, or upgrades
 title: "[Support] "
 labels: question
 ---
@@ -8,8 +8,8 @@ labels: question
 > **Privacy Reminder:** Never share your 32-character AES-256 Recovery Key, `.lic` license file, or customer database in public issues. For license activation or hardware transfers, contact **Arth Info Solutions** directly via WhatsApp (`+91-9839700750`) or Email (`support.arthinfo@gmail.com`).
 
 ### Details
-- **ArthERP Pro Version:** `v3.1.0`
-- **Topic:** (Installation / Upgrade / Printer Setup / Smart Soundbox / HSN-SAC / Backup Restore)
+- **ArthERP Pro Version:** `v4.7.0`
+- **Topic:** (Installation / Upgrade / Printer Setup / UPI QR & Billing / HSN-SAC / Backup Restore)
 
 ### Question
 Describe what you need help with:
