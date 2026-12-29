@@ -167,6 +167,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             (docs / "index.html").write_text(html_text, encoding="utf-8")
             (docs / "portal.js").write_text(portal_js_text, encoding="utf-8")
             (docs / "theme-init.js").write_text(theme_js_text, encoding="utf-8")
+            (docs / "portal.css").write_text((REPO_ROOT / "docs/portal.css").read_text(encoding="utf-8"), encoding="utf-8")
             (docs / "app.js").write_text(js_text, encoding="utf-8")
             manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
             errors: list[str] = []

@@ -516,6 +516,14 @@ def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: 
             errors.append("docs/portal.js must render a clean unavailable state on manifest fetch failure")
         if "arth-theme" not in theme_init_text or "arth-theme" not in portal_js_text:
             errors.append("Portal theme scripts must share the localStorage key 'arth-theme'")
+        if "arth-lang" not in theme_init_text or "arth-lang" not in portal_js_text:
+            errors.append("Portal language scripts must share the localStorage key 'arth-lang'")
+        portal_css_text = _read_text(root, "docs/portal.css", errors) or ""
+        if any(legacy in (html_text + portal_css_text).lower() for legacy in ("#102a24", "orbit-a", "hero-stamp", "float-note")):
+            errors.append("Legacy Peacock Feather / orb CSS tokens must remain removed from portal")
+        for banned_portal in ("soundbox", "arthpay", "upi listener", "not built for", "pharma", "loyalty points", "local ai", "macos"):
+            if banned_portal in html_text.lower() or banned_portal in portal_js_text.lower():
+                errors.append(f"Excluded portal copy found ({banned_portal}) in docs/index.html or docs/portal.js")
 
         if app_js_path.is_file():
             js_text = _read_text(root, "docs/app.js", errors)

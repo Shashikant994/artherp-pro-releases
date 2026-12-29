@@ -1,75 +1,436 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a24">
-<meta name="description" content="Official ArthERP Pro Windows ERP release portal. Download the verified installer, inspect release SHA-256 checksums, explore product screens and read setup guides.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Official ArthERP Pro release portal by Arth Info Solutions. Verify SHA-256 checksums, inspect product capabilities and screens, and download the Windows installer.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'">
 <link rel="canonical" href="https://shashikant994.github.io/artherp-pro-releases/">
-<link rel="icon" href="./assets/app.ico"><link rel="preload" as="image" href="./assets/brand-logo.png">
+<link rel="icon" href="./assets/app.ico">
+<link rel="preload" as="image" href="./assets/brand-logo.png">
 <script src="./theme-init.js"></script>
 <link rel="stylesheet" href="./portal.css">
 <title>ArthERP Pro — Official Release Portal</title>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="wrap nav">
-<a class="brand" href="#home"><img src="./assets/brand-logo.png" alt="ArthERP Pro" width="155" height="46" decoding="async"><span class="brand-ver" id="brand-ver" hidden></span></a>
-<button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav id="nav"><a href="#product">Product</a><a href="#capabilities">Capabilities</a><a href="#screens">Screenshots</a><a href="#release">Release &amp; Verify</a><a href="#changelog">Changelog</a><a href="#guides">Guides</a><a href="#support">Support</a></nav>
-<div class="nav-actions"><button class="theme" id="theme" aria-label="Switch to dark theme" aria-pressed="false"><span id="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Dark</span></button><a class="nav-cta" href="#release">Get the installer <span>↗</span></a></div>
-</div></header>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#home">
+      <img src="./assets/brand-logo.png" alt="ArthERP Pro" width="155" height="46" decoding="async">
+      <span class="brand-ver" id="brand-ver" hidden></span>
+    </a>
+
+    <nav class="nav-links" id="nav" aria-label="Primary navigation">
+      <a href="#why" data-i18n="nav_why">Overview</a>
+      <a href="#capabilities" data-i18n="nav_caps">Capabilities</a>
+      <a href="#specs" data-i18n="nav_specs">Specs</a>
+      <a href="#screens" data-i18n="nav_screens">Screenshots</a>
+      <a href="#release" data-i18n="nav_release">Download &amp; Verify</a>
+      <a href="#changelog" data-i18n="nav_changelog">Changelog</a>
+      <a href="#guides" data-i18n="nav_guides">Guides</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="lang-hi" data-set-lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button type="button" class="theme-btn" id="theme" aria-label="Switch to dark theme" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+        <span id="theme-label">Dark</span>
+      </button>
+      <a class="nav-cta" href="#release" data-i18n="nav_cta">Get installer</a>
+      <button type="button" class="menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
 <main id="main">
-<section class="hero" id="home"><div class="hero-grid wrap">
-<div class="hero-copy"><div class="eyebrow" id="hero-chip-text"><i></i> <span id="hero-chip-label">Loading latest release…</span> <span>·</span> ARTH INFO SOLUTIONS</div>
-<h1>Run your business.<br><em>Not your paperwork.</em></h1>
-<p class="hero-lead">A practical desktop ERP for Indian retail, wholesale and bulk dispatch businesses — paired with Arth License Issuer for Ed25519 licensing and AMC upgrades.</p>
-<div class="hero-actions"><a class="btn btn-gold" id="hero-cta" href="#release"><span id="hero-cta-label">Explore latest release</span> <b aria-hidden="true">↓</b></a><a class="btn btn-outline" href="#screens">See the product <b aria-hidden="true">↗</b></a></div>
-<div class="hero-proof"><span><b>01</b> Offline-first desktop</span><span><b>02</b> GST-ready workflows</span><span><b>03</b> Your data, on your PC</span></div></div>
-<div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="product-window"><div class="window-top"><span class="window-dots">● ● ●</span><span>ARTHERP PRO <small>BUSINESS OVERVIEW</small></span><span class="window-live">● LIVE DEMO</span></div><img src="./assets/screenshots/01-dashboard.png" alt="ArthERP Pro dashboard preview" width="2250" height="1250" decoding="async"></div><div class="float-note"><span class="note-icon">₹</span><span><b>One connected workspace</b><small>Counter · Stock · Accounts</small></span></div><div class="hero-stamp">BUILT<br>FOR INDIA</div></div>
-</div><div class="hero-bottom"><div class="wrap hero-bottom-inner"><span>BUSINESS MANAGEMENT, MADE CLEAR</span><span>RETAIL <i>✳</i> WHOLESALE <i>✳</i> DISPATCH</span></div></div></section>
-<section class="intro section" id="product"><div class="wrap intro-grid"><div><div class="kicker">THE PRODUCT</div><h2>Everything important.<br><em>In one place.</em></h2></div><div class="intro-copy"><p>ArthERP Pro brings everyday business operations together without depending on a separate database server or a permanent internet connection.</p><p>Keep the counter moving, stay on top of inventory, manage tax records and produce clean business documents from a Windows desktop.</p><a class="text-link" href="#capabilities">Explore core capabilities <span>→</span></a></div></div></section>
-<section class="capabilities section" id="capabilities"><div class="wrap"><div class="section-head"><div><div class="kicker">MADE FOR DAILY OPERATIONS</div><h2>Less friction.<br><em>More control.</em></h2></div><p>Purpose-built workflows for the details that keep an Indian business moving.</p></div>
-<div class="feature-grid">
-<article class="feature feature-dark"><span class="feature-no">01 / COUNTER</span><div class="feature-icon">⌁</div><h3>Fast POS billing</h3><p>Keyboard-first F1–F12 workflows, Ctrl+K quick jump, Undo toast, quick item lookup &amp; customer credit visibility.</p><span class="feature-foot">BILLING &amp; CASH DESK ↗</span></article>
-<article class="feature"><span class="feature-no">02 / INVENTORY</span><div class="feature-icon">▦</div><h3>Stock that stays in view</h3><p>SKU catalogue, stock valuation, optional godowns and inter-godown movement.</p><span class="feature-foot">ITEMS &amp; STOCK ↗</span></article>
-<article class="feature"><span class="feature-no">03 / COMPLIANCE</span><div class="feature-icon">⌗</div><h3>GST &amp; accounts</h3><p>Tax invoice records, GSTR-3B &amp; GSTR-1 summaries, ledgers and double-entry accounting.</p><span class="feature-foot">RECORDS &amp; REPORTS ↗</span></article>
-<article class="feature"><span class="feature-no">04 / DISPATCH</span><div class="feature-icon">⇢</div><h3>Wholesale &amp; dispatch</h3><p>Bulk dual-UOM workflows, vehicle and delivery details, freight/hamali and godown selection.</p><span class="feature-foot">BULK BUSINESS ↗</span></article>
-<article class="feature"><span class="feature-no">05 / CONTINUITY</span><div class="feature-icon">⟳</div><h3>Backup &amp; resilience</h3><p>Crash-safe SQLite WAL storage with verified AES-256 .arthbak snapshots &amp; OneDrive auto-backup.</p><span class="feature-foot">YOUR BUSINESS DATA ↗</span></article>
-<article class="feature feature-accent"><span class="feature-no">06 / DOCUMENTS</span><div class="feature-icon">▤</div><h3>Professional prints</h3><p>Tax invoices, cash memos and challans with NPCI UPI QR designed for crisp day-to-day use.</p><span class="feature-foot">PRINT WITH CONFIDENCE ↗</span></article>
-</div></div></section>
-<section class="screens section" id="screens"><div class="wrap"><div class="section-head"><div><div class="kicker">A LOOK INSIDE</div><h2>Real screens.<br><em>Real workflows.</em></h2></div><p>Product captures from the built-in 7-Day Demo environment. Select any screen to view it larger.</p></div>
-<div class="screen-grid">
-<figure class="screen screen-large"><button class="screen-open" data-image="./assets/screenshots/01-dashboard.png" data-title="Executive overview"><img src="./assets/screenshots/01-dashboard.png" alt="Executive overview dashboard" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>01 / Overview</b><strong>Executive dashboard</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/02-billing-pos.png" data-title="POS billing"><img src="./assets/screenshots/02-billing-pos.png" alt="POS billing screen" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>02 / Counter</b><strong>POS billing</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/03-inventory.png" data-title="Inventory"><img src="./assets/screenshots/03-inventory.png" alt="Inventory management screen" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>03 / Stock</b><strong>Inventory &amp; items</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/04-gst-center.png" data-title="GST centre"><img src="./assets/screenshots/04-gst-center.png" alt="GST centre screen" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>04 / Compliance</b><strong>GST centre</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/05-past-bills.png" data-title="Past bills"><img src="./assets/screenshots/05-past-bills.png" alt="Past bills and invoices" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>05 / Records</b><strong>Past bills &amp; invoices</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/07-onedrive-backup.png" data-title="OneDrive backup"><img src="./assets/screenshots/07-onedrive-backup.png" alt="OneDrive backup settings" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>06 / Backup</b><strong>Encrypted backup</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/08-godowns-optional.png" data-title="Multi-godown stock"><img src="./assets/screenshots/08-godowns-optional.png" alt="Optional multi-godown stock" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>07 / Dispatch</b><strong>Multi-godown stock</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/09-pos-cement-transport.png" data-title="Bulk dispatch POS"><img src="./assets/screenshots/09-pos-cement-transport.png" alt="Bulk dispatch POS" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>08 / Wholesale</b><strong>Bulk dispatch POS</strong></figcaption></figure>
-<figure class="screen"><button class="screen-open" data-image="./assets/screenshots/10-cash-memo-print.png" data-title="Cash memo print"><img src="./assets/screenshots/10-cash-memo-print.png" alt="Cash memo print preview" width="1167" height="1653" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>09 / Printing</b><strong>Cash memo print</strong></figcaption></figure>
-</div></div></section>
-<section class="release section" id="release"><div class="wrap release-layout"><div class="release-copy"><div class="kicker kicker-light">OFFICIAL RELEASE · LIVE MANIFEST</div><h2>Get back to<br><em>business.</em></h2><p>Download the current stable Windows installer. Verify the published checksum before running the setup file.</p><div class="release-meta"><span><small>PLATFORM</small><b>Windows 10 / 11 · 64-bit</b></span><span><small>RELEASE CHANNEL</small><b id="release-channel">Stable · Loading…</b></span></div><a class="btn btn-gold release-download" id="download-btn" href="#release" aria-disabled="true"><span id="download-label">Loading installer details…</span></a><small class="download-note" id="download-note">Fetching release manifest…</small></div>
-<div class="manifest"><div class="manifest-top"><div><span class="manifest-eyebrow">OFFICIAL RELEASE MANIFEST</span><h3>Release integrity</h3></div><span class="live" id="manifest-live"><i></i> <span id="manifest-live-label">LOADING · VERSION.JSON</span></span></div>
-<div class="manifest-stats"><div><small>VERSION</small><b id="m-version">—</b></div><div><small>RELEASE DATE</small><b id="m-date">—</b></div><div><small>EXACT SIZE</small><b id="m-bytes">—</b></div><div><small>UPGRADE PATH</small><b id="m-upgrade">Auto-Migrated</b></div></div>
-<div id="sha-block" hidden>
-<div class="hash-heading"><span>SHA-256 · MANIFEST DIGEST</span><span class="verified">✓ PUBLISHED DIGEST</span></div><code class="hash" id="m-sha256"></code>
-<p class="manifest-foot">PowerShell SHA-256: <code id="ps-verify-code"></code></p>
-</div>
-<p class="manifest-unavailable" id="manifest-unavailable" hidden>Release checksum and installer link are currently unavailable.</p>
-<span id="hero-sha-text" class="sr-only"></span><span id="metric-size" class="sr-only"></span><div class="manifest-actions"><button class="copy-primary" id="copy-sha" disabled>Copy SHA-256</button><button class="copy-secondary" id="copy-ps" disabled>Copy PowerShell Verify</button></div>
-<div class="manifest-links"><a href="./version.json">version.json ↗</a><a href="./releases/version.json">Release JSON ↗</a><a href="./releases/SHA256SUMS.txt">SHA256SUMS.txt ↗</a></div><p class="manifest-foot" id="support-policy"></p><p class="manifest-foot" id="manifest-status" aria-live="polite">Fetching live release manifest…</p>
-</div></div></section>
-<section class="changelog section" id="changelog"><div class="wrap"><div class="section-head"><div><div class="kicker">RELEASE HISTORY</div><h2>What changed.<br><em>Version by version.</em></h2></div><p>Published release highlights loaded directly from the live manifest.</p></div><ol class="timeline" id="changelog-list"><li class="timeline-item" id="changelog-status"><p class="timeline-text">Loading release timeline…</p></li></ol></div></section>
-<section class="guides section" id="guides"><div class="wrap"><div class="section-head"><div><div class="kicker">GET STARTED</div><h2>Good to go.<br><em>Step by step.</em></h2></div><p>Keep the essentials close — from the first installation to daily counter shortcuts.</p></div><div class="guide-grid">
-<a class="guide" href="./pdf/ArthERP_Pro_Install_Guide.pdf" target="_blank" rel="noopener"><span>01 / INSTALL</span><b>Installation guide</b><small>Prepare Windows and complete setup.</small><i>PDF ↗</i></a>
-<a class="guide" href="./pdf/ArthERP_Pro_Client_QuickStart.pdf" target="_blank" rel="noopener"><span>02 / FIRST STEPS</span><b>Client quick start</b><small>Get familiar with the everyday workflow.</small><i>PDF ↗</i></a>
-<a class="guide" href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener"><span>03 / COUNTER</span><b>POS shortcuts card</b><small>Keep F1–F12 commands beside the desk.</small><i>PDF ↗</i></a>
-</div></div></section>
-<section class="support section" id="support"><div class="wrap support-inner"><div><div class="kicker">NEED A HAND?</div><h2>We’re here to<br><em>help you move.</em></h2></div><div class="support-copy"><p>For installation, licensing or product support, contact Arth Info Solutions. Share your release version and a short description of the issue so the team can help faster.</p><div class="support-links"><a href="https://wa.me/919839700750" target="_blank" rel="noopener">WhatsApp support <b>↗</b></a><a href="mailto:support.arthinfo@gmail.com">support.arthinfo@gmail.com <b>↗</b></a></div></div></div></section>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="hero-chip-label">Loading latest release…</span>
+          <span>·</span>
+          <span>Arth Info Solutions</span>
+        </div>
+        <h1 data-i18n="hero_title">Offline-first Windows ERP for billing, stock and GST.</h1>
+        <p data-i18n="hero_lead">ArthERP Pro keeps fast counter billing, multi-godown inventory, GST returns and encrypted backups running locally on your PC — paired with Arth License Issuer for Ed25519 licensing and AMC upgrades.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-cta" href="#release">
+            <span id="hero-cta-label">Explore latest release</span>
+          </a>
+          <a class="btn btn-secondary" href="#screens" data-i18n="hero_screens">View product screens</a>
+        </div>
+        <div class="hero-meta-row">
+          <span class="hero-meta-item"><strong data-i18n="meta_os_k">OS:</strong> <span data-i18n="meta_os_v">Windows 10 / 11 (64-bit)</span></span>
+          <span class="hero-meta-item"><strong data-i18n="meta_db_k">Database:</strong> <span data-i18n="meta_db_v">Embedded SQLite WAL</span></span>
+          <span class="hero-meta-item"><strong data-i18n="meta_amc_k">Suite:</strong> <span data-i18n="meta_amc_v">ArthERP Pro + Arth License Issuer</span></span>
+        </div>
+      </div>
+
+      <div class="preview-frame">
+        <div class="preview-bar">
+          <span class="preview-dots" aria-hidden="true">● ● ●</span>
+          <span data-i18n="preview_title">ARTHERP PRO · BUSINESS OVERVIEW</span>
+          <span class="preview-tag" data-i18n="preview_badge">7-DAY DEMO</span>
+        </div>
+        <img src="./assets/screenshots/01-dashboard.png" alt="ArthERP Pro Executive Overview" width="2250" height="1250" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="why_kicker">WHY ARTHERP PRO</div>
+          <h2 data-i18n="why_title">Practical desktop software for Indian counters.</h2>
+        </div>
+        <p class="section-lead" data-i18n="why_lead">Designed for daily reliability without separate database servers, browser lag or mandatory cloud subscriptions.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <span class="card-kicker" data-i18n="why1_k">01 / LOCAL DATA OWNERSHIP</span>
+          <h3 data-i18n="why1_t">Runs locally with SQLite WAL</h3>
+          <p data-i18n="why1_d">All bills, stock ledgers and GST records stay on your Windows drive with crash-safe SQLite WAL journaling — zero external database server needed.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="why2_k">02 / COUNTER ERGONOMICS</span>
+          <h3 data-i18n="why2_t">Built for mouse-free billing</h3>
+          <p data-i18n="why2_d">Consistent F1–F12 shortcuts, Ctrl+K quick jump, 50,000+ SKU instant FTS5 lookup, non-blocking Undo toasts and unsaved-cart protection.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="why3_k">03 / TWO-SOFTWARE AMC SUITE</span>
+          <h3 data-i18n="why3_t">Verified licensing &amp; clean Settings</h3>
+          <p data-i18n="why3_d">ArthERP Pro pairs cleanly with publisher-side Arth License Issuer for offline Ed25519 keys, backed by a streamlined 5-tab F10 Settings workspace.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="cap_kicker">CORE CAPABILITIES</div>
+          <h2 data-i18n="cap_title">Six modules covering everyday operations.</h2>
+        </div>
+        <p class="section-lead" data-i18n="cap_lead">Every workflow shares one local SQLite database and standard Indian DD/MM/YYYY and ₹ grouping formats.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <span class="card-kicker" data-i18n="c1_k">01 / FAST POS (F2)</span>
+          <h3 data-i18n="c1_t">POS Billing &amp; Counter Flow</h3>
+          <p data-i18n="c1_d">Keyboard-first F1–F12 navigation, Ctrl+K Command Palette, Undo toast when removing cart lines, unsaved-cart exit guard, dual discounts and 10+1/5+1 schemes.</p>
+          <span class="card-foot" data-i18n="c1_f">F2 POS · F12 Quick Print</span>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="c2_k">02 / INVENTORY (F3)</span>
+          <h3 data-i18n="c2_t">Inventory &amp; Multi-Godown</h3>
+          <p data-i18n="c2_d">Virtual table supporting 50,000+ SKUs with sub-20ms FTS5 search, HSN/SAC picker, stock valuation, plus optional Main + up to 2 godowns with transfers.</p>
+          <span class="card-foot" data-i18n="c2_f">F3 Inventory · FTS5 Lookup</span>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="c3_k">03 / GST &amp; ACCOUNTING (F5 / F6)</span>
+          <h3 data-i18n="c3_t">GST Returns &amp; Double-Entry Books</h3>
+          <p data-i18n="c3_d">Exact Decimal (ROUND_HALF_UP) tax math, canonical GSTIN validation, GSTR-1/GSTR-3B summaries, GSTR-2B reconciliation, Khata aging, Trial Balance, P&amp;L and Balance Sheet.</p>
+          <span class="card-foot" data-i18n="c3_f">F4 Khata · F5 GST · F6 Reports</span>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="c4_k">04 / WHOLESALE &amp; DISPATCH</span>
+          <h3 data-i18n="c4_t">Bulk UOM &amp; Dispatch Billing</h3>
+          <p data-i18n="c4_d">Dual-UOM conversion (MT to 50kg Bag), Vehicle No. and Delivery Site fields, Freight and Hamali totals on bills, purchase inward FIFO and party credit-limit warnings.</p>
+          <span class="card-foot" data-i18n="c4_f">F2 Dispatch · F7 Purchases</span>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="c5_k">05 / BACKUP &amp; SECURITY (F10)</span>
+          <h3 data-i18n="c5_t">AES-256 Backup &amp; Access Control</h3>
+          <p data-i18n="c5_d">Encrypted .arthbak snapshots with OneDrive auto-backup, PBKDF2 salted PINs, Owner/Cashier RBAC, Ed25519 license verification and focused 5-tab F10 Settings.</p>
+          <span class="card-foot" data-i18n="c5_f">F10 5-Tab Settings</span>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-i18n="c6_k">06 / DOCUMENTS &amp; PRINTING (F8)</span>
+          <h3 data-i18n="c6_t">Invoices, Cheques &amp; UPI QR</h3>
+          <p data-i18n="c6_d">Tax Invoices, Cash Memos, Challans and CTS-2010 cheques with exact-amount NPCI UPI payment QR codes across 80mm/58mm thermal and A4/A5 laser templates.</p>
+          <span class="card-foot" data-i18n="c6_f">F8 Reprint · F11 2nd Display</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="spec_kicker">TECHNICAL SPECIFICATIONS</div>
+          <h2 data-i18n="spec_title">System details and standards.</h2>
+        </div>
+        <p class="section-lead" data-i18n="spec_lead">Engineered for predictable performance on standard retail counter PCs.</p>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th data-i18n="sp1_k">Platform &amp; Runtime</th>
+              <td data-i18n="sp1_v">Windows 10 / 11 (64-bit), per-user local install, offline-first desktop binary (no external server required)</td>
+            </tr>
+            <tr>
+              <th data-i18n="sp2_k">Database &amp; Capacity</th>
+              <td data-i18n="sp2_v">Embedded SQLite WAL with FTS5 full-text search tested across 50,000+ SKUs and additive versioned migrations</td>
+            </tr>
+            <tr>
+              <th data-i18n="sp3_k">Financial &amp; GST Engine</th>
+              <td data-i18n="sp3_v">Integer-paise ledgers, Decimal ROUND_HALF_UP GST math, canonical Mod-36 GSTIN validation, Indian DD/MM/YYYY dates &amp; ₹ formatting</td>
+            </tr>
+            <tr>
+              <th data-i18n="sp4_k">Security &amp; Backups</th>
+              <td data-i18n="sp4_v">AES-256-GCM .arthbak snapshots (local + OneDrive auto-sync), PBKDF2-SHA256 PINs, Owner/Cashier RBAC &amp; fail-closed SHA-256 updater</td>
+            </tr>
+            <tr>
+              <th data-i18n="sp5_k">Licensing &amp; AMC Model</th>
+              <td data-i18n="sp5_v">2-software suite: ArthERP Pro (client installer, public key only) + Arth License Issuer (publisher-side Ed25519 signing)</td>
+            </tr>
+            <tr>
+              <th data-i18n="sp6_k">Printing &amp; Hardware</th>
+              <td data-i18n="sp6_v">80mm / 58mm thermal receipts, A4 &amp; A5 Portrait PDF/print templates, CTS-2010 bank cheques, dynamic NPCI UPI QR &amp; F11 2nd display</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="scr_kicker">PRODUCT SCREENSHOTS</div>
+          <h2 data-i18n="scr_title">Inside the 7-Day Demo build.</h2>
+        </div>
+        <p class="section-lead" data-i18n="scr_lead">Captured directly from ArthERP Pro with synthetic sample shop data. Click any screen to enlarge.</p>
+      </div>
+      <div class="screen-grid">
+        <figure class="screen-card screen-card-wide">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/01-dashboard.png" data-i18n-title="sc1_t">
+            <img src="./assets/screenshots/01-dashboard.png" alt="Executive overview dashboard" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc1_t">Executive overview</strong><b>01</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/02-billing-pos.png" data-i18n-title="sc2_t">
+            <img src="./assets/screenshots/02-billing-pos.png" alt="POS billing screen" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc2_t">POS billing counter</strong><b>02</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/03-inventory.png" data-i18n-title="sc3_t">
+            <img src="./assets/screenshots/03-inventory.png" alt="Inventory management screen" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc3_t">Inventory &amp; FTS5 items</strong><b>03</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/04-gst-center.png" data-i18n-title="sc4_t">
+            <img src="./assets/screenshots/04-gst-center.png" alt="GST statutory center" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc4_t">GST statutory center</strong><b>04</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/05-past-bills.png" data-i18n-title="sc5_t">
+            <img src="./assets/screenshots/05-past-bills.png" alt="Past bills and reprint studio" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc5_t">Past bills &amp; reprint</strong><b>05</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/07-onedrive-backup.png" data-i18n-title="sc6_t">
+            <img src="./assets/screenshots/07-onedrive-backup.png" alt="AES-256 Backup and Settings" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc6_t">AES-256 Backup &amp; Security</strong><b>06</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/08-godowns-optional.png" data-i18n-title="sc7_t">
+            <img src="./assets/screenshots/08-godowns-optional.png" alt="Optional multi-godown settings" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc7_t">Optional multi-godown</strong><b>07</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open" data-image="./assets/screenshots/09-pos-cement-transport.png" data-i18n-title="sc8_t">
+            <img src="./assets/screenshots/09-pos-cement-transport.png" alt="Bulk dispatch POS" width="2250" height="1250" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc8_t">Bulk &amp; dispatch POS</strong><b>08</b></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <button type="button" class="screen-open screen-open-print" data-image="./assets/screenshots/10-cash-memo-print.png" data-i18n-title="sc9_t">
+            <img src="./assets/screenshots/10-cash-memo-print.png" alt="A5 Cash Memo print with NPCI UPI QR" width="1167" height="1653" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="screen-caption"><strong data-i18n="sc9_t">A5 Cash Memo &amp; UPI QR</strong><b>09</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="release">
+    <div class="wrap release-layout">
+      <div class="release-copy">
+        <div class="kicker" data-i18n="rel_kicker">OFFICIAL DOWNLOAD · RUNTIME MANIFEST</div>
+        <h2 data-i18n="rel_title">Download &amp; verify installer.</h2>
+        <p data-i18n="rel_lead">All version numbers, byte counts and SHA-256 checksums on this page load live from version.json. Always verify the digest after downloading.</p>
+        <div class="release-meta">
+          <div>
+            <small data-i18n="rel_plat_k">Platform</small>
+            <b data-i18n="rel_plat_v">Windows 10 / 11 · 64-bit</b>
+          </div>
+          <div>
+            <small data-i18n="rel_chan_k">Channel</small>
+            <b id="release-channel">Stable · Loading…</b>
+          </div>
+        </div>
+        <a class="btn btn-primary" id="download-btn" href="#release" aria-disabled="true">
+          <span id="download-label">Loading installer details…</span>
+        </a>
+        <small class="download-note" id="download-note">Fetching release manifest…</small>
+      </div>
+
+      <div class="manifest-card">
+        <div class="manifest-top">
+          <div>
+            <div class="kicker" data-i18n="man_kicker">RELEASE INTEGRITY</div>
+            <h3 data-i18n="man_title">Published Manifest</h3>
+          </div>
+          <span class="manifest-badge" id="manifest-live"><span id="manifest-live-label">LOADING</span></span>
+        </div>
+
+        <div class="manifest-stats">
+          <div><small data-i18n="lbl_version">Version</small><b id="m-version">—</b></div>
+          <div><small data-i18n="lbl_date">Release Date</small><b id="m-date">—</b></div>
+          <div><small data-i18n="lbl_size">Exact Size</small><b id="m-bytes">—</b></div>
+          <div><small data-i18n="lbl_upgrade">Min Upgrade</small><b id="m-upgrade">—</b></div>
+        </div>
+
+        <div class="sha-box" id="sha-block" hidden>
+          <div class="sha-label-row">
+            <span>SHA-256</span>
+            <span class="sha-verified" data-i18n="sha_verified">PUBLISHED DIGEST</span>
+          </div>
+          <code class="hash" id="m-sha256"></code>
+          <p class="ps-line"><span data-i18n="ps_prefix">PowerShell SHA-256:</span> <code id="ps-verify-code"></code></p>
+        </div>
+
+        <p class="manifest-unavailable" id="manifest-unavailable" hidden data-i18n="man_unavail">Release checksum and installer link are currently unavailable.</p>
+
+        <span id="hero-sha-text" class="sr-only"></span>
+        <span id="metric-size" class="sr-only"></span>
+
+        <div class="manifest-actions">
+          <button type="button" class="copy-btn copy-primary" id="copy-sha" disabled data-i18n="btn_copy_sha">Copy SHA-256</button>
+          <button type="button" class="copy-btn copy-secondary" id="copy-ps" disabled data-i18n="btn_copy_ps">Copy PowerShell Verify</button>
+        </div>
+
+        <div class="manifest-links">
+          <a href="./version.json">version.json</a>
+          <a href="./releases/version.json">releases/version.json</a>
+          <a href="./releases/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        </div>
+        <p class="manifest-foot" id="support-policy"></p>
+        <p class="manifest-foot" id="manifest-status" aria-live="polite">Fetching live release manifest…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="changelog">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="chg_kicker">RELEASE HISTORY</div>
+          <h2 data-i18n="chg_title">Changelog timeline.</h2>
+        </div>
+        <p class="section-lead" data-i18n="chg_lead">Loaded directly from the live release manifest.</p>
+      </div>
+      <ol class="timeline" id="changelog-list">
+        <li class="timeline-item" id="changelog-status">
+          <p class="timeline-text" data-i18n="chg_loading">Loading release timeline…</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="gd_kicker">DOCUMENTATION &amp; PDFs</div>
+          <h2 data-i18n="gd_title">Printable setup &amp; counter guides.</h2>
+        </div>
+        <p class="section-lead" data-i18n="gd_lead">Self-contained PDF manuals for installation, staff training and counter shortcuts.</p>
+      </div>
+      <div class="cards-3">
+        <a class="guide-card" href="./pdf/ArthERP_Pro_Install_Guide.pdf" target="_blank" rel="noopener">
+          <span class="guide-num" data-i18n="g1_k">01 / INSTALL</span>
+          <strong data-i18n="g1_t">Installation Guide</strong>
+          <span data-i18n="g1_d">Windows requirements, SHA-256 verification and safe in-place upgrades.</span>
+          <em>PDF ↗</em>
+        </a>
+        <a class="guide-card" href="./pdf/ArthERP_Pro_Client_QuickStart.pdf" target="_blank" rel="noopener">
+          <span class="guide-num" data-i18n="g2_k">02 / HANDBOOK</span>
+          <strong data-i18n="g2_t">Client Quick Start</strong>
+          <span data-i18n="g2_d">Daily counter workflow, NPCI UPI QR, backup recovery and licensing.</span>
+          <em>PDF ↗</em>
+        </a>
+        <a class="guide-card" href="./pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf" target="_blank" rel="noopener">
+          <span class="guide-num" data-i18n="g3_k">03 / COUNTER</span>
+          <strong data-i18n="g3_t">POS Shortcuts Card</strong>
+          <span data-i18n="g3_d">One-page F1–F12 reference sheet built for lamination at the billing desk.</span>
+          <em>PDF ↗</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="support">
+    <div class="wrap">
+      <div class="support-box">
+        <div>
+          <div class="kicker" data-i18n="sup_kicker">SUPPORT &amp; LICENSING</div>
+          <h2 data-i18n="sup_title">Contact Arth Info Solutions.</h2>
+          <p data-i18n="sup_lead">For installation help, Ed25519 license activation via Arth License Issuer or AMC inquiries, include your installed version and a brief note.</p>
+        </div>
+        <div class="support-links">
+          <a class="btn btn-primary" href="https://wa.me/919839700750" target="_blank" rel="noopener" data-i18n="sup_wa">WhatsApp Support (+91-9839700750)</a>
+          <a class="btn btn-secondary" href="mailto:support.arthinfo@gmail.com">support.arthinfo@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="footer"><div class="wrap footer-main"><a class="footer-brand" href="#home"><img src="./assets/brand-logo.png" alt="" width="105" height="31" loading="lazy" decoding="async"><span>ARTHERP PRO<small>BY ARTH INFO SOLUTIONS</small></span></a><span>Smart billing. Smarter growth.</span><a href="#home">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© 2026 Arth Info Solutions. All rights reserved.</span><span>Official release portal · Windows desktop ERP</span></div></footer>
-<dialog id="lightbox" class="lightbox"><button id="lightbox-close" aria-label="Close preview">×</button><p id="lightbox-title"></p><img id="lightbox-image" alt=""></dialog>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <a class="footer-brand" href="#home">
+        <img src="./assets/brand-logo.png" alt="" width="105" height="31" loading="lazy" decoding="async">
+        <span>ArthERP Pro · Arth Info Solutions</span>
+      </a>
+      <a href="#home" data-i18n="back_top">Back to top ↑</a>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="foot_copy">© 2026 Arth Info Solutions. All rights reserved.</span>
+      <span data-i18n="foot_note">Official release portal · Windows desktop ERP</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox">
+  <div class="lightbox-head">
+    <p class="lightbox-title" id="lightbox-title"></p>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+  </div>
+  <img id="lightbox-image" alt="">
+</dialog>
+
 <script src="./portal.js" defer></script>
-</body></html>
+</body>
+</html>
