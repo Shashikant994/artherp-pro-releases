@@ -6,20 +6,20 @@
    ============================================================================ */
 
 const FALLBACK_MANIFEST = {
-  "version": "4.5.0",
+  "version": "4.6.0",
   "release_date": "2026-12-29",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
-  "sha256": "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
-  "size_bytes": 29289694,
-  "notes": "ArthERP Pro v4.5.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major security, reliability, SQLite speed, and UI/UX release featuring frozen-build debug-flag hardening and RBAC enforcement, crash-safe .arthbak recovery with graceful SQLite WAL shutdown and per-view error boundaries, 22x faster Khata aging and 3.5x faster GSTR-3B queries, Undo toast and Ctrl+K Command Palette with autosaved POS drafts, interactive 4-step Onboarding Tour, consolidated Notification Inbox, collapsible F10 Advanced Settings, and unified Peacock Feather design tokens. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe",
+  "sha256": "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de",
+  "size_bytes": 29124792,
+  "notes": "ArthERP Pro v4.6.0 — Smart Billing Smarter Growth by Arth Info Solutions. Architecture, GST accuracy & clean-tree hardening release featuring Decimal ROUND_HALF_UP GST/line tax precision, canonical core/gstin.py Mod-36 validator, standalone GDriveCredentialsProvider, full retirement of the legacy artherp_core/ tree (-33,906 LOC) with an automated AST legacy-import guard, decoupled Arth License Issuer packaging, and 34px error-banner ergonomics. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.6.0: Exact Decimal ROUND_HALF_UP GST & invoice-line precision across billing and templates; canonical core/gstin.py Mod-36 validation & standalone core/gdrive.py GDriveCredentialsProvider; full retirement of legacy artherp_core/ (-33,906 LOC) with automated AST import-guard test and clean Arth License Issuer decoupling; MainWindow error-banner controls standardized to 34px.",
     "v4.5.0: Security hardening & RBAC enforcement across core/services; crash-safe AES-256 .arthbak recovery, graceful SQLite WAL shutdown & per-view error boundaries; 22x faster Khata aging & 3.5x faster GSTR-3B via SQLite indexes/batching; non-blocking Undo toast, Ctrl+K Command Palette & POS draft autosave; interactive 4-step Onboarding Tour, actionable Notification Inbox, collapsible F10 Advanced Settings & unified Peacock Feather design tokens.",
     "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
     "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
     "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix.",
-    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns).",
-    "v4.2.0: Automated AES-256 OneDrive Auto-Backup, Optional 2-Godown Stock, POS Credit Limit Alerts, and Peacock Feather Light/Dark UI"
+    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns)."
   ],
   "min_upgrade_version": "2.0.0"
 };
@@ -343,7 +343,7 @@ const FEATURES = [
   {
     icon: "globe",
     accent: "gold",
-    badge: "NEW · v4.5.0",
+    badge: "NEW · v4.6.0",
     isNew: true,
     en: {
       title: "Bulk & Multi-Godown Dispatch Suite",
@@ -473,7 +473,7 @@ const FAQS = [
     hi: ["Windows SmartScreen चेतावनी दिखाता है — क्या यह सुरक्षित है?", "फ़ाइल के SHA-256 को इस पेज पर दिए digest से मिलाएँ। मेल का अर्थ केवल इतना है कि फ़ाइल उस digest से मेल खाती है; यह publisher की पहचान सत्यापित नहीं करता और न ही सुरक्षा की गारंटी देता है। यदि hash मेल न खाए, फ़ाइल न चलाएँ। मेल खाने पर भी तभी आगे बढ़ें जब आप स्रोत पर भरोसा करते हों; जारी रखने पर SmartScreen में More info → Run anyway चुनें।"]
   },
   {
-    en: ["Can I try ArthERP Pro v4.5.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
+    en: ["Can I try ArthERP Pro v4.6.0 before entering my real GST data?", "Yes! Click 'Try Demo Shop' on the Peacock Feather Split Login screen to launch an isolated 7-day sample retail dataset (artherp_demo.db) with sample items, parties, GST invoices, purchases, expenses, and cheques."],
     hi: ["क्या मैं अपनी असली दुकान का डेटा डालने से पहले डेमो देख सकता हूँ?", "हाँ! लॉगिन स्क्रीन पर 'Try Demo Shop' क्लिक करें — इसमें आइटम, पार्टी, GST बिल, परचेज़ और चेक का पूरा सैंपल डेटा पहले से मिलता है।"]
   },
   {
@@ -481,16 +481,16 @@ const FAQS = [
     hi: ["इनवॉइस पर कंपनी लोगो और हस्ताक्षर कैसे लगाएँ?", "Settings (F10) → Firm Profile & Brand Assets खोलें। अपना PNG/JPG लोगो व साइन ड्रैग-एंड-ड्रॉप करें — लाइव प्रीव्यू दिखेगा और हर टैक्स इनवॉइस, कैश मेमो व चालान PDF पर प्रिंट होगा।"]
   },
   {
-    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.5.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
-    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.5.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
+    en: ["What if my Soundbox Voice Test has no audio?", "Ensure your counter speaker or Bluetooth box is connected and unmuted in Windows. ArthERP Pro v4.6.0 automatically falls back to offline Windows SAPI speech if internet TTS is unavailable. Test anytime in Settings (F10) → Smart Soundbox."],
+    hi: ["यदि स्मार्ट साउंडबॉक्स में आवाज़ न आए तो क्या करें?", "Windows स्पीकर/ब्लूटूथ वॉल्यूम जांचें। इंटरनेट न होने पर ArthERP Pro v4.6.0 ऑटोमैटिक ऑफलाइन Windows SAPI वॉइस फॉलबैक उपयोग करता है — Settings (F10) → Smart Soundbox में टेस्ट करें।"]
   },
   {
-    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.5.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
-    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.5.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
+    en: ["Will upgrading delete my existing bills, Khata, or license?", "No. Close ArthERP Pro completely and run the v4.6.0 installer. Your live database, Ed25519 license, and backups remain untouched, and the app automatically creates an encrypted AES-256 Pre-Migration Backup before any schema update."],
+    hi: ["क्या अपग्रेड करने पर पुराने बिल, खाता या लाइसेंस डिलीट होंगे?", "नहीं। ArthERP Pro बंद करके v4.6.0 इंस्टॉलर चलाएँ। आपका डेटाबेस और लाइसेंस सुरक्षित रहता है और अपग्रेड से पहले ऑटोमैटिक एन्क्रिप्टेड बैकअप बनता है।"]
   },
   {
-    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.5.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
-    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.5.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
+    en: ["How do I recover everything if my shop computer breaks?", "Install ArthERP Pro v4.6.0 on your new PC, click 'Restore from Backup', choose your latest *.arthbak file (from OneDrive or USB copy of %LOCALAPPDATA%\\ArthERP\\backups), and enter your 32-character AES-256 Recovery Key to restore 100% of records in under 5 seconds."],
+    hi: ["अगर दुकान का कंप्यूटर खराब हो जाए तो डेटा वापस कैसे मिलेगा?", "नए PC पर ArthERP Pro v4.6.0 इंस्टॉल करें, 'Restore from Backup' चुनें, अपनी *.arthbak फ़ाइल सेलेक्ट करें और 32-अक्षर की AES-256 Recovery Key डालें — 5 सेकंड में पूरा डेटा वापस आ जाएगा।"]
   }
 ];
 

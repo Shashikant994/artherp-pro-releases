@@ -5,6 +5,19 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.6.0] — 2026-12-29
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe) · **Size:** `29.12 MB` (`29,124,792` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de`
+> **Support policy:** v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.
+
+### Added, Hardened & Refactored
+- **GST `Decimal` / `ROUND_HALF_UP` Precision:** Replaced floating-point rounding in tax and invoice-line calculations so HTML/PDF print totals and round-off always match stored database figures.
+- **Canonical Core & Clean Architecture (`-33,906` LOC):** Consolidated GSTIN Mod-36 validation in `core/gstin.py`, introduced `GDriveCredentialsProvider` in `core/gdrive.py`, decoupled **Arth License Issuer** packaging, and retired the legacy `artherp_core/` tree with an automated AST import-guard test (`tests/test_no_legacy_artherp_core.py`).
+- **UI Polish:** Standardized MainWindow error-banner controls to `34px` (`MIN_BUTTON_HEIGHT`).
+
+---
+
 ## [v4.5.0] — 2026-12-29
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe) · **Size:** `29.29 MB` (`29,289,694` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`

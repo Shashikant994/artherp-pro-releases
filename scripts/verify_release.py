@@ -62,11 +62,17 @@ HISTORICAL_RELEASES = {
         "size_bytes": 29250842,
         "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe",
     },
+    "4.5.0": {
+        "release_date": "2026-12-29",
+        "sha256": "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
+        "size_bytes": 29289694,
+        "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
+    },
 }
 SUPPORT_POLICY = (
-    "v4.5.x actively supported and recommended; "
-    "v4.4.x previous supported release; "
-    "v4.3.x and earlier legacy / unsupported."
+    "v4.6.x actively supported and recommended; "
+    "v4.5.x previous supported release; "
+    "v4.4.x and earlier legacy / unsupported."
 )
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
@@ -401,12 +407,12 @@ def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object],
     if security is not None:
         if digest not in security:
             errors.append("SECURITY.md does not contain the current release SHA-256")
-        if "`v4.5.x` | Actively supported and recommended" not in security:
-            errors.append("SECURITY.md must mark v4.5.x actively supported and recommended")
-        if "`v4.4.x` | Previous supported release" not in security:
-            errors.append("SECURITY.md must mark v4.4.x as the previous supported release")
-        if "`v4.3.x` and earlier | Legacy / unsupported" not in security:
-            errors.append("SECURITY.md must mark v4.3.x and earlier legacy/unsupported")
+        if "`v4.6.x` | Actively supported and recommended" not in security:
+            errors.append("SECURITY.md must mark v4.6.x actively supported and recommended")
+        if "`v4.5.x` | Previous supported release" not in security:
+            errors.append("SECURITY.md must mark v4.5.x as the previous supported release")
+        if "`v4.4.x` and earlier | Legacy / unsupported" not in security:
+            errors.append("SECURITY.md must mark v4.4.x and earlier legacy/unsupported")
 
     quick_start = _read_text(root, "Client_QuickStart.md", errors)
     if quick_start is not None:

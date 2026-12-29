@@ -1,18 +1,18 @@
 {
-  "version": "4.5.0",
+  "version": "4.6.0",
   "release_date": "2026-12-29",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
-  "sha256": "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
-  "size_bytes": 29289694,
-  "notes": "ArthERP Pro v4.5.0 — Smart Billing Smarter Growth by Arth Info Solutions. Major security, reliability, SQLite speed, and UI/UX release featuring frozen-build debug-flag hardening and RBAC enforcement, crash-safe .arthbak recovery with graceful SQLite WAL shutdown and per-view error boundaries, 22x faster Khata aging and 3.5x faster GSTR-3B queries, Undo toast and Ctrl+K Command Palette with autosaved POS drafts, interactive 4-step Onboarding Tour, consolidated Notification Inbox, collapsible F10 Advanced Settings, and unified Peacock Feather design tokens. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.5.x actively supported and recommended; v4.4.x previous supported release; v4.3.x and earlier legacy / unsupported.",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe",
+  "sha256": "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de",
+  "size_bytes": 29124792,
+  "notes": "ArthERP Pro v4.6.0 — Smart Billing Smarter Growth by Arth Info Solutions. Architecture, GST accuracy & clean-tree hardening release featuring Decimal ROUND_HALF_UP GST/line tax precision, canonical core/gstin.py Mod-36 validator, standalone GDriveCredentialsProvider, full retirement of the legacy artherp_core/ tree (-33,906 LOC) with an automated AST legacy-import guard, decoupled Arth License Issuer packaging, and 34px error-banner ergonomics. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.6.0: Exact Decimal ROUND_HALF_UP GST & invoice-line precision across billing and templates; canonical core/gstin.py Mod-36 validation & standalone core/gdrive.py GDriveCredentialsProvider; full retirement of legacy artherp_core/ (-33,906 LOC) with automated AST import-guard test and clean Arth License Issuer decoupling; MainWindow error-banner controls standardized to 34px.",
     "v4.5.0: Security hardening & RBAC enforcement across core/services; crash-safe AES-256 .arthbak recovery, graceful SQLite WAL shutdown & per-view error boundaries; 22x faster Khata aging & 3.5x faster GSTR-3B via SQLite indexes/batching; non-blocking Undo toast, Ctrl+K Command Palette & POS draft autosave; interactive 4-step Onboarding Tour, actionable Notification Inbox, collapsible F10 Advanced Settings & unified Peacock Feather design tokens.",
     "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008; legacy embedded gateway removal; dangling SettingsView startup crash fix and 34px dialog buttons.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
     "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
     "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix.",
-    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns).",
-    "v4.2.0: Automated AES-256 OneDrive Auto-Backup, Optional 2-Godown Stock, POS Credit Limit Alerts, and Peacock Feather Light/Dark UI"
+    "v4.2.1: Print polish (closed A5 outer frame border, dynamic GRAND TOTAL unit, clean seller header & registered Cash Memo handling) and business-neutral Bulk / Wholesale & Dispatch labels (MT <-> Bag, Vehicle, Freight/Hamali, optional Godowns)."
   ],
   "min_upgrade_version": "2.0.0"
 }

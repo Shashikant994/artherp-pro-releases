@@ -30,9 +30,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://github.com/Shashikant994/artherp-pro-releases/releases/download/"
-    "v4.5.0/ArthERP_Pro_Setup.exe"
+    "v4.6.0/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23"
+CURRENT_SHA = "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -49,7 +49,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
         )
         self.assertTrue(is_version_pinned_url(pinned, "4.3.1"))
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.5.0"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.6.0"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(
@@ -178,7 +178,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
 
     def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
         def mutate(text: str) -> str:
-            text = text.replace("29,289,694 B", "29,289,693 B", 1)
+            text = text.replace("29,124,792 B", "29,124,791 B", 1)
             return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
 
         errors = self._portal_errors(html_mutation=mutate)

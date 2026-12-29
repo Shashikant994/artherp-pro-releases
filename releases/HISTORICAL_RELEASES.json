@@ -21,5 +21,11 @@
     "sha256": "1044eb5cd9c2910803cea79ff55fa5a8fefcecab0a41f72aa4832b70937f21a2",
     "size_bytes": 29250842,
     "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.4.0/ArthERP_Pro_Setup.exe"
+  },
+  "4.5.0": {
+    "release_date": "2026-12-29",
+    "sha256": "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
+    "size_bytes": 29289694,
+    "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe"
   }
 }

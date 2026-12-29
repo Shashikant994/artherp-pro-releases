@@ -2,11 +2,11 @@
   const $ = (s) => document.querySelector(s);
   const SAFE_URL_RE = /^https:\/\/(github\.com|raw\.githubusercontent\.com)\/Shashikant994\/artherp-pro-releases\//;
   let m = {
-    version: "4.5.0",
+    version: "4.6.0",
     release_date: "2026-12-29",
-    size_bytes: 29289694,
-    sha256: "6cd896ea2111a48931ee8fe1371cc4361d4be66ac6b8cd21c27fd487a7195d23",
-    download_url: "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.5.0/ArthERP_Pro_Setup.exe",
+    size_bytes: 29124792,
+    sha256: "40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de",
+    download_url: "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe",
   };
 
   const fmt = (n) => Number(n).toLocaleString("en-IN");
