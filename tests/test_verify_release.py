@@ -15,8 +15,10 @@ import verify_release  # noqa: E402
 from verify_release import (  # noqa: E402
     HISTORICAL_RELEASES,
     REPOSITORY,
+    SUPPORT_POLICY,
     _validate_historical,
     _validate_portal_fallbacks,
+    _validate_support_policy_in_manifest,
     extract_js_fallback,
     find_forbidden_repo_paths,
     format_decimal_mb,
@@ -41,7 +43,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
         notes, errors = validate_release(REPO_ROOT)
         self.assertEqual(errors, [], "\n".join(errors))
         self.assertTrue(any("SHA256SUMS verified" in note for note in notes))
-        self.assertTrue(any("HTML and JavaScript fallbacks" in note for note in notes))
+        self.assertTrue(any("Portal HTML/JS verified runtime-only" in note for note in notes))
 
     def test_commit_pinned_url_is_accepted(self) -> None:
         pinned = (
@@ -76,7 +78,8 @@ class ReleaseIntegrityTests(unittest.TestCase):
         source = {
             "version.json": (REPO_ROOT / "docs/version.json").read_bytes(),
             "index.html": (REPO_ROOT / "docs/index.html").read_bytes(),
-            "app.js": (REPO_ROOT / "docs/app.js").read_bytes(),
+            "portal.js": (REPO_ROOT / "docs/portal.js").read_bytes(),
+            "theme-init.js": (REPO_ROOT / "docs/theme-init.js").read_bytes(),
         }
 
         def fetch_source(url: str, timeout: int = 30) -> bytes:
@@ -146,44 +149,67 @@ class ReleaseIntegrityTests(unittest.TestCase):
     def test_decimal_mb_uses_base_ten(self) -> None:
         self.assertEqual(format_decimal_mb(30374194), "30.37 MB")
 
-    def _portal_errors(self, html_mutation=None, js_mutation=None) -> list[str]:
+    def _portal_errors(self, html_mutation=None, portal_js_mutation=None, js_mutation=None) -> list[str]:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             docs = root / "docs"
             docs.mkdir()
             html_text = (REPO_ROOT / "docs/index.html").read_text(encoding="utf-8")
+            portal_js_text = (REPO_ROOT / "docs/portal.js").read_text(encoding="utf-8")
+            theme_js_text = (REPO_ROOT / "docs/theme-init.js").read_text(encoding="utf-8")
             js_text = (REPO_ROOT / "docs/app.js").read_text(encoding="utf-8")
             if html_mutation is not None:
                 html_text = html_mutation(html_text)
+            if portal_js_mutation is not None:
+                portal_js_text = portal_js_mutation(portal_js_text)
             if js_mutation is not None:
                 js_text = js_mutation(js_text)
             (docs / "index.html").write_text(html_text, encoding="utf-8")
+            (docs / "portal.js").write_text(portal_js_text, encoding="utf-8")
+            (docs / "theme-init.js").write_text(theme_js_text, encoding="utf-8")
             (docs / "app.js").write_text(js_text, encoding="utf-8")
             manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
             errors: list[str] = []
             _validate_portal_fallbacks(root, manifest, errors)
             return errors
 
-    def test_stale_html_sha_fallback_is_rejected(self) -> None:
-        errors = self._portal_errors(
-            html_mutation=lambda text: text.replace(CURRENT_SHA, V41_SHA, 1)
+    def test_hardcoded_release_literals_in_html_and_portal_js_are_rejected(self) -> None:
+        manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
+        html_errors = self._portal_errors(
+            html_mutation=lambda text: text.replace(
+                '<b id="m-version">—</b>', f'<b id="m-version">v{manifest["version"]}</b>', 1
+            ).replace(
+                '<code class="hash" id="m-sha256"></code>',
+                f'<code class="hash" id="m-sha256">{CURRENT_SHA}</code>',
+                1,
+            ).replace(
+                'href="#release"', f'href="{CURRENT_URL}"', 1
+            )
         )
-        self.assertTrue(any("docs/index.html" in error for error in errors), "\\n".join(errors))
+        self.assertTrue(any("hardcoded" in error for error in html_errors), "\n".join(html_errors))
+
+        pjs_errors = self._portal_errors(
+            portal_js_mutation=lambda text: text + f'\nconst FALLBACK = "{CURRENT_SHA}";\n'
+        )
+        self.assertTrue(any("docs/portal.js" in error for error in pjs_errors), "\n".join(pjs_errors))
 
     def test_stale_javascript_manifest_fallback_is_rejected(self) -> None:
         errors = self._portal_errors(
             js_mutation=lambda text: text.replace(CURRENT_SHA, V41_SHA, 1)
         )
-        self.assertTrue(any("docs/app.js" in error for error in errors), "\\n".join(errors))
+        self.assertTrue(any("docs/app.js" in error for error in errors), "\n".join(errors))
 
-    def test_wrong_html_size_and_download_target_are_rejected(self) -> None:
-        def mutate(text: str) -> str:
-            text = text.replace("29,124,792 B", "29,124,791 B", 1)
-            return text.replace(CURRENT_URL, "https://example.invalid/setup.exe", 1)
+    def test_support_policy_presence_in_manifest_is_enforced(self) -> None:
+        manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
+        errors: list[str] = []
+        _validate_support_policy_in_manifest(manifest, errors)
+        self.assertEqual(errors, [])
 
-        errors = self._portal_errors(html_mutation=mutate)
-        self.assertTrue(any("m-bytes" in error for error in errors), "\\n".join(errors))
-        self.assertTrue(any("download button URL" in error for error in errors), "\\n".join(errors))
+        bad = dict(manifest)
+        bad["notes"] = str(bad["notes"]).replace(SUPPORT_POLICY, "unsupported text")
+        bad_errors: list[str] = []
+        _validate_support_policy_in_manifest(bad, bad_errors)
+        self.assertTrue(any("support policy" in e for e in bad_errors))
 
     def test_historical_checksum_is_protected(self) -> None:
         changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

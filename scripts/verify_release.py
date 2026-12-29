@@ -427,69 +427,118 @@ def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object],
 def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: list[str]) -> bool:
     before = len(errors)
     html_text = _read_text(root, "docs/index.html", errors)
-    js_text = _read_text(root, "docs/app.js", errors)
-    if html_text is None or js_text is None:
+    portal_js_text = _read_text(root, "docs/portal.js", errors)
+    theme_init_text = _read_text(root, "docs/theme-init.js", errors)
+    app_js_path = root / "docs" / "app.js"
+    if html_text is None or portal_js_text is None or theme_init_text is None:
         return False
     try:
-        fallback = extract_js_fallback(js_text)
-        if fallback != manifest:
-            errors.append("docs/app.js FALLBACK_MANIFEST does not exactly match root version.json")
         version = str(manifest["version"])
         date = str(manifest["release_date"])
         digest = str(manifest["sha256"])
         size = int(manifest["size_bytes"])
         url = str(manifest["download_url"])
-        expected_html = {
-            "m-version": f"v{version}",
-            "m-date": date,
-            "m-bytes": f"{size:,} B",
-            "m-sha256": digest,
-            "hero-sha-text": digest,
-            "metric-size": format_decimal_mb(size),
-        }
-        for element_id, expected in expected_html.items():
-            actual = html_element_text(html_text, element_id)
-            if actual != expected:
-                errors.append(f"docs/index.html #{element_id} mismatch: expected {expected!r}, got {actual!r}")
-        if html_download_href(html_text) != url:
-            errors.append("docs/index.html download button URL does not match root version.json")
-        if f"Release v{version} · {date}" not in html_element_text(html_text, "hero-chip-text"):
-            errors.append("docs/index.html release-chip date/version mismatch")
-        if digest not in html_element_text(html_text, "ps-verify-code"):
-            errors.append("docs/index.html PowerShell verification fallback has wrong SHA-256")
-        label = html_element_text(html_text, "download-label")
-        if f"v{version}" not in label or format_decimal_mb(size) not in label:
-            errors.append("docs/index.html download-label fallback has wrong version/size")
-        if SUPPORT_POLICY not in html_text or SUPPORT_POLICY not in js_text:
-            errors.append("Release portal must state the approved support policy in HTML and JavaScript")
-        if "artherp-pro-core/releases/tag/v4.2.0" in html_text:
-            errors.append("docs/index.html still points to the non-canonical artherp-pro-core repository")
-        if "raw/main/releases/ArthERP_Pro_Setup.exe" in html_text or "raw/main/releases/ArthERP_Pro_Setup.exe" in js_text:
-            errors.append("Release portal contains a mutable raw/main installer URL")
-        for stale_marker in ["28.95 MB", "30,165,751 B", "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853", "6b09c3d1669ec9668bb0997f5cb441a0c4109d4d6b58332cd73c1779a089b8c7"]:
-            if stale_marker in html_text or stale_marker in js_text:
-                errors.append(f"Release portal contains stale v4.2.0 fallback data: {stale_marker}")
-        if not re.search(r"function\s+formatMB\s*\(bytes\)\s*\{\s*return\s+`\$\{\(bytes\s*/\s*1_000_000\)\.toFixed\(2\)\}\s+MB`;", js_text):
-            errors.append("docs/app.js must display decimal MB using the same convention as release documents")
+
+        forbidden_literals = [
+            (version, "version literal"),
+            (f"v{version}", "prefixed version literal"),
+            (date, "release_date literal"),
+            (str(size), "raw size_bytes literal"),
+            (f"{size:,}", "formatted byte-count literal"),
+            (format_decimal_mb(size), "formatted MB size literal"),
+            (digest, "sha256 digest literal"),
+            (url, "download_url literal"),
+            ("ArthERP_Pro_Setup.exe", "installer filename literal"),
+            (SUPPORT_POLICY, "support policy literal"),
+        ]
+        stale_markers = [
+            "28.95 MB",
+            "30,165,751 B",
+            "3c457fae8d6a20698c984d7fb1f70cb26c92a7ac0ce40cb48947927f5c740853",
+            "6b09c3d1669ec9668bb0997f5cb441a0c4109d4d6b58332cd73c1779a089b8c7",
+            "artherp-pro-core/releases/tag/v4.2.0",
+            "raw/main/releases/ArthERP_Pro_Setup.exe",
+        ]
+
+        for rel_path, content in (
+            ("docs/index.html", html_text),
+            ("docs/portal.js", portal_js_text),
+            ("docs/theme-init.js", theme_init_text),
+        ):
+            for literal, label in forbidden_literals:
+                if literal and literal in content:
+                    errors.append(f"{rel_path} must not contain hardcoded {label}: {literal}")
+            for marker in stale_markers:
+                if marker in content:
+                    errors.append(f"{rel_path} contains stale release fallback data: {marker}")
+            if re.search(r"\bv\d+\.\d+\.\d+\b", content):
+                errors.append(f"{rel_path} must not contain hardcoded semantic version strings")
+            if re.search(r"\b[0-9a-f]{64}\b", content, re.IGNORECASE):
+                errors.append(f"{rel_path} must not contain hardcoded 64-char hex SHA-256 digests")
+            if "ArthERP Info Solutions" in content:
+                errors.append(f"{rel_path} contains non-canonical branding: ArthERP Info Solutions")
+
+        for dead_css in ("docs/styles.css", "docs/refresh.css"):
+            if (root / dead_css).exists():
+                errors.append(f"Dead stylesheet {dead_css} must be removed (use docs/portal.css only)")
+        if '<link rel="stylesheet" href="./portal.css">' not in html_text:
+            errors.append("docs/index.html must reference ./portal.css")
+        if '<script src="./theme-init.js"></script>' not in html_text:
+            errors.append("docs/index.html must load external pre-paint ./theme-init.js")
+        if '<script src="./portal.js" defer></script>' not in html_text:
+            errors.append("docs/index.html must load ./portal.js")
+        if html_download_href(html_text) != "#release":
+            errors.append("docs/index.html download button must not hardcode a release download URL")
+        if html_element_text(html_text, "m-sha256") != "":
+            errors.append("docs/index.html #m-sha256 must be empty until runtime hydration")
+        if html_element_text(html_text, "ps-verify-code") != "":
+            errors.append("docs/index.html #ps-verify-code must be empty until runtime hydration")
         if '<meta http-equiv="Content-Security-Policy"' not in html_text:
             errors.append("docs/index.html is missing a Content-Security-Policy meta tag")
         if re.search(r"\bonerror\s*=", html_text, re.IGNORECASE):
             errors.append("docs/index.html must not contain inline onerror= handlers")
-        if "isSafeReleaseUrl" not in js_text or "ALLOWED_RELEASE_URL_RE" not in js_text:
-            errors.append("docs/app.js must validate manifest download_url via isSafeReleaseUrl")
-        if "ArthERP Info Solutions" in html_text or "ArthERP Info Solutions" in js_text:
-            errors.append("Release portal contains non-canonical branding: ArthERP Info Solutions")
-        if "Arth Info Solutions" not in html_text or "Arth Info Solutions" not in js_text:
-            errors.append("Release portal must state canonical publisher branding: Arth Info Solutions")
+        if "Arth Info Solutions" not in html_text:
+            errors.append("docs/index.html must state canonical publisher branding: Arth Info Solutions")
+
+        if 'fetch("./version.json"' not in portal_js_text:
+            errors.append("docs/portal.js must load manifest metadata dynamically from ./version.json")
+        if "innerHTML" in portal_js_text:
+            errors.append("docs/portal.js must render DOM content with textContent, never innerHTML")
+        if "Shashikant994/artherp-pro-releases/" not in portal_js_text or "isTrustedDownloadUrl" not in portal_js_text:
+            errors.append("docs/portal.js must validate manifest download_url via isTrustedDownloadUrl")
+        if "applyUnavailableState" not in portal_js_text:
+            errors.append("docs/portal.js must render a clean unavailable state on manifest fetch failure")
+        if "arth-theme" not in theme_init_text or "arth-theme" not in portal_js_text:
+            errors.append("Portal theme scripts must share the localStorage key 'arth-theme'")
+
+        if app_js_path.is_file():
+            js_text = _read_text(root, "docs/app.js", errors)
+            if js_text is not None:
+                fallback = extract_js_fallback(js_text)
+                if fallback != manifest:
+                    errors.append("docs/app.js FALLBACK_MANIFEST does not exactly match root version.json")
+                if not re.search(r"function\s+formatMB\s*\(bytes\)\s*\{\s*return\s+`\$\{\(bytes\s*/\s*1_000_000\)\.toFixed\(2\)\}\s+MB`;", js_text):
+                    errors.append("docs/app.js must display decimal MB using the same convention as release documents")
+                if "isSafeReleaseUrl" not in js_text or "ALLOWED_RELEASE_URL_RE" not in js_text:
+                    errors.append("docs/app.js must validate manifest download_url via isSafeReleaseUrl")
+                if "ArthERP Info Solutions" in js_text:
+                    errors.append("docs/app.js contains non-canonical branding: ArthERP Info Solutions")
+                if "Arth Info Solutions" not in js_text:
+                    errors.append("Release portal must state canonical publisher branding: Arth Info Solutions")
     except (ValueError, json.JSONDecodeError) as exc:
         errors.append(f"Could not validate portal fallback metadata: {exc}")
     return len(errors) == before
 
 
 def _validate_support_policy_in_manifest(manifest: dict[str, object], errors: list[str]) -> None:
+    policy = manifest.get("support_policy")
+    if isinstance(policy, str) and policy.strip():
+        if SUPPORT_POLICY not in policy:
+            errors.append("version.json support_policy must state the approved support policy")
+        return
     notes = manifest.get("notes")
     if not isinstance(notes, str) or SUPPORT_POLICY not in notes:
-        errors.append("version.json notes must state the approved support policy")
+        errors.append("version.json must state the approved support policy in notes or support_policy")
 
 
 def _validate_download_remote(url: str, expected_size: int, expected_sha: str, errors: list[str]) -> bool:
@@ -536,8 +585,9 @@ def validate_live_pages(page_url: str, root: Path = REPO_ROOT) -> tuple[list[str
     if expected is None:
         return notes, errors
     base_url = page_url.rstrip("/") + "/"
-    local_html = (root / "docs" / "index.html").read_bytes()
-    local_js = (root / "docs" / "app.js").read_bytes()
+    local_html = (root / "docs" / "index.html").read_bytes().replace(b"\r\n", b"\n")
+    local_portal_js = (root / "docs" / "portal.js").read_bytes().replace(b"\r\n", b"\n")
+    local_theme_js = (root / "docs" / "theme-init.js").read_bytes().replace(b"\r\n", b"\n")
     last_error = "no response"
     live_ready = False
     live_download_url = ""
@@ -549,15 +599,18 @@ def validate_live_pages(page_url: str, root: Path = REPO_ROOT) -> tuple[list[str
             live_manifest = strict_json_loads(live_manifest_raw.decode("utf-8"))
             if live_manifest != expected:
                 raise ValueError("deployed version.json does not exactly match the validated source manifest")
-            live_html = _fetch_remote_bytes(urljoin(base_url, "index.html"))
+            live_html = _fetch_remote_bytes(urljoin(base_url, "index.html")).replace(b"\r\n", b"\n")
             if live_html != local_html:
-                raise ValueError("deployed index.html differs from the validated source fallback")
-            live_js = _fetch_remote_bytes(urljoin(base_url, "app.js"))
-            if live_js != local_js:
-                raise ValueError("deployed app.js differs from the validated source fallback")
-            live_download_url = html_download_href(live_html.decode("utf-8"))
+                raise ValueError("deployed index.html differs from the validated source")
+            live_portal_js = _fetch_remote_bytes(urljoin(base_url, "portal.js")).replace(b"\r\n", b"\n")
+            if live_portal_js != local_portal_js:
+                raise ValueError("deployed portal.js differs from the validated source")
+            live_theme_js = _fetch_remote_bytes(urljoin(base_url, "theme-init.js")).replace(b"\r\n", b"\n")
+            if live_theme_js != local_theme_js:
+                raise ValueError("deployed theme-init.js differs from the validated source")
+            live_download_url = str(live_manifest.get("download_url") or "")
             if live_download_url != expected.get("download_url"):
-                raise ValueError("live download button URL differs from the validated manifest")
+                raise ValueError("live manifest download_url differs from the validated manifest")
             live_ready = True
             break
         except (OSError, UnicodeError, ValueError, URLError, TimeoutError) as exc:
@@ -681,8 +734,8 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
         notes.append("README, CHANGELOG, INSTALL_GUIDE, SECURITY, and support docs match release metadata")
 
     _validate_portal_fallbacks(root, root_manifest, errors)
-    if not any("portal" in error.lower() or "docs/index.html" in error or "docs/app.js" in error for error in errors):
-        notes.append("HTML and JavaScript fallbacks match the canonical manifest and pinned URL")
+    if not any("portal" in error.lower() or "docs/" in error.lower() for error in errors):
+        notes.append("Portal HTML/JS verified runtime-only (no hardcoded release literals)")
 
     # Current updater/release URLs must be immutable-version paths, never raw/main.
     current_url = root_manifest.get("download_url")

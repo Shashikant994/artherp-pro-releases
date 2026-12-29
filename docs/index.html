@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a24">
-<meta name="description" content="Official ArthERP Pro Windows ERP release portal. Download v4.6.0, verify SHA-256, explore product screens and get setup guides.">
+<meta name="description" content="Official ArthERP Pro Windows ERP release portal. Download the verified installer, inspect release SHA-256 checksums, explore product screens and read setup guides.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'">
 <link rel="canonical" href="https://shashikant994.github.io/artherp-pro-releases/">
 <link rel="icon" href="./assets/app.ico"><link rel="preload" as="image" href="./assets/brand-logo.png">
+<script src="./theme-init.js"></script>
 <link rel="stylesheet" href="./portal.css">
 <title>ArthERP Pro — Official Release Portal</title>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap nav">
-<a class="brand" href="#home"><img src="./assets/brand-logo.png" alt="ArthERP Pro" width="155" height="46" decoding="async"><span class="brand-ver">v4.6.0</span></a>
+<a class="brand" href="#home"><img src="./assets/brand-logo.png" alt="ArthERP Pro" width="155" height="46" decoding="async"><span class="brand-ver" id="brand-ver" hidden></span></a>
 <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav id="nav"><a href="#product">Product</a><a href="#capabilities">Capabilities</a><a href="#screens">Screenshots</a><a href="#release">Release &amp; Verify</a><a href="#guides">Guides</a><a href="#support">Support</a></nav>
-<div class="nav-actions"><button class="theme" id="theme" aria-label="Toggle colour theme" aria-pressed="false">◐</button><a class="nav-cta" href="#release">Get the installer <span>↗</span></a></div>
+<nav id="nav"><a href="#product">Product</a><a href="#capabilities">Capabilities</a><a href="#screens">Screenshots</a><a href="#release">Release &amp; Verify</a><a href="#changelog">Changelog</a><a href="#guides">Guides</a><a href="#support">Support</a></nav>
+<div class="nav-actions"><button class="theme" id="theme" aria-label="Switch to dark theme" aria-pressed="false"><span id="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Dark</span></button><a class="nav-cta" href="#release">Get the installer <span>↗</span></a></div>
 </div></header>
 <main id="main">
 <section class="hero" id="home"><div class="hero-grid wrap">
-<div class="hero-copy"><div class="eyebrow" id="hero-chip-text"><i></i> Release v4.6.0 · 2026-12-29 <span>·</span> ARTH INFO SOLUTIONS</div>
+<div class="hero-copy"><div class="eyebrow" id="hero-chip-text"><i></i> <span id="hero-chip-label">Loading latest release…</span> <span>·</span> ARTH INFO SOLUTIONS</div>
 <h1>Run your business.<br><em>Not your paperwork.</em></h1>
 <p class="hero-lead">A practical desktop ERP for Indian retail, wholesale and bulk dispatch businesses — paired with Arth License Issuer for Ed25519 licensing and AMC upgrades.</p>
-<div class="hero-actions"><a class="btn btn-gold" href="#release">Explore v4.6.0 <b>↓</b></a><a class="btn btn-outline" href="#screens">See the product <b>↗</b></a></div>
+<div class="hero-actions"><a class="btn btn-gold" id="hero-cta" href="#release"><span id="hero-cta-label">Explore latest release</span> <b aria-hidden="true">↓</b></a><a class="btn btn-outline" href="#screens">See the product <b aria-hidden="true">↗</b></a></div>
 <div class="hero-proof"><span><b>01</b> Offline-first desktop</span><span><b>02</b> GST-ready workflows</span><span><b>03</b> Your data, on your PC</span></div></div>
 <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="product-window"><div class="window-top"><span class="window-dots">● ● ●</span><span>ARTHERP PRO <small>BUSINESS OVERVIEW</small></span><span class="window-live">● LIVE DEMO</span></div><img src="./assets/screenshots/01-dashboard.png" alt="ArthERP Pro dashboard preview" width="2250" height="1250" decoding="async"></div><div class="float-note"><span class="note-icon">₹</span><span><b>One connected workspace</b><small>Counter · Stock · Accounts</small></span></div><div class="hero-stamp">BUILT<br>FOR INDIA</div></div>
 </div><div class="hero-bottom"><div class="wrap hero-bottom-inner"><span>BUSINESS MANAGEMENT, MADE CLEAR</span><span>RETAIL <i>✳</i> WHOLESALE <i>✳</i> DISPATCH</span></div></div></section>
@@ -32,7 +33,7 @@
 <div class="feature-grid">
 <article class="feature feature-dark"><span class="feature-no">01 / COUNTER</span><div class="feature-icon">⌁</div><h3>Fast POS billing</h3><p>Keyboard-first F1–F12 workflows, Ctrl+K quick jump, Undo toast, quick item lookup &amp; customer credit visibility.</p><span class="feature-foot">BILLING &amp; CASH DESK ↗</span></article>
 <article class="feature"><span class="feature-no">02 / INVENTORY</span><div class="feature-icon">▦</div><h3>Stock that stays in view</h3><p>SKU catalogue, stock valuation, optional godowns and inter-godown movement.</p><span class="feature-foot">ITEMS &amp; STOCK ↗</span></article>
-<article class="feature"><span class="feature-no">03 / COMPLIANCE</span><div class="feature-icon">⌗</div><h3>GST &amp; accounts</h3><p>Tax invoice records, 3.5× faster GSTR-3B &amp; GSTR-1 summaries, ledgers and double-entry accounting.</p><span class="feature-foot">RECORDS &amp; REPORTS ↗</span></article>
+<article class="feature"><span class="feature-no">03 / COMPLIANCE</span><div class="feature-icon">⌗</div><h3>GST &amp; accounts</h3><p>Tax invoice records, GSTR-3B &amp; GSTR-1 summaries, ledgers and double-entry accounting.</p><span class="feature-foot">RECORDS &amp; REPORTS ↗</span></article>
 <article class="feature"><span class="feature-no">04 / DISPATCH</span><div class="feature-icon">⇢</div><h3>Wholesale &amp; dispatch</h3><p>Bulk dual-UOM workflows, vehicle and delivery details, freight/hamali and godown selection.</p><span class="feature-foot">BULK BUSINESS ↗</span></article>
 <article class="feature"><span class="feature-no">05 / CONTINUITY</span><div class="feature-icon">⟳</div><h3>Backup &amp; resilience</h3><p>Crash-safe SQLite WAL storage with verified AES-256 .arthbak snapshots &amp; OneDrive auto-backup.</p><span class="feature-foot">YOUR BUSINESS DATA ↗</span></article>
 <article class="feature feature-accent"><span class="feature-no">06 / DOCUMENTS</span><div class="feature-icon">▤</div><h3>Professional prints</h3><p>Tax invoices, cash memos and challans with NPCI UPI QR designed for crisp day-to-day use.</p><span class="feature-foot">PRINT WITH CONFIDENCE ↗</span></article>
@@ -49,13 +50,18 @@
 <figure class="screen"><button class="screen-open" data-image="./assets/screenshots/09-pos-cement-transport.png" data-title="Bulk dispatch POS"><img src="./assets/screenshots/09-pos-cement-transport.png" alt="Bulk dispatch POS" width="2250" height="1250" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>08 / Wholesale</b><strong>Bulk dispatch POS</strong></figcaption></figure>
 <figure class="screen"><button class="screen-open" data-image="./assets/screenshots/10-cash-memo-print.png" data-title="Cash memo print"><img src="./assets/screenshots/10-cash-memo-print.png" alt="Cash memo print preview" width="1167" height="1653" loading="lazy" decoding="async"><span>VIEW SCREEN ↗</span></button><figcaption><b>09 / Printing</b><strong>Cash memo print</strong></figcaption></figure>
 </div></div></section>
-<section class="release section" id="release"><div class="wrap release-layout"><div class="release-copy"><div class="kicker kicker-light">OFFICIAL RELEASE · LIVE MANIFEST</div><h2>Get back to<br><em>business.</em></h2><p>Download the current stable Windows installer. Verify the published checksum before running the setup file.</p><div class="release-meta"><span><small>PLATFORM</small><b>Windows 10 / 11 · 64-bit</b></span><span><small>RELEASE CHANNEL</small><b>Stable · v4.6.0</b></span></div><a class="btn btn-gold release-download" id="download-btn" href="https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe"><span id="download-label">Download Windows installer · v4.6.0 · 29.12 MB</span></a><small class="download-note">Official installer · 29.12 MB · Published 29 Dec 2026</small></div>
-<div class="manifest"><div class="manifest-top"><div><span class="manifest-eyebrow">OFFICIAL RELEASE MANIFEST</span><h3>Release integrity</h3></div><span class="live"><i></i> LIVE · VERSION.JSON</span></div>
-<div class="manifest-stats"><div><small>VERSION</small><b id="m-version">v4.6.0</b></div><div><small>RELEASE DATE</small><b id="m-date">2026-12-29</b></div><div><small>EXACT SIZE</small><b id="m-bytes">29,124,792 B</b></div><div><small>UPGRADE PATH</small><b>Auto-Migrated</b></div></div>
-<div class="hash-heading"><span>SHA-256 · MANIFEST DIGEST</span><span class="verified">✓ PUBLISHED DIGEST</span></div><code class="hash" id="m-sha256">40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de</code>
-<p class="manifest-foot">PowerShell SHA-256: <code id="ps-verify-code">40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de</code></p><span id="hero-sha-text" class="sr-only">40b202bd9d1ebc2c08619248d5b72fae67067124e33b02d46684fc82a649b0de</span><span id="metric-size" class="sr-only">29.12 MB</span><div class="manifest-actions"><button class="copy-primary" id="copy-sha">Copy SHA-256</button><button class="copy-secondary" id="copy-ps">Copy PowerShell Verify</button></div>
-<div class="manifest-links"><a href="./version.json">version.json ↗</a><a href="./releases/version.json">Release JSON ↗</a><a href="./releases/SHA256SUMS.txt">SHA256SUMS.txt ↗</a></div><p class="manifest-foot">v4.6.x actively supported and recommended; v4.5.x previous supported release; v4.4.x and earlier legacy / unsupported.</p><p class="manifest-foot" id="manifest-status" aria-live="polite">Manifest values are published with the stable release. Always verify before installation.</p>
+<section class="release section" id="release"><div class="wrap release-layout"><div class="release-copy"><div class="kicker kicker-light">OFFICIAL RELEASE · LIVE MANIFEST</div><h2>Get back to<br><em>business.</em></h2><p>Download the current stable Windows installer. Verify the published checksum before running the setup file.</p><div class="release-meta"><span><small>PLATFORM</small><b>Windows 10 / 11 · 64-bit</b></span><span><small>RELEASE CHANNEL</small><b id="release-channel">Stable · Loading…</b></span></div><a class="btn btn-gold release-download" id="download-btn" href="#release" aria-disabled="true"><span id="download-label">Loading installer details…</span></a><small class="download-note" id="download-note">Fetching release manifest…</small></div>
+<div class="manifest"><div class="manifest-top"><div><span class="manifest-eyebrow">OFFICIAL RELEASE MANIFEST</span><h3>Release integrity</h3></div><span class="live" id="manifest-live"><i></i> <span id="manifest-live-label">LOADING · VERSION.JSON</span></span></div>
+<div class="manifest-stats"><div><small>VERSION</small><b id="m-version">—</b></div><div><small>RELEASE DATE</small><b id="m-date">—</b></div><div><small>EXACT SIZE</small><b id="m-bytes">—</b></div><div><small>UPGRADE PATH</small><b id="m-upgrade">Auto-Migrated</b></div></div>
+<div id="sha-block" hidden>
+<div class="hash-heading"><span>SHA-256 · MANIFEST DIGEST</span><span class="verified">✓ PUBLISHED DIGEST</span></div><code class="hash" id="m-sha256"></code>
+<p class="manifest-foot">PowerShell SHA-256: <code id="ps-verify-code"></code></p>
+</div>
+<p class="manifest-unavailable" id="manifest-unavailable" hidden>Release checksum and installer link are currently unavailable.</p>
+<span id="hero-sha-text" class="sr-only"></span><span id="metric-size" class="sr-only"></span><div class="manifest-actions"><button class="copy-primary" id="copy-sha" disabled>Copy SHA-256</button><button class="copy-secondary" id="copy-ps" disabled>Copy PowerShell Verify</button></div>
+<div class="manifest-links"><a href="./version.json">version.json ↗</a><a href="./releases/version.json">Release JSON ↗</a><a href="./releases/SHA256SUMS.txt">SHA256SUMS.txt ↗</a></div><p class="manifest-foot" id="support-policy"></p><p class="manifest-foot" id="manifest-status" aria-live="polite">Fetching live release manifest…</p>
 </div></div></section>
+<section class="changelog section" id="changelog"><div class="wrap"><div class="section-head"><div><div class="kicker">RELEASE HISTORY</div><h2>What changed.<br><em>Version by version.</em></h2></div><p>Published release highlights loaded directly from the live manifest.</p></div><ol class="timeline" id="changelog-list"><li class="timeline-item" id="changelog-status"><p class="timeline-text">Loading release timeline…</p></li></ol></div></section>
 <section class="guides section" id="guides"><div class="wrap"><div class="section-head"><div><div class="kicker">GET STARTED</div><h2>Good to go.<br><em>Step by step.</em></h2></div><p>Keep the essentials close — from the first installation to daily counter shortcuts.</p></div><div class="guide-grid">
 <a class="guide" href="./pdf/ArthERP_Pro_Install_Guide.pdf" target="_blank" rel="noopener"><span>01 / INSTALL</span><b>Installation guide</b><small>Prepare Windows and complete setup.</small><i>PDF ↗</i></a>
 <a class="guide" href="./pdf/ArthERP_Pro_Client_QuickStart.pdf" target="_blank" rel="noopener"><span>02 / FIRST STEPS</span><b>Client quick start</b><small>Get familiar with the everyday workflow.</small><i>PDF ↗</i></a>
