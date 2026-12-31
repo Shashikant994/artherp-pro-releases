@@ -32,9 +32,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://github.com/Shashikant994/artherp-pro-releases/releases/download/"
-    "v4.7.0/ArthERP_Pro_Setup.exe"
+    "v4.8.0/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426"
+CURRENT_SHA = "bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -51,7 +51,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
         )
         self.assertTrue(is_version_pinned_url(pinned, "4.3.1"))
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.7.0"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.8.0"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(
@@ -149,7 +149,12 @@ class ReleaseIntegrityTests(unittest.TestCase):
     def test_decimal_mb_uses_base_ten(self) -> None:
         self.assertEqual(format_decimal_mb(30374194), "30.37 MB")
 
-    def _portal_errors(self, html_mutation=None, portal_js_mutation=None, js_mutation=None) -> list[str]:
+    def _portal_errors(
+        self,
+        html_mutation=None,
+        portal_js_mutation=None,
+        portal_css_mutation=None,
+    ) -> list[str]:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             docs = root / "docs"
@@ -157,19 +162,18 @@ class ReleaseIntegrityTests(unittest.TestCase):
             html_text = (REPO_ROOT / "docs/index.html").read_text(encoding="utf-8")
             portal_js_text = (REPO_ROOT / "docs/portal.js").read_text(encoding="utf-8")
             theme_js_text = (REPO_ROOT / "docs/theme-init.js").read_text(encoding="utf-8")
-            js_text = (REPO_ROOT / "docs/app.js").read_text(encoding="utf-8")
+            css_text = (REPO_ROOT / "docs/portal.css").read_text(encoding="utf-8")
             if html_mutation is not None:
                 html_text = html_mutation(html_text)
             if portal_js_mutation is not None:
                 portal_js_text = portal_js_mutation(portal_js_text)
-            if js_mutation is not None:
-                js_text = js_mutation(js_text)
+            if portal_css_mutation is not None:
+                css_text = portal_css_mutation(css_text)
             (docs / "index.html").write_text(html_text, encoding="utf-8")
             (docs / "portal.js").write_text(portal_js_text, encoding="utf-8")
             (docs / "theme-init.js").write_text(theme_js_text, encoding="utf-8")
-            (docs / "portal.css").write_text((REPO_ROOT / "docs/portal.css").read_text(encoding="utf-8"), encoding="utf-8")
+            (docs / "portal.css").write_text(css_text, encoding="utf-8")
             (docs / "version.json").write_text((REPO_ROOT / "docs/version.json").read_text(encoding="utf-8"), encoding="utf-8")
-            (docs / "app.js").write_text(js_text, encoding="utf-8")
             manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
             errors: list[str] = []
             _validate_portal_fallbacks(root, manifest, errors)
@@ -179,10 +183,12 @@ class ReleaseIntegrityTests(unittest.TestCase):
         manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
         html_errors = self._portal_errors(
             html_mutation=lambda text: text.replace(
-                '<b id="m-version">—</b>', f'<b id="m-version">v{manifest["version"]}</b>', 1
+                '<strong class="tabular" id="m-ver">—</strong>',
+                f'<strong class="tabular" id="m-ver">v{manifest["version"]}</strong>',
+                1,
             ).replace(
-                '<code class="hash" id="m-sha256"></code>',
-                f'<code class="hash" id="m-sha256">{CURRENT_SHA}</code>',
+                '<code class="mono hash-code" id="m-sha256"></code>',
+                f'<code class="mono hash-code" id="m-sha256">{CURRENT_SHA}</code>',
                 1,
             ).replace(
                 'href="#release"', f'href="{CURRENT_URL}"', 1
@@ -195,11 +201,11 @@ class ReleaseIntegrityTests(unittest.TestCase):
         )
         self.assertTrue(any("docs/portal.js" in error for error in pjs_errors), "\n".join(pjs_errors))
 
-    def test_stale_javascript_manifest_fallback_is_rejected(self) -> None:
+    def test_screenshot_aspect_ratio_guard(self) -> None:
         errors = self._portal_errors(
-            js_mutation=lambda text: text.replace(CURRENT_SHA, V41_SHA, 1)
+            portal_css_mutation=lambda text: text.replace("aspect-ratio: 9 / 5", "aspect-ratio: 16 / 9")
         )
-        self.assertTrue(any("docs/app.js" in error for error in errors), "\n".join(errors))
+        self.assertTrue(any("9:5" in error for error in errors), "\n".join(errors))
 
     def test_support_policy_presence_in_manifest_is_enforced(self) -> None:
         manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
@@ -257,7 +263,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
         self.assertTrue(any("onerror=" in e for e in inline_err), inline_err)
 
         bad_brand = self._portal_errors(
-            js_mutation=lambda text: text.replace("Arth Info Solutions", "ArthERP Info Solutions", 1)
+            html_mutation=lambda text: text.replace("Arth Info Solutions", "ArthERP Info Solutions", 1)
         )
         self.assertTrue(any("non-canonical branding" in e for e in bad_brand), bad_brand)
 
@@ -266,12 +272,17 @@ class ReleaseIntegrityTests(unittest.TestCase):
         )
         self.assertTrue(any("Smart Billing, Smarter Growth" in e for e in missing_tagline), missing_tagline)
 
+        missing_comma_tagline = self._portal_errors(
+            html_mutation=lambda text: text.replace("Smart Billing, Smarter Growth", "Smart Billing Smarter Growth")
+        )
+        self.assertTrue(any("smart billing smarter growth" in e.lower() for e in missing_comma_tagline), missing_comma_tagline)
+
         leaked_issuer = self._portal_errors(
             portal_js_mutation=lambda text: text.replace(
                 "Offline signed license key per PC", "Arth License Issuer via Ed25519", 1
             )
         )
-        self.assertTrue(any("Internal licensing term" in e for e in leaked_issuer), leaked_issuer)
+        self.assertTrue(any("Forbidden public term" in e for e in leaked_issuer), leaked_issuer)
 
 
 if __name__ == "__main__":

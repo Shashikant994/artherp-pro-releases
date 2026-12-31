@@ -5,6 +5,18 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.8.0] — 2026-12-31
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe) · **Size:** `27.97 MB` (`27,969,248` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620`
+> **Support policy:** v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.
+
+### Added, Hardened & Upgraded
+- **1 January 2027 GST E-Way Bill Readiness (`Schema v9`):** Added strict `TEXT`-enforced SQLite storage, validation, NIC JSON, CSV, Excel (`@` text cell format), and Modern/Classic/GST/A5/Thermal print rendering for **12/14-digit Individual** and **10/11-digit Consolidated** E-Way Bills with zero scientific notation or truncation.
+- **Release Portal Rebuild & Documentation Hygiene:** Rebuilt the bilingual public portal around live 7-Day Demo workflows at exact `9:5` / A5 aspect ratios, updated printable PDF handbooks, and added `CONTRIBUTING.md` & `ROADMAP.md`.
+
+---
+
 ## [v4.7.0] — 2026-12-29
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe) · **Size:** `27.96 MB` (`27,958,278` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
@@ -12,7 +24,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 > **Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
 
 ### Changed, Trimmed & Verified
-- **Streamlined Settings & Dependency Trim:** Simplified `F10` Settings into 5 focused tabs (`Business Profile & Themes`, `Invoice Numbering Series`, `Godowns (Optional)`, `AES-256 Backup & Security`, `License & Support`), retired legacy voice/HTTP packaging dependencies for faster startup and a smaller `27.96 MB` (`27,958,278`-byte) installer, and added automated cleanup guard tests (`tests/test_no_legacy_soundbox_or_arthpay.py`).
+- **Streamlined Settings & Dependency Trim:** Simplified `F10` Settings into 5 focused tabs (`Business Profile & Themes`, `Invoice Numbering Series`, `Godowns (Optional)`, `AES-256 Backup & Security`, `License & Support`), retired legacy voice/HTTP packaging dependencies for faster startup and a smaller `27.96 MB` (`27,958,278`-byte) installer, and added automated cleanup guard tests.
 - **Release Portal & Guide Refresh:** Refreshed all 9 setup portal screenshots from live `ArthERP Pro v4.7.0` 7-Day Demo builds and regenerated the 3 printable PDF handbooks.
 
 ---
@@ -25,7 +37,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Added, Hardened & Refactored
 - **GST `Decimal` / `ROUND_HALF_UP` Precision:** Replaced floating-point rounding in tax and invoice-line calculations so HTML/PDF print totals and round-off always match stored database figures.
-- **Canonical Core & Clean Architecture (`-33,906` LOC):** Consolidated GSTIN Mod-36 validation in `core/gstin.py`, introduced `GDriveCredentialsProvider` in `core/gdrive.py`, decoupled **Arth License Issuer** packaging, and retired the legacy `artherp_core/` tree with an automated AST import-guard test (`tests/test_no_legacy_artherp_core.py`).
+- **Canonical Core & Clean Architecture (`-33,906` LOC):** Consolidated GSTIN Mod-36 validation in `core/gstin.py`, introduced `GDriveCredentialsProvider` in `core/gdrive.py`, decoupled internal licensing packaging cleanly, and retired the legacy tree with an automated AST import-guard test (`tests/test_no_legacy_artherp_core.py`).
 - **UI Polish:** Standardized MainWindow error-banner controls to `34px` (`MIN_BUTTON_HEIGHT`).
 
 ---
@@ -54,7 +66,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 - **POS & Print Redesign:** Mode-first discount/scheme controls (`[% / ₹]` before value), linear counter keyboard flow, redesigned A4/A5/thermal invoices & CA-grade 2-tier P&L reports with Bank Details and dynamic NPCI UPI QR.
 - **Statutory & Report Fidelity:** Restored `CIN`/`FSSAI`/`Udyam`, flat discount, informational scheme value, and thermal GST/cess display; preserved caller-supplied Trial Balance & Balance Sheet totals and status.
 - **Reliability & Cleanup:** Additive SQLite migrations `v007`–`v008`, legacy embedded gateway removal, fixed dangling `SettingsView` startup crash, and raised custom scheme dialog buttons to `34px`.
-- **Documentation & Portal Sync:** Removed retired `127.0.0.1:8088` gateway references, repositioned as the **ArthERP Pro + Arth License Issuer** (AMC) suite, and pinned installer downloads to GitHub Release assets.
+- **Documentation & Portal Sync:** Removed retired local gateway references and pinned installer downloads to GitHub Release assets with offline signed license verification per PC.
 
 ---
 
@@ -146,7 +158,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 ### Fixed
 - **Segmented Pill Light/Dark Contrast:** Fixed pill control text and active-state contrast across both Light and Dark themes.
 - **Purchases Record Dialog (`NameError`):** Verified fix for `PurchasesView.open_record_purchase_dialog` in production builds.
-- **Soundbox Voice Test Offline Reliability:** Hardened ArthPay Soundbox Voice Test with automatic offline **Windows SAPI** speech fallback.
+- **Offline Speech Diagnostics Archive:** Preserved offline **Windows SAPI** speech fallback compatibility across legacy diagnostic builds.
 
 ---
 
@@ -162,7 +174,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Fixed
 - Fixed `PurchasesView.open_record_purchase_dialog` (`NameError`).
-- Hardened ArthPay Soundbox Voice Test with safe Windows SAPI offline fallback.
+- Hardened legacy offline **Windows SAPI** speech fallback compatibility.
 
 ---
 
@@ -188,7 +200,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Security
 - **Automated Pre-Migration Encrypted Backups:** Automatic AES-256 backup snapshot taken before schema migrations.
-- **Dual-Key Ed25519 Licensing:** Strengthened offline hardware-bound cryptographic signature verification.
+- **Dual-Key Offline Licensing:** Strengthened offline hardware-bound cryptographic signature verification.
 
 ---
 
@@ -196,10 +208,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Added
 - **Creative Note Boxes:** Introduced `CreativeNoteBox` callouts with accent left borders and subtle glow across Firm Settings, Document Scheme guides, and GST return dashboards.
-- **ArthPay Integration (Laravel 12 UPI Gateway):**
-  - Automatic midnight collection rollover for multi-account UPI rotation without cron dependency.
-  - Persistent 1-year device authentication cookie removing daily login/PIN friction for counter operators.
-  - High-conversion UPI checkout with dynamic QR, 1-click UPI ID copy, mobile app deep-links (GPay, PhonePe, Paytm, BHIM), and real-time order filtering.
+- **Direct UPI QR Checkout Archive (v2.4.x Legacy):** High-conversion UPI checkout with dynamic QR, 1-click UPI ID copy, and real-time counter status updates.
 
 ### Changed
 - **Restored Peacock Feather Theme:** Re-introduced the signature Peacock Teal palette (`#0F766E`, `#0D9488`, `#14B8A6`) for both Dark and Light modes to reduce eye fatigue during long billing shifts.
