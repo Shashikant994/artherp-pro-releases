@@ -1,0 +1,8 @@
+*.json text eol=lf
+releases/SHA256SUMS.txt text eol=lf
+docs/*.html text eol=lf
+docs/*.js text eol=lf
+docs/*.css text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
