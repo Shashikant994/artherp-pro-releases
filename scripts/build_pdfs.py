@@ -35,12 +35,12 @@ from reportlab.platypus import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VERSION_FILE = REPO_ROOT / "version.json"
-LOGO_PATH = REPO_ROOT / "assets" / "brand-logo.png"
+LOGO_PATH = REPO_ROOT / "docs" / "assets" / "brand-logo.png"
 OUT_DIR = REPO_ROOT / "docs" / "pdf"
 
 # Official Brand & Support Constants
 PUBLISHER = "Arth Info Solutions"
-TAGLINE = "Smart Billing Smarter Growth"
+TAGLINE = "Smart Billing, Smarter Growth"
 WHATSAPP_DISPLAY = "+91-9839700750"
 WHATSAPP_URL = "https://wa.me/919839700750"
 SUPPORT_EMAIL = "support.arthinfo@gmail.com"
@@ -621,7 +621,7 @@ def build_shortcuts_card(meta: dict, styles: dict):
     story.append(Spacer(1, 3.5 * mm))
     story.append(
         Paragraph(
-            f"<b>ArthERP Pro v{meta['version']}</b>  •  Highlight Legend: "
+            f"<b>ArthERP Pro v{meta['version']} — {TAGLINE}</b>  •  "
             "<font color='#0F766E'><b>Teal = Primary POS Flow (F2 / F12)</b></font>  |  "
             "<font color='#0284C7'><b>Sapphire = GST &amp; Customer Display (F5 / F11)</b></font>  |  "
             "<font color='#0B253A'><b>Navy = Core ERP Modules</b></font>",
@@ -664,8 +664,7 @@ def build_client_quickstart(meta: dict, styles: dict):
         Spacer(1, 5 * mm),
         Paragraph(
             f"Welcome to <b>ArthERP Pro</b> by <b>{PUBLISHER}</b> — the modern, reliable, offline-first ERP designed specifically "
-            "for Indian retail shops, supermarkets, hardware stores, apparel outlets, books, and wholesale distributors "
-            "— paired with <b>Arth License Issuer</b> for Ed25519 licensing and AMC upgrades.",
+            "for Indian retail shops, supermarkets, hardware stores, apparel outlets, books, and wholesale distributors.",
             styles["body"],
         ),
     ]
@@ -701,14 +700,14 @@ def build_client_quickstart(meta: dict, styles: dict):
     story.append(Spacer(1, 2 * mm))
     story.append(
         Paragraph(
-            "ArthERP Pro uses offline-verifiable, hardware-bound <b>Ed25519</b> digital signatures for fast local operation without constant cloud DRM checks.",
+            "ArthERP Pro uses offline-verifiable, hardware-bound digital license signatures for fast local operation without constant cloud DRM checks.",
             styles["body"],
         )
     )
     for item in [
-        "• Launch ArthERP Pro, press <b>F10</b> (Settings & Integrations), and open the <b>Licensing & Updates</b> tab.",
+        "• Launch ArthERP Pro, press <b>F10</b> (Settings & Integrations), and open the <b>License &amp; Support</b> tab.",
         f"• Click <b>Copy Machine ID</b> (example: <b>MCH-9F8A-77C1-4D2B</b>) and send it to <b>{PUBLISHER}</b> via WhatsApp (<b>{WHATSAPP_DISPLAY}</b>) or Email (<b>{SUPPORT_EMAIL}</b>).",
-        "• Activate using either your <b>License PIN</b> (e.g., ARTH-ABCD-1234-EF56-7890) via <b>Activate via PIN</b>, or load your <b>.lic</b> file issued via <b>Arth License Issuer</b> (AMC &amp; hardware transfers supported).",
+        f"• Activate using either your <b>License PIN</b> (e.g., ARTH-ABCD-1234-EF56-7890) via <b>Activate via PIN</b>, or load your offline signed <b>.lic</b> file issued by <b>{PUBLISHER}</b> (annual AMC renewals &amp; hardware transfers supported).",
         "• Multi-counter networked LAN environments are configured under Enterprise LAN licenses.",
     ]:
         story.append(Paragraph(item, styles["bullet"]))
@@ -756,6 +755,7 @@ def build_client_quickstart(meta: dict, styles: dict):
     for item in [
         "• <b>Updatable HSN/SAC FTS5 Directory (F5):</b> Search Indian HSN/SAC codes instantaneously, sync Official JSON updates, import CSV/JSON rate sheets, and pick codes directly while adding items in Inventory (<b>F3</b>).",
         "• <b>Double-Entry Accounting & Auditor Mode (F6):</b> Automatic Chart of Accounts, Trial Balance, P&amp;L, Balance Sheet, 5-check Reconciliation Dashboard, and 1-click Auditor Mode CSV export for your CA.",
+        "• <b>Jan 2027 E-Way Bill Readiness:</b> Stores, exports (NIC JSON / CSV / Excel text-safe cells), and prints both 12/14-digit Individual and 10/11-digit Consolidated E-Way Bills without number truncation.",
         "• <b>CTS-2010 Bank Cheque Printing Kiosk:</b> Calibrated cheque templates with X/Y mm offsets, automatic Indian Rupee words, Khata auto-deduction, and 1-click Bounced/Cancelled reversal.",
     ]:
         story.append(Paragraph(item, styles["bullet"]))

@@ -8,6 +8,7 @@ Standard-library only. Run from any directory with:
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import html
@@ -16,6 +17,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path, PurePosixPath
 from urllib.error import URLError
 from urllib.parse import urljoin, urlsplit
@@ -40,6 +42,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 # changes require verification against that release's own artifact and record.
 HISTORICAL_RELEASES = {
     "4.0.0": {
+        "release_date": "2026-12-04",
         "sha256": "e61a52efc09ecd8b8724d2136588c8a663484c47287fb585275918ea03649323",
         "size_bytes": 29124921,
         "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.0.0/ArthERP_Pro_Setup.exe",
@@ -74,11 +77,34 @@ HISTORICAL_RELEASES = {
         "size_bytes": 29124792,
         "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.6.0/ArthERP_Pro_Setup.exe",
     },
+    "4.7.0": {
+        "release_date": "2026-12-29",
+        "sha256": "cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426",
+        "size_bytes": 27958278,
+        "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe",
+    },
 }
 SUPPORT_POLICY = (
-    "v4.7.x actively supported and recommended; "
-    "v4.6.x previous supported release; "
-    "v4.5.x and earlier legacy / unsupported."
+    "v4.8.x actively supported and recommended; "
+    "v4.7.x previous supported release; "
+    "v4.6.x and earlier legacy / unsupported."
+)
+PUBLIC_BANNED_TERMS = (
+    "Arth License Issuer",
+    "publisher-side",
+    "2-software",
+    "two-software",
+    "2-सॉफ्टवेयर",
+    "public key only",
+    "पब्लिक की",
+    "Ed25519",
+    "Soundbox",
+    "ArthPay",
+    "UPI Listener",
+    "Pharma Distribution",
+    "Not built for",
+    "Smart Billing Smarter Growth",
+    "ArthERP Info Solutions",
 )
 FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"\.(pem|key|db|sqlite|sqlite3|lic|arthbak)$", re.IGNORECASE),
@@ -413,12 +439,16 @@ def _validate_markdown_release_metadata(root: Path, manifest: dict[str, object],
     if security is not None:
         if digest not in security:
             errors.append("SECURITY.md does not contain the current release SHA-256")
-        if "`v4.6.x` | Actively supported and recommended" not in security:
-            errors.append("SECURITY.md must mark v4.6.x actively supported and recommended")
-        if "`v4.5.x` | Previous supported release" not in security:
-            errors.append("SECURITY.md must mark v4.5.x as the previous supported release")
-        if "`v4.4.x` and earlier | Legacy / unsupported" not in security:
-            errors.append("SECURITY.md must mark v4.4.x and earlier legacy/unsupported")
+        maj, minor = (int(x) for x in version.split(".")[:2])
+        cur_line = f"`v{maj}.{minor}.x` | Actively supported and recommended"
+        prev_line = f"`v{maj}.{max(0, minor - 1)}.x` | Previous supported release"
+        leg_line = f"`v{maj}.{max(0, minor - 2)}.x` and earlier | Legacy / unsupported"
+        if cur_line not in security:
+            errors.append(f"SECURITY.md must contain {cur_line}")
+        if prev_line not in security:
+            errors.append(f"SECURITY.md must contain {prev_line}")
+        if leg_line not in security:
+            errors.append(f"SECURITY.md must contain {leg_line}")
 
     quick_start = _read_text(root, "Client_QuickStart.md", errors)
     if quick_start is not None:
@@ -521,22 +551,26 @@ def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: 
         portal_css_text = _read_text(root, "docs/portal.css", errors) or ""
         if any(legacy in (html_text + portal_css_text).lower() for legacy in ("#102a24", "orbit-a", "hero-stamp", "float-note")):
             errors.append("Legacy Peacock Feather / orb CSS tokens must remain removed from portal")
-        for banned_portal in ("soundbox", "arthpay", "upi listener", "not built for", "pharma", "loyalty points", "local ai", "macos"):
-            if banned_portal in html_text.lower() or banned_portal in portal_js_text.lower():
-                errors.append(f"Excluded portal copy found ({banned_portal}) in docs/index.html or docs/portal.js")
+        for forbidden_portal in (
+            "soundbox",
+            "arthpay",
+            "upi listener",
+            "not built for",
+            "pharma distribution",
+            "loyalty points",
+            "local ai",
+            "macos",
+            "smart billing smarter growth",
+        ):
+            if forbidden_portal in html_text.lower() or forbidden_portal in portal_js_text.lower():
+                errors.append(f"Excluded portal copy found ({forbidden_portal}) in docs/index.html or docs/portal.js")
         if "Smart Billing, Smarter Growth" not in html_text or "Smart Billing, Smarter Growth" not in portal_js_text:
             errors.append("Canonical tagline 'Smart Billing, Smarter Growth' must appear in docs/index.html and docs/portal.js")
+        if "wa.me/919839700750" not in html_text:
+            errors.append("docs/index.html must include WhatsApp Demo CTA link (wa.me/919839700750)")
+        if "aspect-ratio: 9 / 5" not in portal_css_text or "object-fit: contain" not in portal_css_text:
+            errors.append("docs/portal.css must preserve 9:5 object-fit: contain framing for landscape screenshots")
         docs_manifest_text = _read_text(root, "docs/version.json", errors) or ""
-        banned_internal_licensing = (
-            "arth license issuer",
-            "publisher-side",
-            "2-software",
-            "two-software",
-            "2-सॉफ्टवेयर",
-            "public key only",
-            "पब्लिक की",
-            "ed25519",
-        )
         for doc_rel, doc_body in (
             ("docs/index.html", html_text),
             ("docs/portal.js", portal_js_text),
@@ -544,24 +578,14 @@ def _validate_portal_fallbacks(root: Path, manifest: dict[str, object], errors: 
             ("docs/version.json", docs_manifest_text),
         ):
             lowered = doc_body.lower()
-            for term in banned_internal_licensing:
-                if term in lowered:
-                    errors.append(f"Internal licensing term {term!r} must be removed from {doc_rel}")
+            for term in PUBLIC_BANNED_TERMS:
+                if term.lower() in lowered:
+                    errors.append(f"Forbidden public term {term!r} found in {doc_rel}")
 
-        if app_js_path.is_file():
-            js_text = _read_text(root, "docs/app.js", errors)
-            if js_text is not None:
-                fallback = extract_js_fallback(js_text)
-                if fallback != manifest:
-                    errors.append("docs/app.js FALLBACK_MANIFEST does not exactly match root version.json")
-                if not re.search(r"function\s+formatMB\s*\(bytes\)\s*\{\s*return\s+`\$\{\(bytes\s*/\s*1_000_000\)\.toFixed\(2\)\}\s+MB`;", js_text):
-                    errors.append("docs/app.js must display decimal MB using the same convention as release documents")
-                if "isSafeReleaseUrl" not in js_text or "ALLOWED_RELEASE_URL_RE" not in js_text:
-                    errors.append("docs/app.js must validate manifest download_url via isSafeReleaseUrl")
-                if "ArthERP Info Solutions" in js_text:
-                    errors.append("docs/app.js contains non-canonical branding: ArthERP Info Solutions")
-                if "Arth Info Solutions" not in js_text:
-                    errors.append("Release portal must state canonical publisher branding: Arth Info Solutions")
+        if app_js_path.exists():
+            errors.append("Retired docs/app.js must be deleted from repository")
+        if (root / "assets").exists():
+            errors.append("Duplicate root assets/ folder must be deleted (use docs/assets/ only)")
     except (ValueError, json.JSONDecodeError) as exc:
         errors.append(f"Could not validate portal fallback metadata: {exc}")
     return len(errors) == before
@@ -576,6 +600,116 @@ def _validate_support_policy_in_manifest(manifest: dict[str, object], errors: li
     notes = manifest.get("notes")
     if not isinstance(notes, str) or SUPPORT_POLICY not in notes:
         errors.append("version.json must state the approved support policy in notes or support_policy")
+
+
+def extract_pdf_text(pdf_path: Path) -> str:
+    """Pure-stdlib ReportLab PDF text extractor (ASCII85Decode + FlateDecode + CMap)."""
+    raw = pdf_path.read_bytes()
+    streams: list[bytes] = []
+    for match in re.finditer(rb"stream\r?\n(.*?)endstream", raw, re.DOTALL):
+        blob = match.group(1).strip()
+        data: bytes | None = None
+        if blob.endswith(b"~>"):
+            try:
+                decoded = base64.a85decode(blob, adobe=True)
+                data = zlib.decompress(decoded)
+            except Exception:
+                data = None
+        if data is None:
+            try:
+                data = zlib.decompress(blob)
+            except Exception:
+                data = blob
+        streams.append(data)
+
+    cmap: dict[str, str] = {}
+    for st in streams:
+        if b"begincmap" not in st:
+            continue
+        for mm in re.finditer(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", st):
+            k = mm.group(1).decode("ascii").lower()
+            raw_u = bytes.fromhex(mm.group(2).decode("ascii"))
+            cmap[k] = raw_u.decode("utf-16-be", errors="ignore")
+        for mm in re.finditer(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", st):
+            start_i = int(mm.group(1), 16)
+            end_i = int(mm.group(2), 16)
+            cur_u = int(mm.group(3), 16)
+            width = len(mm.group(1))
+            for code in range(start_i, end_i + 1):
+                cmap[f"{code:0{width}x}"] = chr(cur_u)
+                cur_u += 1
+
+    def _dec_hex(hex_str: str) -> str:
+        out: list[str] = []
+        for idx in range(0, len(hex_str), 2):
+            b2 = hex_str[idx:idx + 2].lower()
+            out.append(cmap.get(b2, chr(int(b2, 16))))
+        return "".join(out)
+
+    pieces: list[str] = []
+    for st in streams:
+        if b"BT" not in st:
+            continue
+        for token in re.finditer(rb"<([0-9A-Fa-f]+)>|\(((?:\\.|[^\\)])*)\)", st):
+            if token.group(1):
+                pieces.append(_dec_hex(token.group(1).decode("ascii")))
+            elif token.group(2):
+                txt = token.group(2).decode("latin1", errors="ignore")
+                txt = txt.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+                pieces.append(txt)
+    return " ".join(pieces)
+
+
+def _validate_public_leaks_and_tagline(root: Path, errors: list[str]) -> bool:
+    before = len(errors)
+    text_surfaces = [
+        "README.md",
+        "SECURITY.md",
+        "Client_QuickStart.md",
+        "INSTALL_GUIDE.md",
+        "CHANGELOG.md",
+        "version.json",
+        "releases/version.json",
+        "docs/version.json",
+        "docs/index.html",
+        "docs/portal.js",
+        "docs/theme-init.js",
+        "docs/portal.css",
+        "scripts/build_pdfs.py",
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        ".github/ISSUE_TEMPLATE/support_request.md",
+    ]
+    for rel in text_surfaces:
+        content = _read_text(root, rel, errors)
+        if content is None:
+            continue
+        lowered = content.lower()
+        for term in PUBLIC_BANNED_TERMS:
+            if term.lower() in lowered:
+                errors.append(f"Public privacy/branding guard violation ({term!r}) in {rel}")
+        if rel in {
+            "README.md",
+            "SECURITY.md",
+            "Client_QuickStart.md",
+            "INSTALL_GUIDE.md",
+            "docs/index.html",
+            "docs/portal.js",
+            "scripts/build_pdfs.py",
+        } and "Smart Billing, Smarter Growth" not in content:
+            errors.append(f"Exact tagline 'Smart Billing, Smarter Growth' missing from {rel}")
+
+    for pdf_rel in EXPECTED_PDFS:
+        pdf_path = root / pdf_rel
+        if not pdf_path.is_file():
+            continue
+        extracted = extract_pdf_text(pdf_path)
+        lowered_pdf = extracted.lower()
+        for term in PUBLIC_BANNED_TERMS:
+            if term.lower() in lowered_pdf:
+                errors.append(f"Extracted PDF text violation ({term!r}) in {pdf_rel}")
+        if "Smart Billing, Smarter Growth" not in extracted:
+            errors.append(f"Extracted PDF text missing exact tagline 'Smart Billing, Smarter Growth' in {pdf_rel}")
+    return len(errors) == before
 
 
 def _validate_download_remote(url: str, expected_size: int, expected_sha: str, errors: list[str]) -> bool:
@@ -781,8 +915,8 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
     else:
         errors.append("Current download URL is not pinned to a version release or full commit SHA")
 
-    # Preserve cross-document shortcut taxonomy, canonical branding, and branded PDF checks.
-    for relative in ["README.md", "Client_QuickStart.md", "docs/app.js"]:
+    # Preserve cross-document shortcut taxonomy, canonical branding, public-privacy PDF checks.
+    for relative in ["README.md", "Client_QuickStart.md"]:
         text = _read_text(root, relative, errors)
         if text is not None and ("Executive Overview" not in text or "Billing & POS Counter" not in text):
             errors.append(f"Shortcut taxonomy drift detected in {relative}")
@@ -808,6 +942,8 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
             errors.append(f"Invalid PDF header in {relative}")
     if not any("branded PDF" in error or "PDF header" in error for error in errors):
         notes.append(f"Verified {len(EXPECTED_PDFS)} branded PDF headers")
+    if _validate_public_leaks_and_tagline(root, errors):
+        notes.append("Verified zero leaked internal/legacy terms and exact tagline across Markdown, portal & extracted PDFs")
 
     try:
         git_files = subprocess.check_output(

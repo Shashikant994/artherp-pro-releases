@@ -1,9 +1,9 @@
-# ArthERP Pro `v4.7.0` — Installation, Upgrade & Troubleshooting Guide
+# ArthERP Pro `v4.8.0` — Installation, Upgrade & Troubleshooting Guide
 
-**Arth Info Solutions • Smart Billing Smarter Growth**
+**Arth Info Solutions • Smart Billing, Smarter Growth**
 
-> **Current Release:** `v4.7.0` (`2026-12-29`) · **Installer:** `ArthERP_Pro_Setup.exe` (`27.96 MB` / `26.66 MiB` · `27,958,278 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
-> **Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
+> **Current Release:** `v4.8.0` (`2026-12-31`) · **Installer:** `ArthERP_Pro_Setup.exe` (`27.97 MB` / `26.67 MiB` · `27,969,248 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
+> **Support policy:** v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.
 >
 > Looking for a print-ready copy? Download [`docs/pdf/ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf).
 
@@ -26,7 +26,7 @@ This guide walks you through installing ArthERP Pro on a fresh Windows PC, safel
 
 ## 2. Download & Verify Integrity (Recommended)
 
-1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.7.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe) or the Release Portal.
+1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.8.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe) or the Release Portal.
 2. *(Recommended)* Verify the **SHA-256 checksum** in Windows PowerShell to ensure the installer has not been corrupted or tampered with:
 
 ```powershell
@@ -36,7 +36,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-cffa147e1d5b3b7c9eaceec997ef3ffa145772feafcfb971247f4c3d818f4426
+bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620
 ```
 
 ---
@@ -100,14 +100,14 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 
 ---
 
-## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.7.0`)
+## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.8.0`)
 
-ArthERP Pro `v4.7.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
+ArthERP Pro `v4.8.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
 
 1. **Close ArthERP Pro completely** before running the new installer (check the system tray if minimized).
 2. *(Best Practice)* Ensure you have your **32-character AES-256 Recovery Key** saved safely.
-3. Run **`ArthERP_Pro_Setup.exe` (`v4.7.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
-4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting, HSN/SAC FTS5 directory, and migrations `v007`–`v008`) and invalidates cached stylesheets automatically.
+3. Run **`ArthERP_Pro_Setup.exe` (`v4.8.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
+4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting, HSN/SAC FTS5 directory, and Schema `v9` TEXT-enforced E-Way Bill storage) and invalidates cached stylesheets automatically.
 
 ---
 
@@ -126,7 +126,7 @@ ArthERP Pro `v4.7.0` supports direct in-place upgrades from any version **`v2.0.
 
 ## 8. Installation & Licensing Support
 
-- **Publisher:** Arth Info Solutions (*Smart Billing Smarter Growth*)
+- **Publisher:** Arth Info Solutions (*Smart Billing, Smarter Growth*)
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
 - **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 

@@ -1,18 +1,18 @@
 # ArthERP Pro — Client Quick Start & Counter Handbook
 
-**Arth Info Solutions • Smart Billing Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Dynamic UPI QR POS (`v4.7.0`)**
+**Arth Info Solutions • Smart Billing, Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Dynamic UPI QR POS (`v4.8.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 
 Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
 
-**Support policy:** v4.7.x actively supported and recommended; v4.6.x previous supported release; v4.5.x and earlier legacy / unsupported.
+**Support policy:** v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.
 
 ---
 
 ## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`** (`27.96 MB` / `26.66 MiB` · `27,958,278 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`27.97 MB` / `26.67 MiB` · `27,969,248 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
 2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
 4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs) — no external server setup required.
@@ -43,11 +43,11 @@ ArthERP Pro is engineered for rapid, 100% mouse-free counter billing:
 
 ## 3. Single-Node Standalone Licensing & Activation
 
-ArthERP Pro uses offline-verifiable, hardware-bound **Ed25519** digital signatures.
+ArthERP Pro uses offline signed license keys per PC with hardware-bound cryptographic verification; annual AMC renewals & upgrades are supported by **Arth Info Solutions**.
 
 ### How to Activate Your License
 1. Launch ArthERP Pro and press **`F10`** (or click **Settings & Integrations**).
-2. Open the **Licensing & Updates** tab.
+2. Open the **License & Support** tab.
 3. Click **"Copy Machine ID"** (e.g., `MCH-9F8A-77C1-4D2B`).
 4. Send your Machine ID to **Arth Info Solutions** via WhatsApp ([`+91-9839700750`](https://wa.me/919839700750)) or Email ([support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)).
 5. You will receive either a **License PIN** (e.g., `ARTH-ABCD-1234-EF56-7890`) or a `.lic` license file:
@@ -138,7 +138,7 @@ Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contras
 
 ## Customer Support & Licensing — Arth Info Solutions
 
-- **Company:** Arth Info Solutions (*Smart Billing Smarter Growth*)
+- **Company:** Arth Info Solutions (*Smart Billing, Smarter Growth*)
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)
 - **Email Support:** [support.arthinfo@gmail.com](mailto:support.arthinfo@gmail.com)
 - **Official Releases:** [https://github.com/Shashikant994/artherp-pro-releases](https://github.com/Shashikant994/artherp-pro-releases)
