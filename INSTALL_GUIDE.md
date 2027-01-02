@@ -1,9 +1,9 @@
-# ArthERP Pro `v4.8.0` — Installation, Upgrade & Troubleshooting Guide
+# ArthERP Pro `v4.9.0`: Installation, Upgrade & Troubleshooting Guide
 
 **Arth Info Solutions • Smart Billing, Smarter Growth**
 
-> **Current Release:** `v4.8.0` (`2026-12-31`) · **Installer:** `ArthERP_Pro_Setup.exe` (`27.97 MB` / `26.67 MiB` · `27,969,248 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
-> **Support policy:** v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.
+> **Current Release:** `v4.9.0` (`2027-01-02`) · **Installer:** `ArthERP_Pro_Setup.exe` (`27.25 MB` / `25.98 MiB` · `27,245,838 bytes`, NSIS Solid LZMA) · **Platform:** Windows 10 / 11 (64-bit)
+> **Support policy:** v4.9.x actively supported and recommended; v4.8.x previous supported release; v4.7.x and earlier legacy / unsupported.
 >
 > Looking for a print-ready copy? Download [`docs/pdf/ArthERP_Pro_Install_Guide.pdf`](./docs/pdf/ArthERP_Pro_Install_Guide.pdf).
 
@@ -26,7 +26,7 @@ This guide walks you through installing ArthERP Pro on a fresh Windows PC, safel
 
 ## 2. Download & Verify Integrity (Recommended)
 
-1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.8.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe) or the Release Portal.
+1. Download **`ArthERP_Pro_Setup.exe`** from the [v4.9.0 GitHub Release](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.9.0/ArthERP_Pro_Setup.exe) or the Release Portal.
 2. *(Recommended)* Verify the **SHA-256 checksum** in Windows PowerShell to ensure the installer has not been corrupted or tampered with:
 
 ```powershell
@@ -36,7 +36,7 @@ Get-FileHash .\ArthERP_Pro_Setup.exe -Algorithm SHA256
 Confirm the hash matches `version.json` exactly:
 
 ```text
-bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620
+4426a718e7ce9e619f078dbb2413aaa38f02d6644db523ca4163beea75fdbf32
 ```
 
 ---
@@ -92,7 +92,7 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 
 ## 5. Issue Your First Bill
 
-1. Press **`F2`** (or click **Billing & POS** in the sidebar) to open the POS Billing Counter. *(Use **`F1`** anytime to return to the Executive Overview dashboard.)*
+1. Press **`F2`** (or click **Billing & POS** in the sidebar) to open the POS Billing Counter. *(Use **`F1`** anytime to return to the Today's Summary Dashboard.)*
 2. Scan a barcode or type an item name for instant `<20ms` FTS5 search.
 3. Adjust quantity using inline `+/-` steppers or apply discounts/schemes (`10+1` / `5+1` / `2+1`).
 4. Select your preferred print format pill (`80mm | 58mm | A4 | A5`).
@@ -100,13 +100,13 @@ On first live launch, the **30-Day Full Feature Trial** activates automatically.
 
 ---
 
-## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.8.0`)
+## 6. Safely Upgrading from Earlier Versions (`v2.0.0+` → `v4.9.0`)
 
-ArthERP Pro `v4.8.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
+ArthERP Pro `v4.9.0` supports direct in-place upgrades from any version **`v2.0.0` or newer**:
 
 1. **Close ArthERP Pro completely** before running the new installer (check the system tray if minimized).
 2. *(Best Practice)* Ensure you have your **32-character AES-256 Recovery Key** saved safely.
-3. Run **`ArthERP_Pro_Setup.exe` (`v4.8.0`)** — it upgrades program binaries cleanly without overwriting your shop database, license, or backups.
+3. Run **`ArthERP_Pro_Setup.exe` (`v4.9.0`)** cleanly without overwriting your shop database, license, or backups.
 4. On first launch after upgrading, ArthERP Pro automatically creates an **encrypted Pre-Migration Backup** before applying any database schema updates (such as Schema v3 Double-Entry Accounting, HSN/SAC FTS5 directory, and Schema `v9` TEXT-enforced E-Way Bill storage) and invalidates cached stylesheets automatically.
 
 ---

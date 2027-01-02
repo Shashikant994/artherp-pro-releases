@@ -83,11 +83,17 @@ HISTORICAL_RELEASES = {
         "size_bytes": 27958278,
         "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.7.0/ArthERP_Pro_Setup.exe",
     },
+    "4.8.0": {
+        "release_date": "2026-12-31",
+        "sha256": "bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620",
+        "size_bytes": 27969248,
+        "artifact_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe",
+    },
 }
 SUPPORT_POLICY = (
-    "v4.8.x actively supported and recommended; "
-    "v4.7.x previous supported release; "
-    "v4.6.x and earlier legacy / unsupported."
+    "v4.9.x actively supported and recommended; "
+    "v4.8.x previous supported release; "
+    "v4.7.x and earlier legacy / unsupported."
 )
 PUBLIC_BANNED_TERMS = (
     "Arth License Issuer",
@@ -127,6 +133,7 @@ EXPECTED_PDFS = [
     "docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf",
     "docs/pdf/ArthERP_Pro_Client_QuickStart.pdf",
     "docs/pdf/ArthERP_Pro_Install_Guide.pdf",
+    "docs/pdf/ArthERP_Pro_Sample_Invoice.pdf",
 ]
 CURRENT_INSTALLER_URL_RE = re.compile(
     rf"^https://raw\.githubusercontent\.com/{re.escape(REPOSITORY)}/[0-9a-f]{{40}}/"
@@ -603,16 +610,14 @@ def _validate_support_policy_in_manifest(manifest: dict[str, object], errors: li
 
 
 def extract_pdf_text(pdf_path: Path) -> str:
-    """Pure-stdlib ReportLab PDF text extractor (ASCII85Decode + FlateDecode + CMap)."""
+    """Pure-stdlib ReportLab & Qt Skia PDF text extractor (ASCII85/Flate + per-font CMap)."""
     raw = pdf_path.read_bytes()
-    streams: list[bytes] = []
-    for match in re.finditer(rb"stream\r?\n(.*?)endstream", raw, re.DOTALL):
-        blob = match.group(1).strip()
+
+    def _decompress_blob(blob: bytes) -> bytes:
         data: bytes | None = None
         if blob.endswith(b"~>"):
             try:
-                decoded = base64.a85decode(blob, adobe=True)
-                data = zlib.decompress(decoded)
+                data = zlib.decompress(base64.a85decode(blob, adobe=True))
             except Exception:
                 data = None
         if data is None:
@@ -620,24 +625,83 @@ def extract_pdf_text(pdf_path: Path) -> str:
                 data = zlib.decompress(blob)
             except Exception:
                 data = blob
-        streams.append(data)
+        return data
 
+    def _parse_cmap(stream_bytes: bytes) -> dict[str, str]:
+        cm: dict[str, str] = {}
+        for blk in re.finditer(rb"beginbfchar(.*?)endbfchar", stream_bytes, re.DOTALL):
+            for mm in re.finditer(rb"<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>", blk.group(1)):
+                raw_u = bytes.fromhex(mm.group(2).decode("ascii"))
+                cm[mm.group(1).decode("ascii").lower()] = raw_u.decode("utf-16-be", errors="ignore")
+        for blk in re.finditer(rb"beginbfrange(.*?)endbfrange", stream_bytes, re.DOTALL):
+            for line in blk.group(1).splitlines():
+                arr = re.match(rb"\s*<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>\s+\[([^\]]+)\]", line)
+                if arr:
+                    si = int(arr.group(1), 16)
+                    w = len(arr.group(1))
+                    for off, val_hex in enumerate(re.findall(rb"<([0-9A-Fa-f]+)>", arr.group(3))):
+                        raw_u = bytes.fromhex(val_hex.decode("ascii"))
+                        cm[f"{si + off:0{w}x}"] = raw_u.decode("utf-16-be", errors="ignore")
+                    continue
+                rng = re.match(rb"\s*<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>\s+<([0-9A-Fa-f]+)>", line)
+                if rng:
+                    si = int(rng.group(1), 16)
+                    ei = int(rng.group(2), 16)
+                    cu = int(rng.group(3), 16)
+                    w = len(rng.group(1))
+                    for code in range(si, ei + 1):
+                        cm[f"{code:0{w}x}"] = chr(cu)
+                        cu += 1
+        return cm
+
+    objs = {int(m.group(1)): m.group(2) for m in re.finditer(rb"(\d+)\s+0\s+obj\b(.*?)endobj", raw, re.DOTALL)}
+
+    def _obj_stream(oid: int) -> bytes:
+        sm = re.search(rb"stream\r?\n(.*?)endstream", objs.get(oid, b""), re.DOTALL)
+        return _decompress_blob(sm.group(1).strip()) if sm else b""
+
+    font_cmaps: dict[int, dict[str, str]] = {}
+    for oid, body in objs.items():
+        tu = re.search(rb"/ToUnicode\s+(\d+)\s+0\s+R", body)
+        if tu:
+            font_cmaps[oid] = _parse_cmap(_obj_stream(int(tu.group(1))))
+
+    if font_cmaps:
+        fmap: dict[str, dict[str, str]] = {}
+        global_cm: dict[str, str] = {}
+        for cm in font_cmaps.values():
+            global_cm.update(cm)
+        for body in objs.values():
+            for fm in re.finditer(rb"/(F\d+)\s+(\d+)\s+0\s+R", body):
+                ref = int(fm.group(2))
+                if ref in font_cmaps:
+                    fmap[fm.group(1).decode("ascii")] = font_cmaps[ref]
+        chunks: list[str] = []
+        for oid in sorted(objs):
+            st = _obj_stream(oid)
+            if b"BT" not in st:
+                continue
+            cur_f: str | None = None
+            for tok in re.finditer(rb"/(F\d+)\s+[\d.]+\s+Tf|<([0-9A-Fa-f]+)>|\(((?:\\.|[^\\)])*)\)", st):
+                if tok.group(1):
+                    cur_f = tok.group(1).decode("ascii")
+                elif tok.group(2):
+                    hx = tok.group(2).decode("ascii").lower()
+                    cm = fmap.get(cur_f or "", global_cm)
+                    step = 4 if (cm and len(next(iter(cm))) == 4 and len(hx) % 4 == 0) else 2
+                    chunks.append("".join(cm.get(hx[i:i + step], "" if step == 4 else chr(int(hx[i:i + step], 16))) for i in range(0, len(hx), step)))
+                elif tok.group(3):
+                    txt = tok.group(3).decode("latin1", errors="ignore")
+                    txt = txt.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+                    chunks.append(txt)
+            chunks.append(" ")
+        return re.sub(r"[\t\s]+", " ", "".join(chunks))
+
+    streams = [_decompress_blob(m.group(1).strip()) for m in re.finditer(rb"stream\r?\n(.*?)endstream", raw, re.DOTALL)]
     cmap: dict[str, str] = {}
     for st in streams:
-        if b"begincmap" not in st:
-            continue
-        for mm in re.finditer(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", st):
-            k = mm.group(1).decode("ascii").lower()
-            raw_u = bytes.fromhex(mm.group(2).decode("ascii"))
-            cmap[k] = raw_u.decode("utf-16-be", errors="ignore")
-        for mm in re.finditer(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", st):
-            start_i = int(mm.group(1), 16)
-            end_i = int(mm.group(2), 16)
-            cur_u = int(mm.group(3), 16)
-            width = len(mm.group(1))
-            for code in range(start_i, end_i + 1):
-                cmap[f"{code:0{width}x}"] = chr(cur_u)
-                cur_u += 1
+        if b"begincmap" in st:
+            cmap.update(_parse_cmap(st))
 
     def _dec_hex(hex_str: str) -> str:
         out: list[str] = []
@@ -918,7 +982,7 @@ def validate_release(root: Path = REPO_ROOT, check_remote: bool = False) -> tupl
     # Preserve cross-document shortcut taxonomy, canonical branding, public-privacy PDF checks.
     for relative in ["README.md", "Client_QuickStart.md"]:
         text = _read_text(root, relative, errors)
-        if text is not None and ("Executive Overview" not in text or "Billing & POS Counter" not in text):
+        if text is not None and ("Dashboard" not in text or "Billing & POS Counter" not in text):
             errors.append(f"Shortcut taxonomy drift detected in {relative}")
     for relative in [
         "README.md",

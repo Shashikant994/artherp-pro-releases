@@ -65,7 +65,7 @@ AMBER_TEXT = colors.HexColor("#92400E")
 WHITE = colors.white
 
 SHORTCUTS = [
-    ("F1", "Executive Overview", "Live daily KPIs, Today / 7D / 30D sales sparklines &amp; cashflow health."),
+    ("F1", "Dashboard", "Live daily bikri KPIs, Today / 7D / 30D sales sparklines &amp; galla/cashflow summary."),
     ("F2", "Billing &amp; POS Counter", "Barcode scan, &lt;20ms FTS5 lookup, discounts, 10+1 schemes &amp; checkout."),
     ("F3", "Inventory Master", "50K+ SKU table (60 FPS), MRP/GST/stock, HSN picker &amp; barcode labels."),
     ("F4", "Khata &amp; Party Ledger", "Customer &amp; supplier accounts, &gt;15/&gt;30d aging &amp; WhatsApp Vasooli queue."),

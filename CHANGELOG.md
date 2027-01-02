@@ -5,6 +5,19 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ---
 
+## [v4.9.0] — 2027-01-02
+
+> **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.9.0/ArthERP_Pro_Setup.exe) · **Size:** `27.25 MB` (`27,245,838` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
+> **SHA-256:** `4426a718e7ce9e619f078dbb2413aaa38f02d6644db523ca4163beea75fdbf32`
+> **Support policy:** v4.9.x actively supported and recommended; v4.8.x previous supported release; v4.7.x and earlier legacy / unsupported.
+
+### Added, Hardened & Refined
+- **GSTR-1 NIC JSON & Uniform `Decimal` Math:** Added `b2cl`, `cdnr`, and `cdnur` sections to `nic_json` output and standardized `Decimal` `ROUND_HALF_UP` rounding across billing, FIFO COGS caching, UOM conversions, and CMP-08 calculations.
+- **Hardware Licensing & DB Integrity (`Schema v10`):** Introduced stable `MachineGuid` hardware fingerprinting (`v2`) with full backward compatibility for existing `v1` activations, explicit license error surfacing instead of silent fallback, nested transaction guards, and tax-bound SHA-256 hash chain `v2`.
+- **Print Templates, CA & Counter Polish:** Replaced legacy print footer glyphs cleanly, fixed `80mm`/`58mm` thermal right-edge alignment, displayed `Paid` & `Balance Due` on partial-payment bills, showed real HSN codes on `A5` summaries, formatted print dates as `DD/MM/YYYY`, and wired FIFO invoice allocation into Wasooli settlements + COA opening balance journals.
+
+---
+
 ## [v4.8.0] — 2026-12-31
 
 > **Release Package:** [`ArthERP_Pro_Setup.exe`](https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe) · **Size:** `27.97 MB` (`27,969,248` bytes, NSIS Solid LZMA) · **Min Upgrade From:** `v2.0.0`
@@ -37,7 +50,7 @@ This changelog follows structured release categories (**Added**, **Changed**, **
 
 ### Added, Hardened & Refactored
 - **GST `Decimal` / `ROUND_HALF_UP` Precision:** Replaced floating-point rounding in tax and invoice-line calculations so HTML/PDF print totals and round-off always match stored database figures.
-- **Canonical Core & Clean Architecture (`-33,906` LOC):** Consolidated GSTIN Mod-36 validation in `core/gstin.py`, introduced `GDriveCredentialsProvider` in `core/gdrive.py`, decoupled internal licensing packaging cleanly, and retired the legacy tree with an automated AST import-guard test (`tests/test_no_legacy_artherp_core.py`).
+- **Canonical Core & Clean Architecture (`-33,906` LOC):** Consolidated GSTIN Mod-36 validation, introduced `GDriveCredentialsProvider`, decoupled internal licensing packaging cleanly, and retired legacy compatibility modules with automated architectural guard verification.
 - **UI Polish:** Standardized MainWindow error-banner controls to `34px` (`MIN_BUTTON_HEIGHT`).
 
 ---
