@@ -1,21 +1,21 @@
-# ArthERP Pro — Client Quick Start & Counter Handbook
+# ArthERP Pro: Client Quick Start & Counter Handbook
 
-**Arth Info Solutions • Smart Billing, Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Dynamic UPI QR POS (`v4.8.0`)**
+**Arth Info Solutions • Smart Billing, Smarter Growth • High-Speed Retail Billing, Indian GST Compliance & Dynamic UPI QR POS (`v4.9.0`)**
 
 > Need a print-ready handbook for your shop counter? Download [`docs/pdf/ArthERP_Pro_Client_QuickStart.pdf`](./docs/pdf/ArthERP_Pro_Client_QuickStart.pdf) and the 1-page [`docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf`](./docs/pdf/ArthERP_Pro_POS_Shortcuts_Card.pdf).
 
-Welcome to **ArthERP Pro** by **Arth Info Solutions** — the modern, reliable, offline-first ERP built specifically for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
+Welcome to **ArthERP Pro** by **Arth Info Solutions**: modern, reliable, offline-first billing and GST software built for Indian general retail shops, supermarkets, hardware stores, apparel outlets, electricals, books, and wholesale/dispatch counters.
 
-**Support policy:** v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.
+**Support policy:** v4.9.x actively supported and recommended; v4.8.x previous supported release; v4.7.x and earlier legacy / unsupported.
 
 ---
 
 ## 1. 1-Click Fast Installation
 
-1. Double-click **`ArthERP_Pro_Setup.exe`** (`27.97 MB` / `26.67 MiB` · `27,969,248 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
+1. Double-click **`ArthERP_Pro_Setup.exe`** (`27.25 MB` / `25.98 MiB` · `27,245,838 bytes`). *(If Windows SmartScreen prompts, click **More info → Run anyway**.)*
 2. Follow the setup wizard and click **Install**.
 3. The software installs cleanly to `%LOCALAPPDATA%\Programs\ArthERP_Pro` and places an **ArthERP Pro** shortcut on your Desktop.
-4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs) — no external server setup required.
+4. **No Server Configuration Needed:** ArthERP Pro is 100% self-contained with an embedded SQLite WAL database engine (tested for 50,000+ SKUs), with no external server setup required.
 5. **Want to practice first?** Click **Try Demo Shop** on the login card to explore a 7-day sample retail dataset (`artherp_demo.db`) before entering live firm records.
 
 ---
@@ -26,7 +26,7 @@ ArthERP Pro is engineered for rapid, 100% mouse-free counter billing:
 
 | Shortcut | Screen / Function | What It Does |
 | :---: | :--- | :--- |
-| **`F1`** | **Executive Overview** | Live daily counter KPIs, `Today \| 7D \| 30D` trend charts & cashflow health |
+| **`F1`** | **Dashboard** | Live daily counter bikri KPIs, `Today \| 7D \| 30D` trend charts & galla/cashflow summary |
 | **`F2`** | **Billing & POS Counter** | Barcode scan, `<20ms` item lookup, discounts, schemes (`10+1`/`5+1`/`2+1`) & fast checkout |
 | **`F3`** | **Inventory Master** | Items, MRP, purchase price, GST/HSN picker, stock levels & barcode printing |
 | **`F4`** | **Khata & Party Ledger** | Customer/supplier accounts, overdue aging (`>15`/`>30` days) & WhatsApp Vasooli queue |
@@ -53,7 +53,7 @@ ArthERP Pro uses offline signed license keys per PC with hardware-bound cryptogr
 5. You will receive either a **License PIN** (e.g., `ARTH-ABCD-1234-EF56-7890`) or a `.lic` license file:
    - **If License PIN:** Paste your PIN into the box and click **"Activate via PIN"**.
    - **If License File:** Click **"Load License File (.lic)"** and select your file.
-6. Your software is activated with your registered firm name and book segments — no internet required for daily operation!
+6. Your software is activated with your registered firm name and book segments, with no internet required for daily operation!
 
 > **Single-Node Architecture Note:** Each standalone license is cryptographically bound to this computer node to guarantee maximum offline speed and local database integrity. Multi-counter networked LAN setups are provisioned under Enterprise LAN licenses.
 
@@ -123,7 +123,7 @@ If your billing counter has a secondary display facing customers:
 ## 9. Printer Compatibility & Calibration
 
 - **Thermal Receipt Printers:** TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta (`80mm` 48-column / `58mm` 32-column).
-- **Laser / Inkjet Printers:** HP, Canon, Brother, Epson — supports **A4 Classic**, **A4 Modern**, and **A5 Smart Adaptive Portrait** (`<=12` items on 1 page, `13–26` items on 2 pages) in both **Full Color** and **Laser-Safe Pure B&W** modes.
+- **Laser / Inkjet Printers:** HP, Canon, Brother, Epson: supports **A4 Classic**, **A4 Modern**, and **A5 Smart Adaptive Portrait** (`<=12` items on 1 page, `13–26` items on 2 pages) in both **Full Color** and **Laser-Safe Pure B&W** modes.
 - Open **Settings (`F10`) → Printers** to choose your default printer, sync POS format pills (`80mm | 58mm | A4 | A5`), and print a calibration test ruler.
 
 ---
@@ -136,7 +136,7 @@ Long billing shifts are easier on the eyes with **8 WCAG AA (`>= 4.5:1`) contras
 
 ---
 
-## Customer Support & Licensing — Arth Info Solutions
+## Customer Support & Licensing: Arth Info Solutions
 
 - **Company:** Arth Info Solutions (*Smart Billing, Smarter Growth*)
 - **WhatsApp Activation & Support:** [`+91-9839700750`](https://wa.me/919839700750)

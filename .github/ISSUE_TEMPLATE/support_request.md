@@ -8,7 +8,7 @@ labels: question
 > **Privacy Reminder:** Never share your 32-character AES-256 Recovery Key, `.lic` license file, or customer database in public issues. For license activation or hardware transfers, contact **Arth Info Solutions** directly via WhatsApp (`+91-9839700750`) or Email (`support.arthinfo@gmail.com`).
 
 ### Details
-- **ArthERP Pro Version:** `v4.8.0`
+- **ArthERP Pro Version:** `v4.9.0`
 - **Topic:** (Installation / Upgrade / Printer Setup / UPI QR & Billing / HSN-SAC / Backup Restore)
 
 ### Question

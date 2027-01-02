@@ -32,9 +32,9 @@ from verify_release import (  # noqa: E402
 
 CURRENT_URL = (
     "https://github.com/Shashikant994/artherp-pro-releases/releases/download/"
-    "v4.8.0/ArthERP_Pro_Setup.exe"
+    "v4.9.0/ArthERP_Pro_Setup.exe"
 )
-CURRENT_SHA = "bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620"
+CURRENT_SHA = "4426a718e7ce9e619f078dbb2413aaa38f02d6644db523ca4163beea75fdbf32"
 V41_SHA = HISTORICAL_RELEASES["4.1.0"]["sha256"]
 
 
@@ -51,7 +51,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
             "5cca467700d95527ccf41e72d41c1f2b003eb23b/releases/ArthERP_Pro_Setup.exe"
         )
         self.assertTrue(is_version_pinned_url(pinned, "4.3.1"))
-        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.8.0"))
+        self.assertTrue(is_version_pinned_url(CURRENT_URL, "4.9.0"))
 
     def test_mutable_branch_and_foreign_repository_urls_are_rejected(self) -> None:
         self.assertFalse(
@@ -183,7 +183,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
         manifest = json.loads((REPO_ROOT / "version.json").read_text(encoding="utf-8"))
         html_errors = self._portal_errors(
             html_mutation=lambda text: text.replace(
-                '<strong class="tabular" id="m-ver">—</strong>',
+                '<strong class="tabular" id="m-ver">-</strong>',
                 f'<strong class="tabular" id="m-ver">v{manifest["version"]}</strong>',
                 1,
             ).replace(

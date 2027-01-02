@@ -1,19 +1,19 @@
 {
-  "version": "4.8.0",
-  "release_date": "2026-12-31",
-  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.8.0/ArthERP_Pro_Setup.exe",
-  "sha256": "bb0c8076a8d025469bdb1c358587671d78b7aa93311aeab66ed28b74f986f620",
-  "size_bytes": 27969248,
-  "notes": "ArthERP Pro v4.8.0 — Smart Billing, Smarter Growth by Arth Info Solutions. Ready for 1 January 2027 GST E-Way Bill rules with strict TEXT storage, validation, Excel/CSV formatting, and print fidelity for 12/14-digit Individual and 10/11-digit Consolidated E-Way Bills (Schema v9), alongside refined POS counter workflows and project governance docs. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.8.x actively supported and recommended; v4.7.x previous supported release; v4.6.x and earlier legacy / unsupported.",
+  "version": "4.9.0",
+  "release_date": "2027-01-02",
+  "download_url": "https://github.com/Shashikant994/artherp-pro-releases/releases/download/v4.9.0/ArthERP_Pro_Setup.exe",
+  "sha256": "4426a718e7ce9e619f078dbb2413aaa38f02d6644db523ca4163beea75fdbf32",
+  "size_bytes": 27245838,
+  "notes": "ArthERP Pro v4.9.0 — Smart Billing, Smarter Growth by Arth Info Solutions. Review-hardening & statutory release featuring complete GSTR-1 NIC JSON (b2cl, cdnr, cdnur), uniform Decimal ROUND_HALF_UP math across billing/COGS/UOM/CMP-08, stable MachineGuid hardware fingerprint v2 with v1 backward compatibility, explicit license error surfacing, transaction-scoped FIFO COGS caching, nested write transaction guards, tax-bound SHA-256 hash chain v2 (Schema v10), and split-payment validation. Made with ♥ for Indian Businesses. • © 2026 Arth Info Solutions | WhatsApp +91-9839700750 | support.arthinfo@gmail.com Support policy: v4.9.x actively supported and recommended; v4.8.x previous supported release; v4.7.x and earlier legacy / unsupported.",
   "changelog": [
+    "v4.9.0: Complete GSTR-1 NIC JSON (b2cl, cdnr, cdnur), uniform Decimal ROUND_HALF_UP precision across billing/COGS/UOM/CMP-08, stable v2 machine fingerprint with v1 backward compatibility, explicit license error surfacing, cached FIFO COGS, nested db.write() guard, tax-bound SHA-256 hash chain v2 (Schema v10), split-payment validation, and CI/repo hygiene.",
     "v4.8.0: 1 January 2027 GST E-Way Bill readiness (Schema v9) with strict TEXT storage, validation, NIC JSON, CSV, Excel (@ text cell format), and HTML/PDF print rendering for 12/14-digit Individual and 10/11-digit Consolidated E-Way Bill numbers, plus CONTRIBUTING.md and ROADMAP.md.",
     "v4.7.0: Streamlined F10 Settings into 5 focused tabs (Business Profile & Themes, Invoice Series, Godowns, AES-256 Backup & Security, License & Support), trimmed unused dependencies for faster startup and a smaller installer, and added automated cleanup guard tests.",
     "v4.6.0: Exact Decimal ROUND_HALF_UP GST & invoice-line precision across billing and templates; canonical core/gstin.py Mod-36 validation & standalone core/gdrive.py GDriveCredentialsProvider; full retirement of legacy modules (-33,906 LOC) with automated AST import-guard verification; MainWindow error-banner controls standardized to 34px.",
     "v4.5.0: Security hardening & RBAC enforcement across core/services; crash-safe AES-256 .arthbak recovery, graceful SQLite WAL shutdown & per-view error boundaries; 22x faster Khata aging & 3.5x faster GSTR-3B via SQLite indexes/batching; non-blocking Undo toast, Ctrl+K Command Palette & POS draft autosave; interactive 4-step Onboarding Tour, actionable Notification Inbox & collapsible F10 Advanced Settings.",
     "v4.4.0: POS discount/scheme upgrades with [% / ₹] mode toggle before value and full linear keyboard billing flow; redesigned A4/A5/thermal invoices and CA-grade 2-tier P&L reports with Bank Details & dynamic NPCI UPI QR; statutory IDs, flat discount, informational scheme value, and thermal GST/cess fidelity; Trial Balance & Balance Sheet caller totals/status preservation; additive SQLite migrations v007–v008.",
     "v4.3.1: A5 print template precision pass — continuous BILLED TO middle vertical divider in PDF output, aligned HSN/SAC outer frame with items-grid, and left/right corner footer split (धन्यवाद! पुनः पधारें! left, This is a Computer-Generated Invoice right).",
-    "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases.",
-    "v4.2.2: Idempotent legacy schema upgrades, single-instance desktop launch, view-only correctly labeled purchase bills, uppercase GSTIN normalization, and Python 3.12 / Qt6Network frozen packaging fix."
+    "v4.3.0: Streamlined Indian GST & Business ERP across splash/login branding, F1–F12 navigation, Tax Invoice / Cash Memo / Challan prints, and GSTR-1/3B/2B returns while preserving full SQLite backward compatibility for existing databases."
   ],
   "min_upgrade_version": "2.0.0"
 }
