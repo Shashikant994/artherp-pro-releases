@@ -32,6 +32,14 @@
       en: "GST & E-Way Bill Center (F5): GSTR-1/3B/2B & Jan 2027 EWB exports",
       hi: "GST और ई-वे बिल केंद्र (F5): GSTR-1/3B/2B और जन 2027 EWB निर्यात",
     },
+    "05": {
+      en: "Past Bills & Reprint (F8): Find any old bill and reprint on thermal or A4/A5",
+      hi: "पुराने बिल और रीप्रिंट (F8): कोई भी पुराना बिल खोजें और थर्मल या A4/A5 पर दोबारा छापें",
+    },
+    "08": {
+      en: "Godown Stock (Optional): Main shop plus up to 2 godowns with transfers",
+      hi: "गोदाम स्टॉक (वैकल्पिक): मुख्य दुकान के साथ 2 गोदाम तक ट्रांसफर सहित",
+    },
     "07": {
       en: "Backup & Security (F10): AES-256 .arthbak snapshots & OneDrive sync",
       hi: "बैकअप और सुरक्षा (F10): AES-256 .arthbak बैकअप और OneDrive सिंक",
@@ -286,6 +294,91 @@
       ft_sec: "Security Policy",
       ft_chg: "Changelog",
       ft_sup: "Support Issue",
+      top_1: "Made in Unnao, UP for Indian Businesses",
+      top_2: "100% Offline Billing — No Internet Needed",
+      nav_shortcuts: "Shortcuts",
+      nav_faq: "FAQ",
+      stat_items_l: "Items offline search",
+      stat_search_l: "Barcode lookup speed",
+      stat_offline_l: "Offline-first billing",
+      stat_backup_l: "Encrypted backup",
+      float_a: "Bill ready in seconds",
+      float_b_t: "UPI QR on bill",
+      float_b: "Exact amount, no extra fees",
+      float_c_t: "GST Ready",
+      float_c: "GSTR-1 · 3B · E-Way Bill",
+      who_eyebrow: "Who Is It For?",
+      who_title: "Made for the way Indian shops actually work",
+      who_sub: "Retail counter, wholesale godown or building-material dispatch — one offline software handles billing, stock, GST and khata together.",
+      who_1: "Kirana & General Stores",
+      who_2: "Supermarkets",
+      who_3: "Hardware & Electricals",
+      who_4: "Cement & Building Material",
+      who_5: "Apparel & Footwear",
+      who_6: "Books & Stationery",
+      who_7: "Wholesale & Distributors",
+      who_8: "FMCG & Daily Essentials",
+      cap_05_t: "Past Bills & Reprint (F8)",
+      cap_05_d: "Find any old bill in seconds and reprint on thermal or A4/A5.",
+      cap_08_t: "Godown Stock (Optional)",
+      cap_08_d: "Main shop plus up to 2 godowns with transfer and low-stock alerts.",
+      c5_t: "UPI QR & Split Payments",
+      c5_d: "Dynamic NPCI UPI QR with the exact bill amount on the invoice and customer display, plus Cash / UPI / Card split checkout with automatic khata posting.",
+      c6_t: "Printing, Godowns & Dispatch",
+      c6_d: "Thermal and A4/A5 printing, optional multi-godown stock, MT-to-bag conversion, vehicle, freight and hamali fields for wholesale dispatch.",
+      scut_eyebrow: "Keyboard Shortcuts",
+      scut_title: "Bill without touching the mouse — F1 to F12",
+      scut_sub: "Every screen has its own key. Print the 1-page shortcuts card and keep it beside your counter monitor.",
+      scut_cta: "Download 1-Page Shortcuts Card (PDF)",
+      f1_name: "Dashboard",
+      f2_name: "Billing & POS",
+      f3_name: "Inventory",
+      f4_name: "Khata & Ledger",
+      f5_name: "GST Center",
+      f6_name: "Reports & P&L",
+      f7_name: "Purchases",
+      f8_name: "Reprint Bills",
+      f9_name: "Vasooli / Payment",
+      f10_name: "Settings",
+      f11_name: "Customer Display",
+      f12_name: "Save & Print",
+      new_eyebrow: "Latest Release Highlights",
+      new_title: "What is new in the latest release",
+      new_sub: "Review-hardening and statutory improvements for exact GST math, safer licensing and cleaner printing — full history below in the timeline.",
+      n1_t: "Complete GSTR-1 Filing Data",
+      n1_d: "Full NIC JSON output including B2CL, credit/debit note sections, so your CA gets filing-ready data in one click.",
+      n2_t: "Exact Paisa-Level GST Math",
+      n2_d: "Uniform Decimal rounding across billing, stock cost, unit conversion and CMP-08 — bill totals and returns now match to the paisa.",
+      n3_t: "Safer Offline Licensing",
+      n3_d: "Stable hardware fingerprint with backward compatibility for existing activations and clear license error messages on screen.",
+      n4_t: "Cleaner Bills & Prints",
+      n4_d: "Paid and balance-due shown on partial payments, real HSN on A5 summaries, fixed thermal alignment and DD/MM/YYYY dates on prints.",
+      new_note: "Upgrading from an older version is safe: the software takes an encrypted backup automatically before updating your data.",
+      sr_min_t: "Minimum",
+      sr_min_1: "Windows 10 (64-bit)",
+      sr_min_2: "Dual-core CPU, 4 GB RAM",
+      sr_min_3: "250 MB free disk space",
+      sr_min_4: "1366 × 768 display",
+      sr_rec_t: "Recommended for busy counters",
+      sr_rec_1: "Windows 10 / 11 (64-bit, updated)",
+      sr_rec_2: "Intel i3 / Ryzen 3 or higher, 8 GB RAM",
+      sr_rec_3: "1 GB+ SSD for daily encrypted backups",
+      sr_rec_4: "1920 × 1080 + optional 2nd customer monitor",
+      faq_eyebrow: "Common Questions",
+      faq_title: "Questions shop owners ask us",
+      q1: "Do I need internet to run billing?",
+      a1: "No. ArthERP Pro is offline-first. Billing, stock, khata and GST reports work fully without internet on your own Windows PC. Internet is only needed for downloading the installer, syncing the HSN directory and optional OneDrive backup.",
+      q2: "Can I try it before buying?",
+      a2: "Yes. The installer includes a 7-Day Demo Shop with sample bills, items and parties, so you can practice billing and GST safely. You can also book a free 15-minute live demo on WhatsApp and see it running on your own screen.",
+      q3: "Will my old data and bills stay safe while upgrading?",
+      a3: "Yes. Before any update, the software automatically takes an encrypted AES-256 backup of your data. Your bills, khata balances, stock and ledgers carry forward safely to the new version.",
+      q4: "Which printers and displays are supported?",
+      a4: "80mm and 58mm thermal printers (TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta), A4 and A5 laser printing, and an optional second customer-facing display (F11) that shows live items and the UPI QR code.",
+      q5: "What happens if my PC fails or Windows is reinstalled?",
+      a5: "Keep your 32-character AES-256 Recovery Key safe. Install ArthERP Pro on the new PC, choose Restore from Backup, and enter the key — your complete data restores in seconds from the encrypted backup file.",
+      q6: "How do I get support and activation help?",
+      a6: "Message Arth Info Solutions directly on WhatsApp +91-9839700750 or email support.arthinfo@gmail.com. Support hours are Monday to Saturday, 10:00 AM to 7:00 PM IST, including license activation and annual AMC renewals.",
+      wa_float: "Free Demo",
     },
     hi: {
       title: "ArthERP Pro — स्मार्ट बिलिंग, स्मार्टर ग्रोथ | आधिकारिक रिलीज़ पोर्टल",
@@ -413,6 +506,91 @@
       ft_sec: "सुरक्षा नीति",
       ft_chg: "बदलाव इतिहास",
       ft_sup: "सहायता अनुरोध",
+      top_1: "उन्नाव, UP से भारतीय व्यवसायों के लिए निर्मित",
+      top_2: "100% ऑफलाइन बिलिंग — इंटरनेट की ज़रूरत नहीं",
+      nav_shortcuts: "शॉर्टकट",
+      nav_faq: "सवाल-जवाब",
+      stat_items_l: "आइटम ऑफलाइन खोज",
+      stat_search_l: "बारकोड खोज गति",
+      stat_offline_l: "ऑफलाइन-फर्स्ट बिलिंग",
+      stat_backup_l: "एन्क्रिप्टेड बैकअप",
+      float_a: "सेकंडों में बिल तैयार",
+      float_b_t: "बिल पर UPI QR",
+      float_b: "सही राशि, कोई अतिरिक्त शुल्क नहीं",
+      float_c_t: "GST तैयार",
+      float_c: "GSTR-1 · 3B · ई-वे बिल",
+      who_eyebrow: "किसके लिए है?",
+      who_title: "भारतीय दुकानों के असली काम के हिसाब से बना",
+      who_sub: "रिटेल काउंटर, थोक गोदाम या बिल्डिंग-मटेरियल डिस्पैच — एक ही ऑफलाइन सॉफ्टवेयर में बिलिंग, स्टॉक, GST और खाता सब साथ।",
+      who_1: "किराना व जनरल स्टोर",
+      who_2: "सुपरमार्केट",
+      who_3: "हार्डवेयर व इलेक्ट्रिकल्स",
+      who_4: "सीमेंट व बिल्डिंग मटेरियल",
+      who_5: "कपड़े व जूते-चप्पल",
+      who_6: "किताबें व स्टेशनरी",
+      who_7: "थोक व वितरक",
+      who_8: "FMCG व रोज़मर्रा का सामान",
+      cap_05_t: "पुराने बिल व रीप्रिंट (F8)",
+      cap_05_d: "कोई भी पुराना बिल सेकंडों में खोजें और थर्मल या A4/A5 पर दोबारा छापें।",
+      cap_08_t: "गोदाम स्टॉक (वैकल्पिक)",
+      cap_08_d: "मुख्य दुकान के साथ 2 गोदाम तक ट्रांसफर और कम-माल अलर्ट।",
+      c5_t: "UPI QR व स्प्लिट पेमेंट",
+      c5_d: "बिल और ग्राहक स्क्रीन पर सही राशि वाला डायनामिक NPCI UPI QR, साथ में कैश / UPI / कार्ड स्प्लिट पेमेंट और अपने-आप खाता पोस्टिंग।",
+      c6_t: "प्रिंटिंग, गोदाम व डिस्पैच",
+      c6_d: "थर्मल और A4/A5 प्रिंटिंग, वैकल्पिक मल्टी-गोदाम स्टॉक, टन-बैग रूपांतरण, गाड़ी, भाड़ा और हमाली फील्ड्स।",
+      scut_eyebrow: "कीबोर्ड शॉर्टकट",
+      scut_title: "माउस छुए बिना बिल बनाएँ — F1 से F12",
+      scut_sub: "हर स्क्रीन की अपनी कुंजी है। 1-पेज शॉर्टकट कार्ड प्रिंट कर अपने काउंटर मॉनिटर के पास रखें।",
+      scut_cta: "1-पेज शॉर्टकट कार्ड डाउनलोड करें (PDF)",
+      f1_name: "डैशबोर्ड",
+      f2_name: "बिलिंग व POS",
+      f3_name: "इन्वेंट्री",
+      f4_name: "खाता व लेजर",
+      f5_name: "GST केंद्र",
+      f6_name: "रिपोर्ट व P&L",
+      f7_name: "खरीद",
+      f8_name: "बिल रीप्रिंट",
+      f9_name: "वसूली / पेमेंट",
+      f10_name: "सेटिंग्स",
+      f11_name: "ग्राहक स्क्रीन",
+      f12_name: "सेव व प्रिंट",
+      new_eyebrow: "नवीनतम रिलीज़ की झलक",
+      new_title: "इस रिलीज़ में क्या नया है",
+      new_sub: "सटीक GST हिसाब, सुरक्षित लाइसेंसिंग और साफ प्रिंटिंग के लिए सुधार — पूरा इतिहास नीचे टाइमलाइन में देखें।",
+      n1_t: "पूरा GSTR-1 फाइलिंग डेटा",
+      n1_d: "B2CL, क्रेडिट/डेबिट नोट सेक्शन सहित पूरा NIC JSON आउटपुट, ताकि CA को एक क्लिक में फाइलिंग-रेडी डेटा मिले।",
+      n2_t: "पैसे-पैसे तक सटीक GST गणना",
+      n2_d: "बिलिंग, स्टॉक लागत, यूनिट रूपांतरण और CMP-08 में एक जैसी Decimal राउंडिंग — बिल और रिटर्न अब पैसे तक मिलते हैं।",
+      n3_t: "सुरक्षित ऑफलाइन लाइसेंसिंग",
+      n3_d: "पुरानी एक्टिवेशन के साथ संगत स्थिर हार्डवेयर फिंगरप्रिंट और स्क्रीन पर साफ लाइसेंस त्रुटि संदेश।",
+      n4_t: "साफ-सुथरे बिल व प्रिंट",
+      n4_d: "आंशिक पेमेंट पर Paid व बकाया राशि, A5 सारांश में असली HSN, सुधरी थर्मल अलाइनमेंट और प्रिंट पर DD/MM/YYYY तिथि।",
+      new_note: "पुराने संस्करण से अपग्रेड सुरक्षित है: डेटा अपडेट से पहले सॉफ्टवेयर अपने-आप एन्क्रिप्टेड बैकअप ले लेता है।",
+      sr_min_t: "न्यूनतम",
+      sr_min_1: "Windows 10 (64-बिट)",
+      sr_min_2: "ड्यूल-कोर CPU, 4 GB RAM",
+      sr_min_3: "250 MB खाली डिस्क जगह",
+      sr_min_4: "1366 × 768 डिस्प्ले",
+      sr_rec_t: "भीड़-भाड़ वाले काउंटर के लिए अनुशंसित",
+      sr_rec_1: "Windows 10 / 11 (64-बिट, अपडेटेड)",
+      sr_rec_2: "Intel i3 / Ryzen 3 या बेहतर, 8 GB RAM",
+      sr_rec_3: "रोज़ एन्क्रिप्टेड बैकअप के लिए 1 GB+ SSD",
+      sr_rec_4: "1920 × 1080 + वैकल्पिक दूसरा ग्राहक मॉनिटर",
+      faq_eyebrow: "आम सवाल",
+      faq_title: "दुकानदार हमसे क्या पूछते हैं",
+      q1: "क्या बिलिंग चलाने के लिए इंटरनेट चाहिए?",
+      a1: "नहीं। ArthERP Pro ऑफलाइन-फर्स्ट है। बिलिंग, स्टॉक, खाता और GST रिपोर्ट बिना इंटरनेट आपके अपने Windows PC पर पूरी तरह चलते हैं। इंटरनेट सिर्फ इंस्टॉलर डाउनलोड, HSN डायरेक्टरी सिंक और वैकल्पिक OneDrive बैकअप के लिए चाहिए।",
+      q2: "क्या खरीदने से पहले आज़मा सकता हूँ?",
+      a2: "हाँ। इंस्टॉलर में 7-दिन का डेमो शॉप शामिल है जिसमें सैंपल बिल, आइटम और पार्टियाँ हैं, ताकि आप सुरक्षित रूप से बिलिंग और GST अभ्यास कर सकें। आप WhatsApp पर मुफ़्त 15-मिनट का लाइव डेमो भी बुक कर सकते हैं।",
+      q3: "अपग्रेड करते समय मेरा पुराना डेटा सुरक्षित रहेगा?",
+      a3: "हाँ। किसी भी अपडेट से पहले सॉफ्टवेयर अपने-आप आपके डेटा का एन्क्रिप्टेड AES-256 बैकअप लेता है। आपके बिल, खाता बैलेंस, स्टॉक और लेजर नए संस्करण में सुरक्षित पहुँचते हैं।",
+      q4: "कौन से प्रिंटर और डिस्प्ले समर्थित हैं?",
+      a4: "80mm और 58mm थर्मल प्रिंटर (TVS, Epson, Posiflex, NGX, Retsol, Everycom, Rongta), A4 और A5 लेज़र प्रिंटिंग, और वैकल्पिक दूसरा ग्राहक डिस्प्ले (F11) जो लाइव आइटम और UPI QR दिखाता है।",
+      q5: "अगर मेरा PC खराब हो जाए या Windows दोबारा इंस्टॉल हो तो?",
+      a5: "अपनी 32-अक्षरों की AES-256 रिकवरी कुंजी सुरक्षित रखें। नए PC पर ArthERP Pro इंस्टॉल करें, Restore from Backup चुनें और कुंजी डालें — आपका पूरा डेटा एन्क्रिप्टेड बैकअप से सेकंडों में वापस आ जाएगा।",
+      q6: "सहायता और एक्टिवेशन मदद कैसे मिलेगी?",
+      a6: "सीधे Arth Info Solutions को WhatsApp +91-9839700750 पर संदेश भेजें या support.arthinfo@gmail.com पर ईमेल करें। सहायता समय सोमवार से शनिवार, सुबह 10:00 से शाम 7:00 बजे IST, लाइसेंस एक्टिवेशन और वार्षिक AMC सहित।",
+      wa_float: "मुफ़्त डेमो",
     },
   };
 
@@ -739,6 +917,56 @@
     lb.hidden = false;
   }
 
+  function initReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function initHeaderScroll() {
+    const header = $("#site-header");
+    if (!header) return;
+    const onScroll = () => {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initScrollSpy() {
+    const links = document.querySelectorAll(".nav-links a[href^='#']");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const byId = new Map();
+    links.forEach((link) => byId.set(link.getAttribute("href").slice(1), link));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.remove("is-active"));
+          const link = byId.get(entry.target.id);
+          if (link) link.classList.add("is-active");
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+  }
+
   function init() {
     const langEn = $("#lang-en");
     const langHi = $("#lang-hi");
@@ -808,6 +1036,9 @@
     bindCopy("#copy-ps", "#ps-verify-code", "btn_copy_ps");
 
     initDemoWalkthroughSlot();
+    initReveal();
+    initHeaderScroll();
+    initScrollSpy();
     applyLanguage(currentLang);
     loadManifest();
   }
